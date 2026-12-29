@@ -73,7 +73,8 @@ src/                        # EXISTANT — inchangé
 tests/                      # EXISTANT — inchangé (unit/, integration/)
 packaging/
 ├── flatpak/org.oxymot.json  # EXISTANT — utilisé par release.yml
-└── snap/snapcraft.yaml     # EXISTANT — utilisé par release.yml
+snap/
+└── snapcraft.yaml          # DÉPLACÉ depuis packaging/snap/ (source: . — layout racine requis par snapcore/action-build)
 ```
 
 **Structure Decision**: Option « single project » étendue avec un répertoire `.github/workflows/` à la racine. Aucun code applicatif n'est modifié : les seuls nouveaux fichiers sont les deux workflows GitHub Actions. Le dépôt Git est initialisé à la racine existante du projet.

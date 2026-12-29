@@ -86,7 +86,8 @@ src/dict/   liboxymot-dict — GTK-free dictionary lib (normalize, Language, Dic
 src/ui/     oxymot         — GTK 4 / libadwaita app (thin renderer; no game logic)
 data/       dictionaries (GResource), GSettings schema
 tests/      unit/{core,dict} + integration (GLib.Test, run via `meson test`)
-packaging/  flatpak/org.oxymot.json, snap/snapcraft.yaml
+packaging/  flatpak/org.oxymot.json
+snap/       snapcraft.yaml (Snap project, built from repo root)
 .github/    workflows/ci.yml (build+test), workflows/release.yml (Snap+Flatpak on tags)
 scripts/    prepare-dictionaries (maintainer pipeline)
 ```
@@ -118,7 +119,7 @@ The same normalization is applied to player input at runtime (`src/dict/normaliz
 ## Packaging
 
 - **Flatpak**: `flatpak-builder --user --install --force-clean build-flatpak packaging/flatpak/org.oxymot.json && flatpak run org.oxymot`
-- **Snap**: `cd packaging/snap && snapcraft pack --use-lxd` (then `sudo snap install --dangerous ./oxymot_*.snap`)
+- **Snap**: `snapcraft pack --use-lxd` from the repository root (project in `snap/snapcraft.yaml`), then `sudo snap install --dangerous ./oxymot_*.snap`
 
 Both bundle the dictionaries via GResource and the GSettings schema, so they run
 fully offline inside the sandbox and install only the IHM executable. Building them
@@ -136,7 +137,7 @@ Two workflows live in `.github/workflows/`:
 - **Release** (`release.yml`): on every pushed tag matching `v*.*.*` (e.g. `v1.2.0`,
   aligned with the `version` in `meson.build`), it first runs the same
   build + test job; only if green does it build the **Snap** package
-  (`snapcore/action-build` from `packaging/snap/snapcraft.yaml`) and the
+  (`snapcore/action-build` from `snap/snapcraft.yaml`) and the
   **Flatpak** bundle (`flatpak-builder` in the `gnome-48` container from
   `packaging/flatpak/org.oxymot.json`), and uploads both as downloadable artifacts
   on the run page.

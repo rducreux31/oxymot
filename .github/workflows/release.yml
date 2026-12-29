@@ -38,8 +38,6 @@ jobs:
       - name: Build snap
         id: snapcraft
         uses: snapcore/action-build@v1
-        with:
-          path: packaging/snap
 
       - name: Upload snap artifact
         uses: actions/upload-artifact@v4

@@ -20,7 +20,7 @@
 
 ## R-003 : Environnement du job build + tests (Vala/Meson/GTK4)
 
-- **Decision**: Runner `ubuntu-latest` avec installation des paquets de build via `apt` : `meson`, `valac`, `libglib2.0-dev`, `libgtk-4-dev`, `libadwaita-1-dev` (liste alignée sur les `build-packages` de `packaging/snap/snapcraft.yaml`). Étapes : `meson setup build` puis `meson compile -C build` puis `meson test -C build`.
+- **Decision**: Runner `ubuntu-latest` avec installation des paquets de build via `apt` : `meson`, `valac`, `libglib2.0-dev`, `libgtk-4-dev`, `libadwaita-1-dev` (liste alignée sur les `build-packages` de `snap/snapcraft.yaml`). Étapes : `meson setup build` puis `meson compile -C build` puis `meson test -C build`.
 - **Rationale**: `ubuntu-latest` (24.04 au moment de la rédaction) fournit GTK4 et libadwaita en versions suffisantes pour le projet. Réutiliser les mêmes dépendances que le packaging Snap garantit la cohérence entre CI et packaging. `meson test -C build` est la commande de test documentée dans `tests/meson.build`.
 - **Alternatives considered**:
   - Container GNOME dédié pour le job build/test : rejeté par souci de simplicité (principe VII) — le runner Ubuntu standard suffit.
