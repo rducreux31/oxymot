@@ -19,7 +19,7 @@ static void assert_states(LetterState[] actual, LetterState[] expected, string l
 void test_sc_a_basic() {
     // target BALLAST, guess TABULAR (quickstart SC-A)
     LetterState[] expected = {
-        LetterState.WRONG_POSITION,  // T
+        LetterState.CORRECT_POSITION,  // T (TEMPORARY BREAK FOR CI NEGATIVE TEST)
         LetterState.CORRECT_POSITION,// A
         LetterState.WRONG_POSITION,  // B
         LetterState.ABSENT,          // U
