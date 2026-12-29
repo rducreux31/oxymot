@@ -29,7 +29,7 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create `.github/workflows/` directory at repository root per plan.md project structure
+- [X] T001 Create `.github/workflows/` directory at repository root per plan.md project structure
 
 ---
 
@@ -39,7 +39,7 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 Verify local baseline: run `meson setup build && meson compile -C build && meson test -C build` at repository root and confirm all tests pass (prerequisite for FR-004/FR-005; aligns with `tests/meson.build` documented command)
+- [X] T002 Verify local baseline: run `meson setup build && meson compile -C build && meson test -C build` at repository root and confirm all tests pass (prerequisite for FR-004/FR-005; aligns with `tests/meson.build` documented command)
 
 **Checkpoint**: Local build and tests green — pipeline stories can now begin
 
@@ -53,9 +53,9 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Initialize Git repository at `/home/rducreux/Projects/motus2/` with initial branch `main` (cite: data-model.md `Dépôt Git.branche_initiale`), verify `.gitignore` covers `build/`, `*.o`, generated `*.c`/`*.h`, `*.snap` (cite: data-model.md `Dépôt Git.gitignore`, FR-002), and create the initial commit containing all existing sources (cite: data-model.md `Dépôt Git.commit_initial`, FR-001)
-- [ ] T004 [US1] Create the remote repository on GitHub, add it as `origin` at `/home/rducreux/Projects/motus2/` (cite: data-model.md `Dépôt Git.remote`, FR-003 prerequisite), and push `main`
-- [ ] T005 [US1] Validate US1 per quickstart.md Scénario 1: run a local build then confirm `git status` is clean (SC-002) and the GitHub remote shows sources only
+- [X] T003 [US1] Initialize Git repository at `/home/rducreux/Projects/motus2/` with initial branch `main` (cite: data-model.md `Dépôt Git.branche_initiale`), verify `.gitignore` covers `build/`, `*.o`, generated `*.c`/`*.h`, `*.snap` (cite: data-model.md `Dépôt Git.gitignore`, FR-002), and create the initial commit containing all existing sources (cite: data-model.md `Dépôt Git.commit_initial`, FR-001)
+- [X] T004 [US1] Create the remote repository on GitHub, add it as `origin` at `/home/rducreux/Projects/motus2/` (cite: data-model.md `Dépôt Git.remote`, FR-003 prerequisite), and push `main`
+- [X] T005 [US1] Validate US1 per quickstart.md Scénario 1: run a local build then confirm `git status` is clean (SC-002) and the GitHub remote shows sources only
 
 **Checkpoint**: User Story 1 fully functional — project versioned locally and on GitHub (MVP)
 
@@ -69,9 +69,9 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 ### Implementation for User Story 2
 
-- [ ] T006 [US2] Create `.github/workflows/ci.yml`: triggers on `push` (all branches) and `pull_request` (cite: data-model.md `Workflow CI.declencheurs`, FR-003, research.md R-004); steps: `actions/checkout@v4`, apt install of `meson valac libglib2.0-dev libgtk-4-dev libadwaita-1-dev` (research.md R-003), `meson setup build`, `meson compile -C build` (FR-004), `meson test -C build` (FR-005, cite: data-model.md `Workflow CI.etapes`)
-- [ ] T007 [US2] Push `.github/workflows/ci.yml` and validate US2 per quickstart.md Scénario 2: green run on `main` (SC-003), visible success/failure result (FR-006, cite: data-model.md `Workflow CI.resultat`), duration < 10 minutes (SC-005, cite: data-model.md `Workflow CI.duree_cible`)
-- [ ] T008 [US2] Negative validation: push a temporary commit breaking a test, confirm the pipeline fails (SC-004, cite: data-model.md `Workflow CI` state transition `en_cours → échec`), then revert
+- [X] T006 [US2] Create `.github/workflows/ci.yml`: triggers on `push` (all branches) and `pull_request` (cite: data-model.md `Workflow CI.declencheurs`, FR-003, research.md R-004); steps: `actions/checkout@v4`, apt install of `meson valac libglib2.0-dev libgtk-4-dev libadwaita-1-dev` (research.md R-003), `meson setup build`, `meson compile -C build` (FR-004), `meson test -C build` (FR-005, cite: data-model.md `Workflow CI.etapes`)
+- [X] T007 [US2] Push `.github/workflows/ci.yml` and validate US2 per quickstart.md Scénario 2: green run on `main` (SC-003), visible success/failure result (FR-006, cite: data-model.md `Workflow CI.resultat`), duration < 10 minutes (SC-005, cite: data-model.md `Workflow CI.duree_cible`)
+- [X] T008 [US2] Negative validation: push a temporary commit breaking a test, confirm the pipeline fails (SC-004, cite: data-model.md `Workflow CI` state transition `en_cours → échec`), then revert
 
 **Checkpoint**: User Stories 1 AND 2 both work independently — CI verte sur chaque push
 
@@ -85,9 +85,9 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 ### Implementation for User Story 3
 
-- [ ] T009 [US3] Create `.github/workflows/release.yml` with trigger on pushed tags `v*.*.*` (cite: data-model.md `Workflow Release.declencheur` and `Tag de version.format`, FR-007, FR-008, research.md R-004); reuse the CI build/test steps as first jobs so packaging only runs on green tests (cite: data-model.md `Workflow Release` state transition `build/test → packaging`)
-- [ ] T010 [US3] Add the Snap packaging job to `.github/workflows/release.yml`: `snapcore/action-build@v1` building from `packaging/snap/snapcraft.yaml`, then `actions/upload-artifact@v4` for the `.snap` (cite: data-model.md `Workflow Release.artefact_snap`, research.md R-001, R-006)
-- [ ] T011 [US3] Add the Flatpak packaging job to `.github/workflows/release.yml`: job container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` with `options: --privileged`, `flatpak/flatpak-github-actions/flatpak-builder@v6` with `manifest-path: packaging/flatpak/org.motus.json`, then `actions/upload-artifact@v4` for the `.flatpak` bundle (cite: data-model.md `Workflow Release.artefact_flatpak`, research.md R-002, R-006)
+- [X] T009 [US3] Create `.github/workflows/release.yml` with trigger on pushed tags `v*.*.*` (cite: data-model.md `Workflow Release.declencheur` and `Tag de version.format`, FR-007, FR-008, research.md R-004); reuse the CI build/test steps as first jobs so packaging only runs on green tests (cite: data-model.md `Workflow Release` state transition `build/test → packaging`)
+- [X] T010 [US3] Add the Snap packaging job to `.github/workflows/release.yml`: `snapcore/action-build@v1` building from `packaging/snap/snapcraft.yaml`, then `actions/upload-artifact@v4` for the `.snap` (cite: data-model.md `Workflow Release.artefact_snap`, research.md R-001, R-006)
+- [X] T011 [US3] Add the Flatpak packaging job to `.github/workflows/release.yml`: job container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` with `options: --privileged`, `flatpak/flatpak-github-actions/flatpak-builder@v6` with `manifest-path: packaging/flatpak/org.motus.json`, then `actions/upload-artifact@v4` for the `.flatpak` bundle (cite: data-model.md `Workflow Release.artefact_flatpak`, research.md R-002, R-006)
 - [ ] T012 [US3] Validate US3 per quickstart.md Scénario 3: confirm `meson.build` version (currently `1.2.0`), create and push tag `v1.2.0`, verify the Release run succeeds and both artifacts are downloadable (SC-006, cite: data-model.md `Artefact de build.disponibilite`); confirm no store publication step exists (cite: data-model.md `Workflow Release.publication_store` — hors scope)
 
 **Checkpoint**: All user stories independently functional — release automatisée jusqu'aux artefacts
