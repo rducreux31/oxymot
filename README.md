@@ -1,3 +1,5 @@
+[![CI](https://github.com/rducreux31/oxymot/actions/workflows/ci.yml/badge.svg)](https://github.com/rducreux31/oxymot/actions/workflows/ci.yml)
+
 # Motus — Multilingual Word-Guessing Game
 
 A single-player, offline GNOME desktop game (Vala / GTK 4 / libadwaita) implementing
@@ -85,6 +87,7 @@ src/ui/     motus         — GTK 4 / libadwaita app (thin renderer; no game log
 data/       dictionaries (GResource), GSettings schema
 tests/      unit/{core,dict} + integration (GLib.Test, run via `meson test`)
 packaging/  flatpak/org.motus.json, snap/snapcraft.yaml
+.github/    workflows/ci.yml (build+test), workflows/release.yml (Snap+Flatpak on tags)
 scripts/    prepare-dictionaries (maintainer pipeline)
 ```
 
@@ -120,6 +123,50 @@ The same normalization is applied to player input at runtime (`src/dict/normaliz
 Both bundle the dictionaries via GResource and the GSettings schema, so they run
 fully offline inside the sandbox and install only the IHM executable. Building them
 requires `flatpak-builder` / `snapcraft`.
+
+## CI / CD pipelines (GitHub Actions)
+
+Two workflows live in `.github/workflows/`:
+
+- **CI** (`ci.yml`): on every push (all branches) and every pull request, it checks
+  out the code, installs the build dependencies (`meson`, `valac`, `libglib2.0-dev`,
+  `libgtk-4-dev`, `libadwaita-1-dev`), then runs `meson setup build`,
+  `meson compile -C build` and `meson test -C build`. Any build or test failure
+  makes the run fail.
+- **Release** (`release.yml`): on every pushed tag matching `v*.*.*` (e.g. `v1.2.0`,
+  aligned with the `version` in `meson.build`), it first runs the same
+  build + test job; only if green does it build the **Snap** package
+  (`snapcore/action-build` from `packaging/snap/snapcraft.yaml`) and the
+  **Flatpak** bundle (`flatpak-builder` in the `gnome-48` container from
+  `packaging/flatpak/org.motus.json`), and uploads both as downloadable artifacts
+  on the run page.
+
+### Reading run results
+
+Open the **Actions** tab of the GitHub repository: each run shows its workflow
+name, trigger commit/tag, status (green check = success, red cross = failure) and
+duration. Click a run to see per-step logs; failed runs highlight the failing step.
+On a successful Release run, the `.snap` and `.flatpak` files are downloadable
+from the **Artifacts** section at the bottom of the run page.
+
+### Cutting a release
+
+```bash
+# 1. Bump `version` in meson.build (MAJOR.MINOR.BUILD), commit and push
+# 2. Tag and push:
+git tag v1.2.0
+git push origin v1.2.0
+# 3. Watch the Release run in the Actions tab, then download the artifacts
+```
+
+### Store publication (manual, out of scope of the pipelines)
+
+The pipelines only **generate** the packages; publishing is done manually:
+
+- **Snap Store**: `snapcraft upload motus_*.snap` then manage the release in the
+  Snapcraft dashboard.
+- **Flathub**: submit the Flatpak manifest/bundle via the Flathub submission
+  process (https://flathub.org/docs/submission).
 
 ## License
 
