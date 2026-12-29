@@ -25,9 +25,24 @@ namespace Oxymot.UI {
             margin_start = 24;
             margin_end = 24;
 
-            var title = new Gtk.Label("OXYMOT");
-            title.add_css_class("oxymot-title");
-            append(title);
+            // US2 (T007, FR-003…FR-005): the Oxymot logo replaces the plain text title
+            // when it loads; the "OXYMOT" label is kept in code and shown only as
+            // fallback if the picture cannot be created (never both at once).
+            Gtk.Picture? logo = null;
+            try {
+                logo = new Gtk.Picture.for_resource("/org/oxymot/images/oxymot-logo.png");
+                logo.content_fit = Gtk.ContentFit.CONTAIN;
+                logo.can_shrink = true;
+                logo.halign = Gtk.Align.CENTER;
+                append(logo);
+            } catch (Error e) {
+                logo = null; // fallback below
+            }
+            if (logo == null) {
+                var title = new Gtk.Label("OXYMOT");
+                title.add_css_class("oxymot-title");
+                append(title);
+            }
 
             // Language selector (FR-007, FR-009): Français / English, persisted on change.
             var lang_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);

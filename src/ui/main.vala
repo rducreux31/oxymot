@@ -71,6 +71,9 @@ namespace Oxymot.UI {
                 window.default_width = 520;
                 window.default_height = 720;
                 window.title = "Oxymot";
+                // US1 (FR-001): explicit window icon, resolved from the icon
+                // theme under the application ID (installed by data/meson.build).
+                window.set_icon_name("org.oxymot.App");
                 var provider = new Gtk.CssProvider();
                 provider.load_from_string(APP_CSS);
                 Gtk.StyleContext.add_provider_for_display(

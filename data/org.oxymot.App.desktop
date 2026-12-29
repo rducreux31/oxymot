@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Oxymot
+Comment=A multilingual word game inspired by Motus
+Comment[fr]=Un jeu de mots multilingue inspiré de Motus
+Exec=oxymot
+Icon=org.oxymot.App
+Categories=Game;BoardGame;
+Keywords=word;game;motus;letters;
+Keywords[fr]=mot;jeu;motus;lettres;
+StartupNotify=true
+SingleMainWindow=true

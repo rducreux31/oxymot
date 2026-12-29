@@ -3,5 +3,6 @@
   <gresource prefix="/org/oxymot">
     <file compressed="true">dictionaries/fr.txt</file>
     <file compressed="true">dictionaries/en.txt</file>
+    <file alias="images/oxymot-logo.png" compressed="true">oxymot-logo.png</file>
   </gresource>
 </gresources>
