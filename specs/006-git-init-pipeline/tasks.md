@@ -88,7 +88,7 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 - [X] T009 [US3] Create `.github/workflows/release.yml` with trigger on pushed tags `v*.*.*` (cite: data-model.md `Workflow Release.declencheur` and `Tag de version.format`, FR-007, FR-008, research.md R-004); reuse the CI build/test steps as first jobs so packaging only runs on green tests (cite: data-model.md `Workflow Release` state transition `build/test → packaging`)
 - [X] T010 [US3] Add the Snap packaging job to `.github/workflows/release.yml`: `snapcore/action-build@v1` building from `snap/snapcraft.yaml`, then `actions/upload-artifact@v4` for the `.snap` (cite: data-model.md `Workflow Release.artefact_snap`, research.md R-001, R-006)
 - [X] T011 [US3] Add the Flatpak packaging job to `.github/workflows/release.yml`: job container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` with `options: --privileged`, `flatpak/flatpak-github-actions/flatpak-builder@v6` with `manifest-path: packaging/flatpak/org.oxymot.App.json`, then `actions/upload-artifact@v4` for the `.flatpak` bundle (cite: data-model.md `Workflow Release.artefact_flatpak`, research.md R-002, R-006)
-- [ ] T012 [US3] Validate US3 per quickstart.md Scénario 3: confirm `meson.build` version (currently `1.2.0`), create and push tag `v1.2.0`, verify the Release run succeeds and both artifacts are downloadable (SC-006, cite: data-model.md `Artefact de build.disponibilite`); confirm no store publication step exists (cite: data-model.md `Workflow Release.publication_store` — hors scope)
+- [X] T012 [US3] Validate US3 per quickstart.md Scénario 3: confirm `meson.build` version (currently `1.2.0`), create and push tag `v1.2.0`, verify the Release run succeeds and both artifacts are downloadable (SC-006, cite: data-model.md `Artefact de build.disponibilite`); confirm no store publication step exists (cite: data-model.md `Workflow Release.publication_store` — hors scope)
 
 **Checkpoint**: All user stories independently functional — release automatisée jusqu'aux artefacts
 
@@ -99,7 +99,7 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 **Purpose**: Improvements that affect multiple user stories
 
 - [X] T013 [P] Update `README.md` at repository root: document the CI/release pipelines, how to read run results, and the manual store publication process; optionally add the GitHub Actions status badge
-- [ ] T014 Run full end-to-end validation per `specs/006-git-init-pipeline/quickstart.md` (all 3 scenarios + troubleshooting table) and record results
+- [X] T014 Run full end-to-end validation per `specs/006-git-init-pipeline/quickstart.md` (all 3 scenarios + troubleshooting table) and record results
 
 ---
 
