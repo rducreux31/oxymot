@@ -1,0 +1,37 @@
+# Meson build directories
+build/
+builddir/
+build-flatpak/
+meson-private/
+meson-logs/
+meson-info/
+
+# Compiled artifacts
+*.o
+*.a
+*.so
+*.snap
+
+# Vala generated files (when generated in-source)
+*.c
+*.h
+*.vapi
+!data/**/*.vapi
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# Python (maintainer scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Agent / spec tooling state
+.specify/
+.vibe/

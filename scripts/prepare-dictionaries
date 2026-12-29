@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Prepare Oxymot dictionary files per specs/001-oxymot-game/contracts/dictionary-format.md (v1).
+
+Pipeline (build-time, maintainer-only — the app only READS the derived files):
+    source dictionary
+      -> filter: alphabetic words only
+      -> normalize: NFD, strip combining marks, uppercase   (FR-013, research R-04)
+      -> filter: keep length 7-10                            (FR-001)
+      -> dedupe + sort (byte order)                          (deterministic diffs)
+      -> emit <lang>.txt with the format header
+
+Usage:
+    scripts/prepare-dictionaries --lang fr --source SRC --out OUT \
+        --source-note "French dictionary — derived from ..." --license "MPL 2.0"
+
+Canonical sources (see data/dictionaries/NOTICE.md for attribution):
+    fr : Dicollecte-derived French list (see NOTICE.md for current source/license)
+    en : dwyl/english-words  https://github.com/dwyl/english-words  (Unlicense)
+
+The same normalization is applied to player input at runtime (src/dict/normalize.vala)
+so dictionary membership and win detection compare identical normalized forms.
+"""
+
+import argparse
+import sys
+import unicodedata
+
+FORMAT_HEADER = "# oxymot-dictionary-format: 1"
+MIN_LEN = 7
+MAX_LEN = 10
+
+
+def normalize(word: str) -> str:
+    """NFD-decompose, strip combining marks, uppercase (mirrors src/dict/normalize.vala)."""
+    decomposed = unicodedata.normalize("NFD", word)
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return stripped.upper()
+
+
+def prepare(source: str, out: str, source_note: str, license_note: str) -> int:
+    words = set()
+    skipped_non_alpha = 0
+    skipped_len = 0
+    with open(source, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            w = line.strip()
+            if not w:
+                continue
+            if not w.isalpha():
+                skipped_non_alpha += 1
+                continue
+            n = normalize(w)
+            # After normalization the word must be pure ASCII A-Z.
+            if not n or not n.isascii() or not n.isalpha():
+                skipped_non_alpha += 1
+                continue
+            if not (MIN_LEN <= len(n) <= MAX_LEN):
+                skipped_len += 1
+                continue
+            words.add(n)
+
+    ordered = sorted(words)  # byte-order sort (C locale) for deterministic diffs
+    with open(out, "w", encoding="utf-8", newline="\n") as o:
+        o.write(FORMAT_HEADER + "\n")
+        o.write(f"# {source_note}\n")
+        o.write(f"# License: {license_note}\n")
+        o.write("# Normalized: uppercase, accents stripped, 7-10 letters\n")
+        for w in ordered:
+            o.write(w + "\n")
+
+    print(f"{out}: wrote {len(ordered)} words "
+          f"(skipped {skipped_non_alpha} non-alpha, {skipped_len} wrong-length)",
+          file=sys.stderr)
+    return len(ordered)
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--lang", required=True, help="language code, e.g. fr / en")
+    p.add_argument("--source", required=True, help="input source word list (one word per line)")
+    p.add_argument("--out", required=True, help="output dictionary file")
+    p.add_argument("--source-note", default="", help="header comment describing the source")
+    p.add_argument("--license", default="", dest="license_note", help="header comment: license")
+    args = p.parse_args()
+
+    count = prepare(args.source, args.out, args.source_note, args.license_note)
+    return 0 if count > 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
