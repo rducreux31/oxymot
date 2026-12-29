@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GSettings schema for Motus (contracts/settings.md). Schema id org.motus, path /org/motus/. -->
+<schemalist>
+  <schema id="org.motus" path="/org/motus/">
+    <key name="language" type="s">
+      <choices>
+        <choice value="fr"/>
+        <choice value="en"/>
+      </choices>
+      <default>"en"</default>
+      <summary>Game language</summary>
+      <description>Language for target words. Default is applied from the OS locale on first launch (FR-007), then persisted.</description>
+    </key>
+    <key name="word-length" type="i">
+      <range min="7" max="10"/>
+      <default>7</default>
+      <summary>Target word length</summary>
+      <description>Number of letters in the target word (7-10 inclusive, FR-001).</description>
+    </key>
+    <key name="help-enabled" type="b">
+      <default>false</default>
+      <summary>Automatic help</summary>
+      <description>Capture whether a new round may reveal one letter when three attempts remain. Unchecked by default.</description>
+    </key>
+  </schema>
+</schemalist>

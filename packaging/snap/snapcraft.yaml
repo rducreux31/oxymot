@@ -1,0 +1,40 @@
+# Snap package for Motus (constitution Technology Constraints: Snap + Flatpak).
+# Uses the GNOME platform extension; dictionaries are bundled via GResource, so
+# the app works fully offline inside the strict sandbox (research R-10).
+name: motus
+base: core24
+version: '1.2.0'
+summary: Multilingual Motus word game
+description: |
+  A single-player, offline Motus word-guessing game. French and English
+  dictionaries are bundled; choose a 7-10 letter word length and guess the
+  target in 8 attempts with green/orange/red per-letter feedback.
+
+grade: devel
+confinement: strict
+
+apps:
+  motus:
+    command: usr/bin/motus
+    extensions: [ gnome ]
+    plugs:
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+
+parts:
+  motus:
+    plugin: meson
+    source: ../..
+    meson-parameters:
+      - --prefix=/usr
+    build-packages:
+      - valac
+      - libglib2.0-dev
+      - libgtk-4-dev
+      - libadwaita-1-dev
+    stage-packages:
+      - libglib2.0-0
+      - libgtk-4-1
+      - libadwaita-1-0

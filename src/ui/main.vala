@@ -1,0 +1,177 @@
+// motus — GTK 4 / libadwaita application entry + navigation shell.
+// Thin renderer of libmotus-core / libmotus-dict (constitution I): no game rules
+// live here — the UI only renders Round/Dictionary/Settings state and forwards input.
+using Motus.Core;
+using Motus.Dict;
+
+namespace Motus.UI {
+    // Cell + layout styles (contracts/ui.md visual conventions). Colors use the
+    // libadwaita palette with contrast in both light and dark themes; letters stay
+    // visible so color is not the sole information carrier (FR-004).
+    public const string APP_CSS = """
+        .motus-title { font-size: 34px; font-weight: bold; letter-spacing: 6px; }
+        .cell {
+            min-width: 46px; min-height: 46px;
+            font-size: 24px; font-weight: bold;
+            border: 2px solid alpha(currentColor, 0.25);
+            border-radius: 6px;
+            margin: 2px; padding: 4px;
+        }
+        .cell.filled { border-color: alpha(currentColor, 0.65); }
+        .cell.correct { background-color: #2e9e5b; color: #ffffff; border-color: #2e9e5b; }
+        .cell.wrong   { background-color: #d9822b; color: #ffffff; border-color: #d9822b; }
+        .cell.absent  { background-color: #c94f4f; color: #ffffff; border-color: #c94f4f; }
+        .cell.expired { opacity: 0.55; } /* T088: frozen timeout row, dimmed but readable */
+        .motus-message { color: #c94f4f; min-height: 1.6em; }
+        .motus-attempts { font-weight: bold; }
+        .motus-timer { font-weight: bold; min-width: 8.5em; }
+    """;
+
+    public class MotusApplication : Adw.Application {
+        private Adw.ApplicationWindow? window = null;
+        private Dictionary dict_fr;
+        private Dictionary dict_en;
+        private Motus.Core.Settings? settings = null;
+        // T046: navigation state for the quit-confirmation rule (data-model.md →
+        // UI-layer state). Set in start_round, cleared when leaving the game page.
+        private Round? current_round = null;
+        // T046: set when the player confirms the mid-round quit dialog; the
+        // confirmed close re-enters close-request and must then proceed (R-01).
+        private bool quit_confirmed = false;
+
+        public MotusApplication() {
+            Object(application_id: "org.motus",
+                   flags: ApplicationFlags.DEFAULT_FLAGS);
+        }
+
+        construct {
+            // Load the bundled dictionaries once at startup; shared across rounds.
+            // Construction-site structured logging (dictionary.vala stays pure).
+            try {
+                dict_fr = new Dictionary(Language.FR);
+                log_dictionary_loaded(Language.FR, dict_fr.total_count);
+                dict_en = new Dictionary(Language.EN);
+                log_dictionary_loaded(Language.EN, dict_en.total_count);
+            } catch (DictionaryError e) {
+                log_dictionary_error(Language.FR, e.message);
+                GLib.error("Fatal: cannot load bundled dictionaries: %s", e.message);
+            }
+            // US2: persisted settings (language + word length). First-launch
+            // OS-locale default is applied inside Settings (FR-007).
+            try {
+                settings = new Motus.Core.Settings();
+            } catch (SettingsError e) {
+                GLib.error("Fatal: cannot initialise settings: %s", e.message);
+            }
+        }
+
+        protected override void activate() {
+            if (window == null) {
+                window = new Adw.ApplicationWindow(this);
+                window.default_width = 520;
+                window.default_height = 720;
+                window.title = "Motus";
+                var provider = new Gtk.CssProvider();
+                provider.load_from_string(APP_CSS);
+                Gtk.StyleContext.add_provider_for_display(
+                    Gdk.Display.get_default(), provider,
+                    Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+                // T046 (FR-005, FR-010; research R-01): single choke point for all
+                // quit paths — Quit controls and the window X both flow through
+                // window.close() → close-request.
+                window.close_request.connect(on_close_request);
+                show_starting_page();
+            }
+            window.present();
+        }
+
+        // T046: intercept every window close. Mid-round (round IN_PROGRESS), show
+        // the quit-variant ConfirmDialog and stop the close until confirmed;
+        // cancel leaves the round unchanged. Otherwise close immediately. Every
+        // allowed close emits the structured app_quit event (constitution V).
+        private bool on_close_request() {
+            bool round_active = current_round != null &&
+                                current_round.status == RoundStatus.IN_PROGRESS;
+            if (round_active && !quit_confirmed) {
+                var dialog = new ConfirmDialog(
+                    "Quit Motus?",
+                    "The round in progress will be lost.",
+                    "Quit");
+                dialog.confirmed.connect(() => {
+                    quit_confirmed = true;
+                    window.close(); // re-enters close-request; now allowed
+                });
+                dialog.present(window);
+                return true; // stop the close until confirmed
+            }
+            log_app_quit(round_active);
+            return false; // allow the close
+        }
+
+        private void show_starting_page() {
+            current_round = null; // T046: leaving the game page
+            var page = new StartingPage(settings);
+            page.play.connect(() => start_round());
+            page.quit_requested.connect(() => window.close()); // T043/T046 (FR-001)
+            window.set_content(page);
+        }
+
+        // T030: read Settings at round creation. Settings are only mutable on the
+        // StartingPage, so mid-round writes are impossible by construction (FR-008).
+        private void start_round() {
+            var lang = settings.language;
+            var length = settings.word_length;
+            var help_enabled = settings.help_enabled;
+            var dict = (lang == Language.FR) ? dict_fr : dict_en;
+            Round round;
+            try {
+                round = new Round(lang, length, dict, help_enabled);
+            } catch (RoundError e) {
+                GLib.error("Cannot start round: %s", e.message);
+                return;
+            }
+            current_round = round; // T046: track for the quit-confirmation rule
+            var page = new GamePage(round);
+            page.round_ended.connect((r) => show_end_round(r));
+            page.quit_requested.connect(() => window.close()); // T044/T046 (FR-002)
+            // T054 (FR-006…FR-010; contracts/ui.md → navigation flow): abandon
+            // asks for confirmation; on confirm the round ends as ABANDONED
+            // (T051) and the starting page is shown; on cancel nothing changes.
+            page.abandon_requested.connect(() => {
+                var dialog = new ConfirmDialog(
+                    "Abandon round?",
+                    "The current round will end without a win or a loss.",
+                    "Abandon");
+                dialog.confirmed.connect(() => {
+                    if (current_round != null) {
+                        current_round.abandon(); // T051 (FR-007)
+                    }
+                    show_starting_page(); // FR-008; clears current_round (T046)
+                });
+                dialog.present(window);
+            });
+            window.set_content(page);
+        }
+
+        private void show_end_round(Round round) {
+            var dialog = new EndRoundDialog(round);
+            dialog.play_again.connect(() => {
+                dialog.close();
+                start_round(); // new round, same settings (FR-012)
+            });
+            dialog.back_to_start.connect(() => {
+                dialog.close();
+                show_starting_page();
+            });
+            // T045/T046 (FR-003): immediate exit — the round has ended, so the
+            // close-request handler finds no IN_PROGRESS round and closes at once.
+            dialog.quit_requested.connect(() => window.close());
+            dialog.present(window);
+        }
+    }
+}
+
+int main(string[] args) {
+    var app = new Motus.UI.MotusApplication();
+    return app.run(args);
+}

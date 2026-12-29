@@ -1,0 +1,22 @@
+{
+  "id": "org.motus",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "48",
+  "sdk": "org.gnome.Sdk",
+  "command": "motus",
+  "finish-args": [
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri"
+  ],
+  "modules": [
+    {
+      "name": "motus",
+      "buildsystem": "meson",
+      "config-opts": [ "--prefix=/app" ],
+      "sources": [
+        { "type": "dir", "path": "../.." }
+      ]
+    }
+  ]
+}
