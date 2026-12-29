@@ -98,7 +98,7 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T013 [P] Update `README.md` at repository root: document the CI/release pipelines, how to read run results, and the manual store publication process; optionally add the GitHub Actions status badge
+- [X] T013 [P] Update `README.md` at repository root: document the CI/release pipelines, how to read run results, and the manual store publication process; optionally add the GitHub Actions status badge
 - [ ] T014 Run full end-to-end validation per `specs/006-git-init-pipeline/quickstart.md` (all 3 scenarios + troubleshooting table) and record results
 
 ---
