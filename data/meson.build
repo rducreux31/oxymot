@@ -19,7 +19,11 @@ install_data('../assets/oxymot-icon.png',
 install_data('org.oxymot.App.desktop',
   install_dir: get_option('datadir') / 'applications',
 )
-gnome.post_install(gtk_update_icon_cache: true, update_desktop_database: true)
+# glib_compile_schemas: the schema XML is installed above but gnome.compile_schemas()
+# only compiles in the build dir — without this, an installed copy aborts at
+# startup with "GSettings schema 'org.oxymot' not found".
+gnome.post_install(gtk_update_icon_cache: true, update_desktop_database: true,
+  glib_compile_schemas: true)
 
 # GSettings schema (org.oxymot) — added in US2 (T028). Compiled + installed here
 # when the schema file exists.
