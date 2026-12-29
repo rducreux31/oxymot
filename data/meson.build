@@ -16,7 +16,17 @@ install_data('../assets/oxymot-icon.png',
   install_dir: get_option('datadir') / 'icons' / 'hicolor' / '1024x1024' / 'apps',
   rename: 'org.oxymot.App.png',
 )
-install_data('org.oxymot.App.desktop',
+# Desktop entry generated with the absolute binary path: a bare `Exec=oxymot`
+# is resolved via PATH, which does not include ~/.local/bin in graphical
+# sessions (GDM/Wayland does not source ~/.profile) — GNOME Shell then hides
+# the entry entirely. An absolute path works for any install prefix.
+desktop_conf = configuration_data()
+desktop_conf.set('BINDIR', get_option('prefix') / get_option('bindir'))
+configure_file(
+  input: 'org.oxymot.App.desktop.in',
+  output: 'org.oxymot.App.desktop',
+  configuration: desktop_conf,
+  install: true,
   install_dir: get_option('datadir') / 'applications',
 )
 # glib_compile_schemas: the schema XML is installed above but gnome.compile_schemas()
