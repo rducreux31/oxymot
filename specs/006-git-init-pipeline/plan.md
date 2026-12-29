@@ -16,7 +16,7 @@ Initialiser le projet Motus2 comme dépôt Git (commit initial, `.gitignore` vé
 
 **Testing**: Suite de tests existante basée sur GLib.Test, exécutée via `meson test -C build` (constitution III) ; validation du pipeline par push réel sur GitHub
 
-**Target Platform**: Runners GitHub Actions `ubuntu-latest` (build/test) ; container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` (build Flatpak, runtime GNOME 48 selon `packaging/flatpak/org.motus.json`) ; LXD via `snapcore/action-build` (build Snap, base core24)
+**Target Platform**: Runners GitHub Actions `ubuntu-latest` (build/test) ; container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` (build Flatpak, runtime GNOME 48 selon `packaging/flatpak/org.motus.App.json`) ; LXD via `snapcore/action-build` (build Snap, base core24)
 
 **Project Type**: Application desktop GNOME existante + infrastructure CI (workflows `.github/workflows/`)
 
@@ -72,7 +72,7 @@ meson.build                 # EXISTANT — inchangé
 src/                        # EXISTANT — inchangé
 tests/                      # EXISTANT — inchangé (unit/, integration/)
 packaging/
-├── flatpak/org.motus.json  # EXISTANT — utilisé par release.yml
+├── flatpak/org.motus.App.json  # EXISTANT (id org.motus.App — Flatpak exige ≥ 2 points) — utilisé par release.yml
 snap/
 └── snapcraft.yaml          # DÉPLACÉ depuis packaging/snap/ (source: . — layout racine requis par snapcore/action-build)
 ```

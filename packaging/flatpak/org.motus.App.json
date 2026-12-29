@@ -1,5 +1,5 @@
 {
-  "id": "org.motus",
+  "id": "org.motus.App",
   "runtime": "org.gnome.Platform",
   "runtime-version": "48",
   "sdk": "org.gnome.Sdk",

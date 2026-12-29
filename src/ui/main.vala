@@ -40,7 +40,7 @@ namespace Motus.UI {
         private bool quit_confirmed = false;
 
         public MotusApplication() {
-            Object(application_id: "org.motus",
+            Object(application_id: "org.motus.App",
                    flags: ApplicationFlags.DEFAULT_FLAGS);
         }
 

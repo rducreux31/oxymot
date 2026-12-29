@@ -59,7 +59,7 @@ jobs:
       - name: Build flatpak bundle
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: packaging/flatpak/org.motus.json
+          manifest-path: packaging/flatpak/org.motus.App.json
           bundle: motus.flatpak
 
       - name: Upload flatpak artifact

@@ -12,8 +12,8 @@
 
 ## R-002 : Action GitHub pour builder un paquet Flatpak
 
-- **Decision**: Utiliser `flatpak/flatpak-github-actions/flatpak-builder@v6` dans le container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` (options `--privileged`), avec `manifest-path: packaging/flatpak/org.motus.json` et production d'un bundle `.flatpak` uploadé en artefact.
-- **Rationale**: Les images container officielles Flathub embarquent `flatpak-builder` et les runtimes GNOME pré-installés. Le manifeste du projet cible `org.gnome.Platform` **48** (`packaging/flatpak/org.motus.json`), donc l'image `gnome-48` est alignée. C'est la méthode recommandée par la documentation Flathub pour les auteurs d'applications.
+- **Decision**: Utiliser `flatpak/flatpak-github-actions/flatpak-builder@v6` dans le container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` (options `--privileged`), avec `manifest-path: packaging/flatpak/org.motus.App.json` et production d'un bundle `.flatpak` uploadé en artefact.
+- **Rationale**: Les images container officielles Flathub embarquent `flatpak-builder` et les runtimes GNOME pré-installés. Le manifeste du projet cible `org.gnome.Platform` **48** (`packaging/flatpak/org.motus.App.json`), donc l'image `gnome-48` est alignée. C'est la méthode recommandée par la documentation Flathub pour les auteurs d'applications.
 - **Alternatives considered**:
   - Installer flatpak/flatpak-builder à la main sur `ubuntu-latest` : rejeté car il faudrait installer manuellement le runtime GNOME 48 et le SDK, long et fragile.
   - Image `gnome-47` ou autre version : rejetée car désalignée avec le runtime-version 48 du manifeste.
