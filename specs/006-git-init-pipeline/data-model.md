@@ -39,7 +39,7 @@ Pipeline de packaging sur tag de version.
 | `declencheur` | Événement Git | DOIT être le push d'un tag `v*.*.*` correspondant à MAJOR.MINOR.BUILD (FR-007, FR-008, R-004) |
 | `etapes` | Séquence d'exécution | DOIT inclure les étapes du workflow CI puis les jobs packaging Snap et Flatpak |
 | `artefact_snap` | Paquet Snap produit | DOIT être généré via `snapcore/action-build@v1` depuis `snap/snapcraft.yaml` et uploadé via `actions/upload-artifact@v4` (FR-007, R-001, R-006) |
-| `artefact_flatpak` | Bundle Flatpak produit | DOIT être généré via `flatpak/flatpak-github-actions/flatpak-builder@v6` (image `gnome-48`) depuis `packaging/flatpak/org.oxymot.json` et uploadé en artefact (FR-007, R-002, R-006) |
+| `artefact_flatpak` | Bundle Flatpak produit | DOIT être généré via `flatpak/flatpak-github-actions/flatpak-builder@v6` (image `gnome-48`) depuis `packaging/flatpak/org.oxymot.App.json` et uploadé en artefact (FR-007, R-002, R-006) |
 | `publication_store` | Publication Snap Store / Flathub | HORS SCOPE — DOIT rester manuelle (décision utilisateur) |
 
 **Transitions d'état** : `déclenché → build/test → packaging → succès (artefacts disponibles) | échec`. L'échec des tests DOIT empêcher l'étape packaging.
@@ -59,7 +59,7 @@ Fichier produit par le pipeline, téléchargeable depuis le run GitHub Actions.
 | Champ | Description | Règle de validation |
 |-------|-------------|---------------------|
 | `type` | Format | `snap` ou `flatpak` |
-| `source` | Manifeste utilisé | `snap/snapcraft.yaml` ou `packaging/flatpak/org.oxymot.json` |
+| `source` | Manifeste utilisé | `snap/snapcraft.yaml` ou `packaging/flatpak/org.oxymot.App.json` |
 | `disponibilite` | Accès | Téléchargeable depuis la page du run de release (SC-006) |
 
 ## Relations

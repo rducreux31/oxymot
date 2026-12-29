@@ -40,7 +40,7 @@ namespace Oxymot.UI {
         private bool quit_confirmed = false;
 
         public OxymotApplication() {
-            Object(application_id: "org.oxymot",
+            Object(application_id: "org.oxymot.App",
                    flags: ApplicationFlags.DEFAULT_FLAGS);
         }
 

@@ -59,7 +59,7 @@ jobs:
       - name: Build flatpak bundle
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: packaging/flatpak/org.oxymot.json
+          manifest-path: packaging/flatpak/org.oxymot.App.json
           bundle: oxymot.flatpak
 
       - name: Upload flatpak artifact
