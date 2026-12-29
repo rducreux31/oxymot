@@ -46,7 +46,7 @@ Guide de validation de bout en bout. Chaque scénario correspond à des critère
 | Symptôme | Piste |
 |----------|-------|
 | Le workflow CI ne se déclenche pas | Vérifier que `.github/workflows/ci.yml` est bien poussé sur la branche par défaut et que la syntaxe YAML est valide |
-| Échec à l'étape d'installation des dépendances | Vérifier les noms de paquets apt par rapport à `packaging/snap/snapcraft.yaml` |
+| Échec à l'étape d'installation des dépendances | Vérifier les noms de paquets apt par rapport à `snap/snapcraft.yaml` |
 | Échec du build Flatpak | Vérifier que l'image container `gnome-48` correspond au `runtime-version` de `packaging/flatpak/org.motus.json` |
 | Échec du build Snap | Vérifier les logs LXD/snapcraft du step `snapcore/action-build` |
 | Pipeline trop lent (> 10 min) | Envisager un cache de dépendances (réévaluation documentée dans research.md R-003) |

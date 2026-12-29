@@ -26,7 +26,7 @@ apps:
 parts:
   motus:
     plugin: meson
-    source: ../..
+    source: .
     meson-parameters:
       - --prefix=/usr
     build-packages:
