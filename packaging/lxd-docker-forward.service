@@ -1,0 +1,16 @@
+[Unit]
+Description=Allow LXD bridge forwarding through the Docker firewall
+Wants=docker.service snap.lxd.daemon.service
+After=docker.service snap.lxd.daemon.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c '/usr/sbin/iptables -C DOCKER-USER -i lxdbr0 -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I DOCKER-USER 1 -i lxdbr0 -j ACCEPT'
+ExecStart=/bin/sh -c '/usr/sbin/iptables -C DOCKER-USER -o lxdbr0 -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I DOCKER-USER 1 -o lxdbr0 -j ACCEPT'
+ExecStop=/bin/sh -c '/usr/sbin/iptables -D DOCKER-USER -i lxdbr0 -j ACCEPT 2>/dev/null || true'
+ExecStop=/bin/sh -c '/usr/sbin/iptables -D DOCKER-USER -o lxdbr0 -j ACCEPT 2>/dev/null || true'
+
+[Install]
+WantedBy=multi-user.target

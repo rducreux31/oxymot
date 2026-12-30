@@ -100,6 +100,7 @@ description: "Task list for feature: Initialisation Git & Pipeline CI"
 
 - [X] T013 [P] Update `README.md` at repository root: document the CI/release pipelines, how to read run results, and the manual store publication process; optionally add the GitHub Actions status badge
 - [X] T014 Run full end-to-end validation per `specs/006-git-init-pipeline/quickstart.md` (all 3 scenarios + troubleshooting table) and record results
+- [ ] T015 Observe the hosted Release workflow on the next tag after the GNOME 51 migration; verify the `gnome-51` job and both downloadable artifacts (local GNOME 51 build and image manifest already validated on 2026-12-30)
 
 ---
 

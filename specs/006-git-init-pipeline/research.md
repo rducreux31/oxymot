@@ -17,6 +17,7 @@
 - **Alternatives considered**:
   - Installer flatpak/flatpak-builder à la main sur `ubuntu-latest` : rejeté car il faudrait installer manuellement le runtime GNOME 48 et le SDK, long et fragile.
   - Image `gnome-47` ou autre version : rejetée car désalignée avec le runtime-version 48 du manifeste.
+- **Amendement 2026-12-30** : le runtime 48 étant en fin de support, le manifeste et le workflow cible désormais GNOME **51** et l'image `gnome-51`. L'existence de l'image CI et le build local GNOME 51 ont été validés ; l'observation du workflow hébergé reste à faire sur le prochain tag.
 
 ## R-003 : Environnement du job build + tests (Vala/Meson/GTK4)
 

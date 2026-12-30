@@ -28,9 +28,16 @@ namespace Oxymot.UI {
             // US2 (T007, FR-003…FR-005): the Oxymot logo replaces the plain text title
             // when it loads; the "OXYMOT" label is kept in code and shown only as
             // fallback if the picture cannot be created (never both at once).
+            // Lookup and texture decoding both throw on failure, unlike
+            // Gtk.Picture.for_resource(), whose missing-resource path cannot be
+            // caught reliably here.
             Gtk.Picture? logo = null;
             try {
-                logo = new Gtk.Picture.for_resource("/org/oxymot/images/oxymot-logo.png");
+                var logo_bytes = GLib.resources_lookup_data(
+                    "/org/oxymot/images/oxymot-logo.png",
+                    GLib.ResourceLookupFlags.NONE);
+                var logo_texture = Gdk.Texture.from_bytes(logo_bytes);
+                logo = new Gtk.Picture.for_paintable(logo_texture);
                 logo.content_fit = Gtk.ContentFit.CONTAIN;
                 logo.can_shrink = true;
                 logo.halign = Gtk.Align.CENTER;

@@ -16,7 +16,7 @@ Initialiser le projet Oxymot2 comme dépôt Git (commit initial, `.gitignore` v�
 
 **Testing**: Suite de tests existante basée sur GLib.Test, exécutée via `meson test -C build` (constitution III) ; validation du pipeline par push réel sur GitHub
 
-**Target Platform**: Runners GitHub Actions `ubuntu-latest` (build/test) ; container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-48` (build Flatpak, runtime GNOME 48 selon `packaging/flatpak/org.oxymot.App.json`) ; LXD via `snapcore/action-build` (build Snap, base core24)
+**Target Platform**: Runners GitHub Actions `ubuntu-latest` (build/test) ; container `ghcr.io/flathub-infra/flatpak-github-actions:gnome-51` (build Flatpak, runtime GNOME 51 selon `packaging/flatpak/org.oxymot.App.json`) ; LXD via `snapcore/action-build` (build Snap, base core24)
 
 **Project Type**: Application desktop GNOME existante + infrastructure CI (workflows `.github/workflows/`)
 
@@ -87,7 +87,7 @@ Aucune violation de la constitution — section non applicable.
 
 Voir [research.md](./research.md). Toutes les inconnues techniques sont résolues :
 
-- Actions officielles pour Snap (`snapcore/action-build@v1`) et Flatpak (`flatpak/flatpak-github-actions@v6`, image `gnome-48` alignée sur le runtime du manifeste)
+- Actions officielles pour Snap (`snapcore/action-build@v1`) et Flatpak (`flatpak/flatpak-github-actions@v6`, image `gnome-51` alignée sur le runtime du manifeste)
 - Image runner et dépendances Vala/GTK4 pour le job build/test
 - Stratégie de déclenchement (push/PR pour CI, tags `v*.*.*` pour release)
 

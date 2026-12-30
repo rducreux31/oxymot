@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-29
 
-**Status**: Draft
+**Status**: Implemented; all observable validation passes on 2026-12-30, including GNOME 51, Snap lint cleanup, persistent firewall, fallback and GSettings persistence. Remaining: title-bar scenario 1 is not observable in the current environment (T005), and hosted release CI must be observed on the next tag (T010).
 
 **Input**: User description: "ajouter une icone pour l'application et le logo du jeu sur la page d'accueil"
 
@@ -58,11 +58,11 @@ As a player, when I open the game I want to see the Oxymot logo on the home (sta
 - **FR-004**: The logo MUST scale proportionally to fit the available window width without distorting its aspect ratio.
 - **FR-005**: If the logo resource cannot be loaded, the starting page MUST fall back to the existing "OXYMOT" text title and remain fully functional.
 - **FR-006**: Displaying the logo MUST NOT remove or break any existing starting-page functionality (language selector, word-length selector, help checkbox, Play, Quit).
-- **FR-007**: The existing artwork files shipped in the project (`assets/oxymot-icon.*`, `assets/oxymot-logo.*`) MUST be used as the source of the icon and logo; no new artwork is created by this feature.
+- **FR-007**: The existing artwork files shipped in the project (`assets/oxymot-icon.*`, `assets/oxymot-logo.*`) MUST be used as the source of the icon and logo. `assets/oxymot-icon-512.png` MUST be a pre-resized derivative of `assets/oxymot-icon.png` and MUST be used as the raster icon for local, Snap and Flatpak installs to satisfy Flatpak's 512×512 maximum; no new design or build-time image tooling is introduced.
 
 ### Key Entities *(include if feature involves data)*
 
-- **Application icon artwork**: the existing Oxymot icon image (vector and raster variants) representing the application on desktop surfaces.
+- **Application icon artwork**: the existing Oxymot icon image (vector and raster variants), plus its pre-resized 512×512 raster derivative, representing the application on desktop surfaces.
 - **Game logo artwork**: the existing Oxymot logo image (vector and raster variants) displayed on the starting page.
 
 ## Success Criteria *(mandatory)*
@@ -77,7 +77,7 @@ As a player, when I open the game I want to see the Oxymot logo on the home (sta
 
 ## Assumptions
 
-- The artwork already exists in the project (`assets/oxymot-icon.svg/.png`, `assets/oxymot-logo.svg/.png`); this feature only wires it into the application and its packaging — no design work is included.
+- The original artwork exists in the project (`assets/oxymot-icon.svg/.png`, `assets/oxymot-logo.svg/.png`); this feature wires it into the application and its packaging. The only added image is the pre-resized `assets/oxymot-icon-512.png` derivative required by Flatpak — no design work is included.
 - The logo is displayed in addition to (or in place of) the plain "OXYMOT" text title at the top of the starting page; the exact visual arrangement is a design detail settled during planning, with the text title kept as fallback (FR-005).
 - "Application icon" covers the window icon, task switcher/dock representation, and the installed launcher entry; it does not include store listings or marketing material.
 - The application targets the GNOME desktop (per project constitution), so icon installation follows standard freedesktop/GNOME conventions.

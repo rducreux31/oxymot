@@ -2,6 +2,7 @@
 build/
 builddir/
 build-flatpak/
+.flatpak-builder/
 meson-private/
 meson-logs/
 meson-info/
@@ -11,6 +12,7 @@ meson-info/
 *.a
 *.so
 *.snap
+*.flatpak
 
 # Vala generated files (when generated in-source)
 *.c

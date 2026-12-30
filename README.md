@@ -138,7 +138,7 @@ Two workflows live in `.github/workflows/`:
   aligned with the `version` in `meson.build`), it first runs the same
   build + test job; only if green does it build the **Snap** package
   (`snapcore/action-build` from `snap/snapcraft.yaml`) and the
-  **Flatpak** bundle (`flatpak-builder` in the `gnome-48` container from
+  **Flatpak** bundle (`flatpak-builder` in the `gnome-51` container from
   `packaging/flatpak/org.oxymot.App.json`), and uploads both as downloadable artifacts
   on the run page.
 

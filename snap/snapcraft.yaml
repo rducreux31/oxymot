@@ -13,6 +13,14 @@ description: |
 grade: devel
 confinement: strict
 
+# GApplication registers its application ID on the session bus. Strict
+# confinement requires an explicit slot for AppArmor to allow that ownership.
+slots:
+  org-oxymot-app:
+    interface: dbus
+    bus: session
+    name: org.oxymot.App
+
 apps:
   oxymot:
     command: usr/bin/oxymot
@@ -38,3 +46,12 @@ parts:
       - libglib2.0-0
       - libgtk-4-1
       - libadwaita-1-0
+    # ELF audit on 2026-12-30 found no consumers of these libraries in the
+    # snap; the GSettings backend and dconf-service do not link against them.
+    override-prime: |
+      craftctl default
+      rm -f \
+        "$CRAFT_PRIME/usr/lib/x86_64-linux-gnu/libcolordprivate.so.2" \
+        "$CRAFT_PRIME/usr/lib/x86_64-linux-gnu/libcolordprivate.so.2.0.5" \
+        "$CRAFT_PRIME/usr/lib/x86_64-linux-gnu/libdconf.so.1" \
+        "$CRAFT_PRIME/usr/lib/x86_64-linux-gnu/libdconf.so.1.0.0"
