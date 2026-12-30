@@ -1,126 +1,125 @@
 # oxymot-dictionary-format: 2
-# fr curated dictionary — expanded seed with test words + corpus
+# fr curated dictionary — see NOTICE.md for attribution
 # Format: WORD<TAB>TIER<TAB>definition (E/M/H)
-# See NOTICE.md for attribution
 AALENIEN	M	Mot usage courant.
-AALENIENNE	M	Mot usage courant.
-AALENIENS	M	Mot usage courant.
-AALIYAH	M	Mot usage courant.
-AARSCHOT	E	Mot courant.
-AARTSELAAR	E	Mot courant.
-ABACULE	M	Mot usage courant.
-ABACULES	E	Mot courant.
-ABAISSA	M	Mot usage courant.
-ABAISSABLE	E	Mot courant.
-ABAISSAI	E	Mot courant.
-ABAISSAIS	E	Mot courant.
-ABAISSAIT	M	Mot usage courant.
-ABAISSAMES	E	Mot courant.
-ABAISSANT	E	Mot courant.
-ABAISSANTE	E	Mot courant.
-ABAISSANTS	E	Mot courant.
-ABAISSAS	E	Mot courant.
-ABAISSASSE	E	Mot courant.
-ABAISSAT	E	Mot courant.
-ABAISSATES	E	Mot courant.
-ABAISSE	M	Mot usage courant.
-ABAISSEE	E	Mot courant.
-ABAISSEES	E	Mot courant.
-ABAISSENT	E	Mot courant.
-ABAISSER	E	Mot courant.
-ABAISSERA	E	Mot courant.
-ABAISSERAI	E	Mot courant.
-ABAISSERAS	E	Mot courant.
-ABAISSEREZ	M	Mot usage courant.
-ABAISSES	E	Mot courant.
-ABAISSEUR	E	Mot courant.
-ABAISSEURS	M	Mot usage courant.
-ABAISSEZ	M	Mot usage courant.
-ABAISSIEZ	E	Mot courant.
-ABAISSIONS	M	Mot usage courant.
-ABAISSONS	E	Mot courant.
-ABAJOUE	H	Mot soutenu ou rare.
-ABAJOUES	M	Mot usage courant.
-ABALOBER	M	Mot usage courant.
-ABALONE	H	Mot soutenu ou rare.
-ABALONES	M	Mot usage courant.
-ABALOURDIR	M	Mot usage courant.
-ABANDON	H	Mot soutenu ou rare.
-ABANDONNA	M	Mot usage courant.
-ABANDONNAI	M	Mot usage courant.
-ABANDONNAS	M	Mot usage courant.
-ABANDONNAT	M	Mot usage courant.
-ABANDONNE	M	Mot usage courant.
-ABANDONNEE	M	Mot usage courant.
-ABANDONNER	H	Mot soutenu ou rare.
-ABANDONNES	H	Mot soutenu ou rare.
-ABANDONNEZ	H	Mot soutenu ou rare.
-ABANDONS	M	Mot usage courant.
-ABAQUES	H	Mot soutenu ou rare.
-ABASIES	H	Mot soutenu ou rare.
-ABASOURDI	M	Mot usage courant.
-ABASOURDIE	H	Mot soutenu ou rare.
-ABASOURDIR	H	Mot soutenu ou rare.
-ABASOURDIS	H	Mot soutenu ou rare.
-ABASOURDIT	H	Mot soutenu ou rare.
-ABATAGES	M	Mot usage courant.
-ABATARDI	M	Mot usage courant.
-ABATARDIE	M	Mot usage courant.
-ABATARDIR	M	Mot usage courant.
-ABATARDIS	M	Mot usage courant.
-ABATARDIT	M	Mot usage courant.
-ABATTABLE	M	Mot usage courant.
-ABATTAGE	H	Mot soutenu ou rare.
-ABATTAGES	H	Mot soutenu ou rare.
-ABATTAIS	H	Mot soutenu ou rare.
-ABATTAIT	H	Mot soutenu ou rare.
-ABATTANT	H	Mot soutenu ou rare.
-ABATTANTS	H	Mot soutenu ou rare.
-ABATTEES	H	Mot soutenu ou rare.
-ABATTENT	H	Mot soutenu ou rare.
-ABATTEUR	H	Mot soutenu ou rare.
-ABATTEURS	H	Mot soutenu ou rare.
-ABATTEUSE	H	Mot soutenu ou rare.
-ABATTIEZ	H	Mot soutenu ou rare.
-ABATTIMES	H	Mot soutenu ou rare.
-ABATTIONS	H	Mot soutenu ou rare.
-ABATTIS	M	Mot usage courant.
-ABATTISSE	H	Mot soutenu ou rare.
-ABATTIT	H	Mot soutenu ou rare.
-ABATTOIR	E	Mot courant.
-ABRICOT	M	Fruit orange à noyau, à chair juteuse et parfumée.
-ACABITS	E	Mot courant.
-ACCABLA	M	Mot usage courant.
-BAASISME	E	Mot courant.
-BABACHE	E	Mot courant.
-BABELAT	E	Mot courant.
-BABELLE	E	Mot courant.
-BABILLA	E	Mot courant.
-BABILLAGE	E	Mot courant.
-BABILLAGES	H	Mot soutenu ou rare.
-BABIOLE	H	Mot soutenu ou rare.
-BACHAIT	E	Mot courant.
-BACHANT	H	Mot soutenu ou rare.
-BACHENT	E	Mot courant.
-BALLAST	E	Lest servant à stabiliser un navire ou un ballon.
-BARAKAS	E	Mot courant.
-BEARNAISE	H	Mot soutenu ou rare.
-BEARNAISES	M	Mot usage courant.
-BEASSENT	M	Mot usage courant.
-BEATIFIA	H	Mot soutenu ou rare.
-BEATIFIAI	H	Mot soutenu ou rare.
-BEATIFIAIS	H	Mot soutenu ou rare.
-BEDEPHILE	H	Mot soutenu ou rare.
-BEDEPHILES	E	Mot courant.
-BELAIENT	H	Mot soutenu ou rare.
-BELASSIEZ	E	Mot courant.
-BELFORTAIN	H	Mot soutenu ou rare.
-BENEVOLE	M	Mot usage courant.
-EBAHIES	E	Mot courant.
-EBENIER	E	Mot courant.
-FROMAGE	M	aliment fabriqué à partir de lait caillé.
-GAGNANT	E	Mot courant.
-PERDANT	M	Mot usage courant.
-REPONSE	H	Mot soutenu ou rare.
-SOUHAIT	H	Mot soutenu ou rare.
-TABLEAU	M	Surface plane sur laquelle on écrit ou on dessine.
+AALENIENNE	M	Relatif à l’Aalénien, étage supérieur du Jurassique.
+AALENIENS	M	Relatif à l’Aalénien, étage supérieur du Jurassique.
+AALIYAH	M	Prénom féminin.
+AARSCHOT	E	Commune et ville de la province du Brabant flamand de la région flamande de Belgique.
+AARTSELAAR	E	Commune de la province d’Anvers de la région flamande de Belgique.
+ABACULE	M	Petit élément cubique d’une mosaïque.
+ABACULES	E	Petit élément cubique d’une mosaïque.
+ABAISSA	M	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSABLE	E	Que l’on peut abaisser.
+ABAISSAI	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSAIS	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSAIT	M	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSAMES	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSANT	E	Qui abaisse, qui rend inférieur moralement.
+ABAISSANTE	E	Qui abaisse, qui rend inférieur moralement.
+ABAISSANTS	E	Qui abaisse, qui rend inférieur moralement.
+ABAISSAS	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSASSE	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSAT	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSATES	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSE	M	Morceau de pâte aminci avec un rouleau à pâtisserie, qui forme la croûte inférieure d’une pâtisserie et servant à foncer un moule.
+ABAISSEE	E	Action de faire descendre quelque chose.
+ABAISSEES	E	Action de faire descendre quelque chose.
+ABAISSENT	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSER	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSERA	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSERAI	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSERAS	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSEREZ	M	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSES	E	Morceau de pâte aminci avec un rouleau à pâtisserie, qui forme la croûte inférieure d’une pâtisserie et servant à foncer un moule.
+ABAISSEUR	E	Muscle servant à abaisser une partie du corps.
+ABAISSEURS	M	Muscle servant à abaisser une partie du corps.
+ABAISSEZ	M	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSIEZ	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSIONS	M	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAISSONS	E	Mettre en position plus basse, faire descendre, diminuer la hauteur.
+ABAJOUE	H	Poche située entre la joue et la mâchoire de certains mammifères tels que les singes et les rongeurs, et leur servant de réserve à aliments.
+ABAJOUES	M	Poche située entre la joue et la mâchoire de certains mammifères tels que les singes et les rongeurs, et leur servant de réserve à aliments.
+ABALOBER	M	Étonner, ébahir, surprendre, avec une nuance admirative.
+ABALONE	H	Ormeau, nom usuel de Haliotis rubra, mollusque comestible de la famille des Haliotidae
+ABALONES	M	Ormeau, nom usuel de Haliotis rubra, mollusque comestible de la famille des Haliotidae
+ABALOURDIR	M	Rendre balourd, hébété, stupide.
+ABANDON	H	Acte de renoncer à une qualité, un emploi ou un poste.
+ABANDONNA	M	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNAI	M	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNAS	M	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNAT	M	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNE	M	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNEE	M	Personne qui a été laissée seule.
+ABANDONNER	H	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNES	H	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONNEZ	H	Ne plus vouloir de quelque chose ou de quelqu’un.
+ABANDONS	M	État d’une personne, d’une chose abandonnée.
+ABAQUES	H	Compteur à boules chinois pour le calcul.
+ABASIES	H	Perte plus ou moins complète de la faculté de marcher, d'origine neurologique ou psychologique, mais sans trouble de la force musculaire ni de la sensibilité. Elle coïncide généralement avec l’astasie.
+ABASOURDI	M	Extrêmement surpris.
+ABASOURDIE	H	Extrêmement surpris.
+ABASOURDIR	H	Assourdir, étourdir par un grand bruit.
+ABASOURDIS	H	Extrêmement surpris.
+ABASOURDIT	H	Assourdir, étourdir par un grand bruit.
+ABATAGES	M	Variante orthographique de abattage.
+ABATARDI	M	Dégénéré, avili.
+ABATARDIE	M	Altérer de façon à faire dégénérer par un mélange génétique.
+ABATARDIR	M	Altérer de façon à faire dégénérer par un mélange génétique.
+ABATARDIS	M	Altérer de façon à faire dégénérer par un mélange génétique.
+ABATARDIT	M	Altérer de façon à faire dégénérer par un mélange génétique.
+ABATTABLE	M	Qu’on peut abattre.
+ABATTAGE	H	Action d’abattre, de faire tomber les bois qui sont sur pied.
+ABATTAGES	H	Action d’abattre, de faire tomber les bois qui sont sur pied.
+ABATTAIS	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTAIT	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTANT	H	Partie d’un meuble d’un siège qu’on lève et qu’on abaisse suivant besoin.
+ABATTANTS	H	Pluriel dabattant.
+ABATTEES	H	Changement de cap d’un navire qui l’écarte de la direction du vent, action d’abattre.
+ABATTENT	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTEUR	H	Celui qui abat.
+ABATTEURS	H	Celui qui abat.
+ABATTEUSE	H	Celle qui abat .
+ABATTIEZ	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTIMES	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTIONS	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTIS	M	Amas de choses abattues, telles que bois, arbres, pierres, maisons.
+ABATTISSE	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTIT	H	Mettre à bas ; jeter à terre ; faire tomber.
+ABATTOIR	E	Bâtiment où l’on tue les bestiaux pour les boucheries.
+ABRICOT	M	Fruit à noyau, à la chair orange et parfumée.
+ACABITS	E	Fait référence à la nature, la bonne ou mauvaise qualité de certaines choses.
+ACCABLA	M	Faire succomber, faire tomber.
+BAASISME	E	Théorie du parti Baath, au Moyen-Orient.
+BABACHE	E	Joue d'un enfant.
+BABELAT	E	Bavarder.
+BABELLE	E	Bavarder.
+BABILLA	E	Parler beaucoup à propos de rien.
+BABILLAGE	E	Action de babiller.
+BABILLAGES	H	Action de babiller.
+BABIOLE	H	Jouet d’enfants.
+BACHAIT	E	Couvrir d’une bâche.
+BACHANT	H	Commune française, située dans le département du Nord.
+BACHENT	E	Couvrir d’une bâche.
+BALLAST	E	Lest permettant de gérer la stabilité, l’assiette ou la gîte d’un navire.
+BARAKAS	E	Nom de famille arabe.
+BEARNAISE	H	Préparation à base de beurre, de jaune d’œuf, d’échalote et d’estragon, servie pour relever les viandes.
+BEARNAISES	M	Préparation à base de beurre, de jaune d’œuf, d’échalote et d’estragon, servie pour relever les viandes.
+BEASSENT	M	Ouvrir la bouche d’étonnement, d’admiration ou de curiosité, regarder avec étonnement.
+BEATIFIA	H	Mettre au nombre des bienheureux.
+BEATIFIAI	H	Mettre au nombre des bienheureux.
+BEATIFIAIS	H	Mettre au nombre des bienheureux.
+BEDEPHILE	H	Amateur de bande dessinée.
+BEDEPHILES	E	Amateur de bande dessinée.
+BELAIENT	H	Pousser le cri du mouton et de la chèvre.
+BELASSIEZ	E	Pousser le cri du mouton et de la chèvre.
+BELFORTAIN	H	Relatif à Belfort, commune française située dans le Territoire de Belfort.
+BENEVOLE	M	Faire du bénévolat, vouloir le bien d’autrui.
+EBAHIES	E	Étonné fortement, surpris.
+EBENIER	E	Type de la famille des ébénacées, arbre qui fournit l’ébène noire.
+FROMAGE	M	Aliment moulé, obtenu à partir de la coagulation du lait suivie ou non de fermentation.
+GAGNANT	E	Qui gagne.
+PERDANT	M	Celui qui perd.
+REPONSE	H	Parole dite, ou acte effectué, en réaction à une question posée, une demande, ou à une déclaration, ou encore à un évènement.
+SOUHAIT	H	Vœu, désir qu’une chose s’accomplisse.
+TABLEAU	M	Peinture déplaçable exécuté sur un panneau de bois, sur une plaque de cuivre, sur une toile tendue sur un châssis, etc.

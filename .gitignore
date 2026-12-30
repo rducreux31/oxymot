@@ -37,3 +37,4 @@ venv/
 # Agent / spec tooling state
 .specify/
 .vibe/
+scripts/.wiktionary-cache/

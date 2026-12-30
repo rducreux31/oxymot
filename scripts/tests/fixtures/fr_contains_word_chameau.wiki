@@ -1,0 +1,4 @@
+== {{langue|fr}} ==
+=== {{S|nom|fr|m}} ===
+# [[Grand]] [[mammifère]] appelé '''chameau''' dans les [[désert]]s.
+# {{figuré|fr}} On le surnomme le '''chameau''' du désert.

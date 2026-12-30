@@ -1,0 +1,4 @@
+== {{langue|fr}} ==
+=== {{S|nom|fr|m}} ===
+# {{ébauche-déf|fr}}
+# {{référencement nécessaire|fr}}

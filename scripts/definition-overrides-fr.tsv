@@ -1,0 +1,11 @@
+# Maintainer definition overrides — French (feature 009, task T026).
+# Format: WORD<TAB>definition ('#' lines are comments).
+# Overrides are project-owned definitions applied after Wiktionnaire sense
+# selection; they must satisfy the non-containment rules (whole-word AND
+# substring, mirroring the runtime FR-007 test) or they are rejected.
+#
+# ABRICOT: the Wiktionnaire fruit sense ("Fruit de l'abricotier.") contains the
+# target as a substring (ABRICOTIER) and is rejected by the runtime rule; the
+# next qualifying sense is the slang "Vulve.", a misleading clue for the game.
+# Project-owned replacement:
+ABRICOT	Fruit à noyau, à la chair orange et parfumée.

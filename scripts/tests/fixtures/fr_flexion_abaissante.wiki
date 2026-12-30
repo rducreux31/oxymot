@@ -1,0 +1,8 @@
+== {{langue|fr}} ==
+=== {{S|adjectif|fr|flexion}} ===
+{{fr-accord-cons|a.be.sɑ̃|t|ms=abaissant}}
+'''abaissante''' {{pron|a.be.sɑ̃t|fr}}
+#''Féminin singulier de'' [[abaissant#fr-adj|abaissant]].
+
+=== {{S|prononciation}} ===
+* {{écouter|lang=fr|France (Lyon)||audio=LL-Q150 (fra)-Lyokoï-abaissante.wav}}

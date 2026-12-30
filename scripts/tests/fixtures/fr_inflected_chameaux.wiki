@@ -1,0 +1,3 @@
+== {{langue|fr}} ==
+=== {{S|nom|fr|m}} ===
+# ''Pluriel de'' [[chameau]].

@@ -1,0 +1,14 @@
+== {{langue|fr}} ==
+=== {{S|étymologie|fr}} ===
+: Du [[latin]] ''[[camelus]]''.
+=== {{S|nom|fr|m}} ===
+# [[Mammifère]] [[ongulé]] de la famille des [[Camelidés|camélidés]], caractérisé par la [[bosse]] qu'il porte sur le dos.
+#* ''Les chameaux sont domestiques ou sauvages.''
+# {{figuré|fr}} [[Personne]] qui porte de [[lourd]]s [[fardeau]]x.<ref>Exemple de référence à supprimer.</ref>
+## {{familier|fr}} [[Travailleur]] [[acharné]].
+=== {{S|pron|fr}} ===
+: \ka.mə.to\
+=== {{S|anagrammes|fr}} ===
+: {{anagrammes|fr|...}}
+=== {{S|verbe|fr|flexion}} ===
+# ''Première personne du singulier de l’indicatif présent de'' [[chameler]].
