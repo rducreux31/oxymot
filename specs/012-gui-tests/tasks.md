@@ -92,7 +92,7 @@
 
 - [X] T016 [US3] Update `.github/workflows/ci.yml`: add `xvfb` to the apt install step; change the test step to `xvfb-run -a meson test -C build --print-errorlogs` with step env `GDK_BACKEND: x11` and `WAYLAND_DISPLAY: ""` (research R-10; contracts/gui-tests.md §5)
 - [X] T017 [US3] Apply the identical test-step change to `.github/workflows/release.yml` (research R-10)
-- [ ] T018 [US3] Verify on a real push: CI runs the gui suites headlessly and passes; then introduce a deliberate UI regression (quickstart V6), confirm the pipeline fails naming the scenario, and revert (spec SC-003; quickstart V7)
+- [X] T018 [US3] Verify on a real push: CI runs the gui suites headlessly and passes; then introduce a deliberate UI regression (quickstart V6), confirm the pipeline fails naming the scenario, and revert (spec SC-003; quickstart V7)
 
 **Checkpoint**: US3 complete — CI systematically catches UI regressions.
 
