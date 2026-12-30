@@ -22,6 +22,31 @@ using Oxymot.I18n;
 using Oxymot.UI;
 
 namespace Oxymot.GuiTest {
+    // ---------- abort diagnostics ----------
+    // CI runners have different GTK/libadwaita versions than dev machines; if
+    // a test process aborts there (possibly silently, e.g. a fatal log inside
+    // a library), a backtrace on stderr pinpoints it. Installed by init_env().
+    [CCode (cheader_filename = "execinfo.h", cname = "backtrace")]
+    private extern static int c_backtrace(void* buffer, int size);
+    [CCode (cheader_filename = "execinfo.h", cname = "backtrace_symbols_fd")]
+    private extern static void c_backtrace_symbols_fd(void* buffer, int size, int fd);
+    [CCode (cheader_filename = "signal.h", cname = "signal")]
+    private extern static void* c_signal(int signum, AbortHandler handler);
+    [CCode (has_target = false)]
+    private delegate void AbortHandler(int signum);
+
+    private static void on_abort(int signum) {
+        void*[] buffer = new void*[64];
+        int n = c_backtrace(buffer, 64);
+        c_backtrace_symbols_fd(buffer, n, 2); // stderr
+        GLib.printerr("gui-test: aborted with signal %d\n", signum);
+        GLib.Process.exit(128 + signum);
+    }
+
+    private static void install_abort_handler() {
+        c_signal(6, on_abort); // SIGABRT
+    }
+
     // ---------- environment / settings isolation (R-06) ----------
 
     // Compile data/org.oxymot.gschema.xml into a temp dir and point GSettings
@@ -29,6 +54,7 @@ namespace Oxymot.GuiTest {
     // widget or Settings is created. GSETTINGS_BACKEND=memory is set both here
     // and in the meson test() environment.
     public static void init_env() {
+        install_abort_handler();
         GLib.Environment.set_variable("GSETTINGS_BACKEND", "memory", true);
         setup_schema();
         setup_icon_theme();
