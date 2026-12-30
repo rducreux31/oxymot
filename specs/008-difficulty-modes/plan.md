@@ -4,19 +4,19 @@
 
 ## Summary
 
-Add three difficulty levels (Easy / Medium / Hard) selected on the starting page, and replace the target-word source with a project-owned curated dictionary in which every word carries a definition that must not contain the word itself. Technically: a new versioned dictionary format (v2, tab-separated `WORD<TAB>TIER<TAB>definition`) loaded by the existing `liboxymot-dict` library alongside the current v1 lists — which are retained as guess-acceptance lists only (user-confirmed FR-008); a new `difficulty` GSettings key with the same mid-round lock pattern as `language`; `Round` gains a difficulty parameter and picks targets from the curated entries matching (language, length, tier); `EndRoundDialog` displays the definition on win/loss (never on abandon). The French v1 acceptance list is also regenerated from the **MPL 2.0 Dicollecte mirror** (LibreOffice/dictionaries), dropping the GPL-3.0 LouanBen/wordle-fr deviation (FR-015, user-confirmed 2026-12-30, research R-12). Version bump 1.3.0 → 1.4.0 (MINOR, additive).
+Add three difficulty levels (Easy / Medium / Hard) selected on the starting page, and replace the target-word source with a project-owned curated dictionary in which every word carries a definition that must not contain the word itself. Technically: a new versioned dictionary format (v2, tab-separated `WORD<TAB>TIER<TAB>definition`) loaded by the existing `liboxymot-dict` library alongside the current v1 lists — which are retained as guess-acceptance lists only (user-confirmed FR-008); a new `difficulty` GSettings key with the same mid-round lock pattern as `language`; `Round` gains a difficulty parameter and picks targets from the curated entries matching (language, length, tier); the definition is displayed on the game page throughout the round (user-confirmed 2026-12-30) and remains in `EndRoundDialog` on win/loss (never in the abandon dialog). The French v1 acceptance list is also regenerated from the **MPL 2.0 Dicollecte mirror** (LibreOffice/dictionaries), dropping the GPL-3.0 LouanBen/wordle-fr deviation (FR-015, user-confirmed 2026-12-30, research R-12). Version bump 1.3.0 → 1.4.0 (MINOR, additive).
 
 ## Technical Context
 
 **Language/Version**: Vala with the project's existing Meson toolchain; Python 3 for the build-time dictionary preparation/validation scripts (existing `scripts/prepare-dictionaries` pattern)
 **Primary Dependencies**: GLib/GObject (core, GTK-free), GTK4/libadwaita (UI only), existing Oxymot core and dictionary libraries (no new runtime dependency)
 **Storage**: Bundled GResource data files (`data/dictionaries/`), GSettings for the new `difficulty` key; no new persisted runtime state
-**Testing**: GLib Test framework; new headless unit suites (`test_curated_dictionary`, `test_difficulty`), amended `test_dictionary`/`test_settings`/`test_round`-style suites, new integration suite `test_difficulty_flow`; dictionary validation executed by the preparation script (SC-002); no automated IHM tests under the temporary constitution exception — manual IHM validation documented in quickstart.md
+**Testing**: GLib Test framework; new headless unit suites (`test_curated_dictionary`, `test_difficulty`), amended `test_settings`/round-style suites, new integration suite `test_difficulty_flow`; dictionary validation executed by the preparation script (SC-002); no automated IHM tests under the temporary constitution exception — manual IHM validation documented in quickstart.md
 **Target Platform**: GNOME desktop, Snap and Flatpak packaging
 **Project Type**: Desktop application with core/dictionary libraries and GTK UI
 **Performance Goals**: Negligible — curated dictionary is ≥1200 entries (SC-003); loading and O(1) lookups are trivial next to the existing ~200k-word acceptance lists
 **Constraints**: No CLI target or contract; no target word, definition, letters, positions, or guesses in logs; game rules (tier filtering, target selection) must live in GTK-free libraries; core stays GTK-free; difficulty locked mid-round; dictionary format versioned (constitution VI); all bundled dictionary data under public-distribution-compatible licenses with attribution in NOTICE.md (FR-015 — French list regenerated from the MPL 2.0 Dicollecte mirror, GPL-3.0 source dropped)
-**Scale/Scope**: 2 new data files (fr/en curated, ≥1200 entries total per SC-003), 1 new GSettings key, 1 new format version, ~4 amended source files, ~2 new + ~3 amended test files, 1 extended preparation script, definition display in the end-round dialog
+**Scale/Scope**: 2 new data files (fr/en curated, ≥1200 entries total per SC-003), 1 new GSettings key, 1 new format version, ~4 amended source files, ~2 new + ~3 amended test files, 1 extended preparation script, definition display on the game page and in the end-round dialog
 
 ## Constitution Check
 
@@ -26,7 +26,7 @@ Add three difficulty levels (Easy / Medium / Hard) selected on the starting page
 - **II. IHM-Only Game Interface — PASS**: no CLI mode or headless player interface; the preparation/validation scripts are maintainer build-time tools, not player interfaces (same status as the existing `scripts/prepare-dictionaries`).
 - **III. Test-First for Game Logic — PASS (planned)**: new and amended headless tests are written, user-approved, and observed RED before implementation. Automated IHM tests remain deferred by the 2026-12-29 user-approved exception; manual IHM validation is documented in quickstart.md and must not be claimed unless performed.
 - **IV. Integration Testing — PASS (planned)**: `test_difficulty_flow` exercises the public round contract end-to-end (per-tier target draws, deterministic targets, settings lock, definition exposure at round end) with the real curated data; all existing integration suites run as regression. Settings schema change covered by amended `test_settings`.
-- **V. Observability — PASS**: `log_round_start` gains only a `difficulty` field (level name, not secret); `log_dictionary_loaded` gains curated entry counts. No target word, definition, letters, positions, or guesses are ever logged (FR-013).
+- **V. Observability — PASS**: `log_round_start` gains only a `difficulty` field (level name, not secret); `log_dictionary_loaded` gains curated entry counts. No target word, definition, letters, positions, or guesses are ever logged (FR-013). Player-display rules are unchanged: the target word itself is still revealed only at round end (win/loss); the definition shown during play never contains the target word (FR-007), so it does not reveal the word.
 - **VI. Versioning — PASS**: new versioned dictionary format v2 ships alongside v1 (v1 files retained as acceptance lists — no breaking removal); new additive GSettings key with default `medium` preserves existing behavior for users who never open settings; application version 1.3.0 → 1.4.0 (MINOR).
 - **VII. Simplicity — PASS**: one new settings key, one new data-file format, one enum, tier filtering reuses the existing per-length list pattern; no new library or build target type. The curation effort is data work, not code complexity.
 
@@ -68,8 +68,9 @@ scripts/
 
 src/
 ├── dict/
-│   ├── dictionary.vala       # + CuratedDictionary class (format v2 loader, tier filter,
-│   │                          #   definition lookup); v1 Dictionary kept as acceptance list
+│   ├── dictionary.vala       # v1 loader unchanged; kept as guess-acceptance list
+│   ├── curated-dictionary.vala # NEW: CuratedDictionary class (format v2 loader, tier
+│   │                          #   filter, definition lookup)
 │   ├── difficulty.vala       # NEW: DifficultyLevel enum + GSettings string mapping
 │   └── meson.build           # register new file
 ├── core/
@@ -80,7 +81,8 @@ src/
 └── ui/
     ├── starting-page.vala     # + difficulty selector (Easy/Medium/Hard), locked mid-round
     ├── end-round-dialog.vala  # + definition display on win/loss; never on abandon
-    └── game-page.vala         # pass difficulty through to Round construction
+    └── game-page.vala         # pass difficulty through to Round construction; + definition
+                               #   display during the round (FR-012)
 
 tests/
 ├── unit/dict/
@@ -91,15 +93,15 @@ tests/
 │   ├── test_settings.vala             # amended: difficulty persistence/default (RED first)
 │   └── test_round.vala (or equivalent) # amended: tier-constrained target draw (RED first)
 └── integration/
-    ├── test_difficulty_flow.vala      # NEW (RED first): end-to-end per-tier rounds
-    └── test_settings.vala             # amended: difficulty lock mid-round (RED first)
+    └── test_difficulty_flow.vala      # NEW (RED first): end-to-end per-tier rounds,
+                                      #   difficulty lock mid-round, definition exposure
 ```
 
-**Structure Decision**: existing layout is reused; the feature adds one new source file (`difficulty.vala`), one new library class (`CuratedDictionary` in `dictionary.vala` or a sibling file), one new maintainer script, two new data files, and amends settings/round/logging/UI. No new library, module, or build target type.
+**Structure Decision**: existing layout is reused; the feature adds one new source file (`difficulty.vala`), one new library class (`CuratedDictionary` in `curated-dictionary.vala`), one new maintainer script, two new data files, and amends settings/round/logging/UI. No new library, module, or build target type.
 
 ## Phase 0: Research
 
-See [research.md](research.md). Resolved decisions: curated format v2 (TSV `WORD<TAB>TIER<TAB>definition`, header `# oxymot-dictionary-format: 2`, definition kept in original script for display, word normalized A–Z 7–10); "definition must not contain the word" implemented as whole-word token match after normalization (substring matching rejected — false positives); tier assignment at preparation time from frequency-ranked lists (fr: Lexique383 CC BY-SA 4.0; en: open frequency list) with maintainer per-word override, Hard covering low-frequency/sustained words; definitions bootstrapped from Wiktionary (CC BY-SA 4.0, attribution in NOTICE.md) then maintainer-reviewed; v1 lists retained as guess-acceptance lists (user-confirmed FR-008), with the French list regenerated from the MPL 2.0 Dicollecte mirror via LibreOffice/dictionaries (R-12, user-confirmed 2026-12-30 — drops the GPL-3.0 LouanBen/wordle-fr deviation, hunspell expansion via `unmunch` at preparation time); new `difficulty` GSettings key default `medium` with the existing mid-round lock pattern; `Round` takes difficulty and draws from curated entries matching (language, length, tier); definition shown on win/loss only, never on abandon; logging extended with non-secret fields only; MINOR bump to 1.4.0. No NEEDS CLARIFICATION remains.
+See [research.md](research.md). Resolved decisions: curated format v2 (TSV `WORD<TAB>TIER<TAB>definition`, header `# oxymot-dictionary-format: 2`, definition kept in original script for display, word normalized A–Z 7–10); "definition must not contain the word" implemented as whole-word token match after normalization (substring matching rejected — false positives); tier assignment at preparation time from frequency-ranked lists (fr: Lexique383 CC BY-SA 4.0; en: open frequency list) with maintainer per-word override, Hard covering low-frequency/sustained words; definitions bootstrapped from Wiktionary (CC BY-SA 4.0, attribution in NOTICE.md) then maintainer-reviewed; v1 lists retained as guess-acceptance lists (user-confirmed FR-008), with the French list regenerated from the MPL 2.0 Dicollecte mirror via LibreOffice/dictionaries (R-12, user-confirmed 2026-12-30 — drops the GPL-3.0 LouanBen/wordle-fr deviation, hunspell expansion via `unmunch` at preparation time); new `difficulty` GSettings key default `medium` with the existing mid-round lock pattern; `Round` takes difficulty and draws from curated entries matching (language, length, tier); definition shown on the game page during the whole round (user-confirmed 2026-12-30) and on win/loss at round end, never in the abandon dialog; logging extended with non-secret fields only; MINOR bump to 1.4.0. No NEEDS CLARIFICATION remains.
 
 ## Phase 1: Design
 
@@ -124,9 +126,13 @@ Round.with_target(..., difficulty, target_word):
   deterministic test constructor; validates target is in curated entries
   for (language, length, difficulty)                    # keeps tests honest about tiers
 
+During the round:
+  game page shows curated.definition_of(target) from round start to round end (FR-012,
+  user-confirmed 2026-12-30) — the clue from which the player deduces the word
 End-of-round:
   WIN or LOST  -> EndRoundDialog shows target word + curated.definition_of(target)
-  ABANDONED    -> target and definition stay hidden (existing FR-011 rule extended)
+  ABANDONED    -> end dialog shows neither target nor definition (R-08; the definition
+                  was already visible during play)
 ```
 
 - Difficulty is captured once at round construction, like `help-enabled`; the mid-round lock is structural (UI exposes no settings controls during a round), same pattern as `language`.

@@ -48,9 +48,9 @@
 
 ## R-08: Definition display timing
 
-- **Decision**: `EndRoundDialog` shows the definition together with the target word on WIN and LOSS. On ABANDONED, neither word nor definition is shown (extends the existing rule that the target stays hidden on abandon).
-- **Rationale**: Spec FR-012 (definition when the word is revealed at end of round) + spec assumption that definitions are not shown during play (would leak hints). Abandon deliberately never reveals the target (existing FR-011 of spec 001), so the definition — which would identify the word — stays hidden too.
-- **Alternatives considered**: Definition on demand during play (rejected — hint leak); definition only on loss (rejected — spec says win or loss).
+- **Decision** (revised 2026-12-30, user-confirmed): the definition of the target word is displayed on the game page throughout the round, from round start to round end — it is the clue from which the player deduces the word. `EndRoundDialog` additionally shows the definition together with the target word on WIN and LOSS. On ABANDONED, the end dialog shows neither word nor definition (extends the existing rule that the target stays hidden on abandon; the definition was already visible during play).
+- **Rationale**: User-confirmed gameplay change — the player must find the word corresponding to its definition, so the definition is visible during play. This makes FR-007 (definition must not contain the word) gameplay-critical rather than mere curation hygiene. Abandon deliberately never reveals the target in the end dialog (existing FR-011 of spec 001).
+- **Alternatives considered**: Definition on demand during play (rejected — user wants it permanently visible); definition only at round end (superseded by the user-confirmed change); definition only on loss (rejected — spec says win or loss).
 
 ## R-09: Logging
 

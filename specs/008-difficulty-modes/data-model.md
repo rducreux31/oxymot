@@ -62,7 +62,7 @@ The v1 loader is unchanged code-wise; its role becomes **guess acceptance only**
 | constructor | gains `difficulty`; target = `curated.pick_target(word_length, difficulty)` (FR-011) |
 | `with_target` (test constructor) | additionally validates the deterministic target is a curated entry for (language, length, difficulty) |
 | `submit_guess` | membership check unchanged, but against the v1 acceptance `Dictionary` (FR-008) |
-| end of round | on WIN/LOST the UI may query `curated.definition_of(target)`; on ABANDONED neither target nor definition is exposed (R-08) |
+| definition exposure | from round start the UI may query `curated.definition_of(target)` and display it on the game page throughout the round (FR-012, user-confirmed 2026-12-30); on WIN/LOST the end dialog shows it with the target word; on ABANDONED the end dialog exposes neither target nor definition (R-08) |
 
 ## Validation Rules (preparation time, `scripts/prepare-curated.py`)
 
@@ -71,8 +71,8 @@ Enforced per file before bundling; failure blocks the build of the data file (SC
 1. **V-D1 (format)**: header `# oxymot-dictionary-format: 2`; every non-comment line has exactly 3 tab-separated fields; tier code in {E, M, H}.
 2. **V-D2 (word)**: normalized form is pure A–Z, 7–10 letters; no duplicates (FR-009).
 3. **V-D3 (definition)**: non-empty (FR-006).
-4. **V-D4 (non-containment)**: no whole-word token of the normalized definition equals the normalized word (FR-007, R-02). Inflected-form near-misses are reported as warnings for maintainer review.
-5. **V-D5 (coverage)**: ≥50 entries per (language, tier, length) cell — 2 languages × 3 tiers × 4 lengths = 24 cells, ≥1200 entries total (SC-003).
+4. **V-D4 (non-containment)**: no whole-word token of the normalized definition equals the normalized word (FR-007, R-02). Inflected-form near-misses are reported as warnings for maintainer review — gameplay-critical since the definition is visible during the round (FR-012).
+5. **V-D5 (coverage)**: ≥50 entries per (language, tier, length) cell — 2 languages × 3 tiers × 4 lengths = 24 cells, ≥1200 entries total (SC-003). Without `--strict` this floor is reported as a warning only; with `--strict` (the mode used for bundling and release validation) it is an error and the file is not bundled.
 6. **V-D6 (acceptance cross-check)**: every curated word MUST also exist in the v1 acceptance list for the same language (a player must be able to type the target word as a guess).
 
 ## State Transitions
@@ -83,7 +83,8 @@ Settings.difficulty:  any value  --(round starts)-->  captured into Round (immut
                       Round ends --> settings editable again
 
 Round target:         constructed from curated (language, length, tier) cell; never changes
-                      during the round; definition retrievable only at round end (WIN/LOST).
+                      during the round; definition retrievable from round start (displayed
+                      during play) and shown at round end on WIN/LOST.
 ```
 
 ## Relationships

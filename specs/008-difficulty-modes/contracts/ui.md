@@ -14,7 +14,8 @@
 
 ## Game page
 
-- No new controls. The round is constructed with the captured difficulty; the UI passes it through and displays nothing new during play (definitions are never shown mid-round — they would leak hints about the target word).
+- No new controls. The round is constructed with the captured difficulty; the UI passes it through.
+- **Definition display (new, FR-012, user-confirmed 2026-12-30)**: the definition of the target word is displayed on the game page, visible from round start until the round ends — it is the clue from which the player deduces the word. Shown in the active language, original script preserved. The definition never contains the target word (FR-007), which is gameplay-critical now that it is visible during play.
 
 ## End-round dialog — definition display (new, FR-012)
 
@@ -22,7 +23,7 @@
 |---------------|-------------|------------|
 | Win | shown (existing) | **shown** (new) |
 | Loss | revealed (existing) | **shown** (new) |
-| Abandoned | never revealed (existing FR-011 of spec 001) | **never shown** — it would identify the hidden word |
+| Abandoned | never revealed (existing FR-011 of spec 001) | **never shown** in the end dialog (it was visible during play, but the dialog reveals nothing new) |
 
 - The definition is displayed in the active language, in its original script (accents preserved), below the target word.
 - No definition text ever appears in logs (FR-013).

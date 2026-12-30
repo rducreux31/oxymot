@@ -38,4 +38,4 @@ Schema id `org.oxymot`, path `/org/oxymot/` (file `data/org.oxymot.gschema.xml`)
 ## Test contract
 
 - Amended `tests/unit/core/test_settings.vala`: default is `medium`; set/get round-trip for each level; invalid value rejected.
-- Amended `tests/integration/test_settings.vala` / `test_settings_lock.vala`: difficulty cannot be changed mid-round; change applies to the next round.
+- New `tests/integration/test_difficulty_flow.vala` (T005): difficulty cannot be changed mid-round; change applies to the next round.
