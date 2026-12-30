@@ -9,14 +9,17 @@ French and English dictionaries are bundled offline; the language defaults to th
 locale (English fallback) and is changeable on the starting page.
 
 **The game is playable only through the graphical interface (IHM). No CLI game mode
-or debug executable is provided.** Current version: **1.4.0** (1.0.0 recorded the
+or debug executable is provided.** Current version: **1.6.0** (1.0.0 recorded the
 MAJOR bump for CLI removal; 1.1.0 adds the persistent discovered-letters row;
 1.2.0 adds the per-attempt one-minute timer; 1.4.0 adds difficulty modes with a
-curated dictionary and definition display).
+curated dictionary and definition display; 1.6.0 adds full FR/EN interface
+translation, definition placement between discovery row and grid, destructive
+styling on Abandon, Enter-to-play, and accessibility announcements).
 
 Built with **Spec Kit**; see `specs/001-oxymot-game/`, `specs/002-quit-abandon-game/`,
 `specs/003-help-reveal-letter/`, `specs/004-discovered-letters-row/`,
-`specs/005-attempt-timer/`, and `specs/008-difficulty-modes/`. CLI material
+`specs/005-attempt-timer/`, `specs/008-difficulty-modes/`, and
+`specs/010-ui-ergonomics/`. CLI material
 in the first two historical feature directories is withdrawn and must not be used as
 build or run instructions.
 
@@ -41,6 +44,21 @@ build or run instructions.
   each target letter is matched at most once.
 - French + English dictionaries bundled via GResource; accent-normalized A–Z input
   (é→E, ç→C, …) on both dictionary words and guesses.
+- **Full FR/EN interface translation**: every player-facing string (buttons, labels,
+  messages, dialogs, accessibility announcements) is available in both French and
+  English via the GTK-free `liboxymot-i18n` catalog library. The UI language follows
+  the game language selected on the starting page — switchable live on the starting
+  page, fixed for the duration of a round. French plural/agreement forms are handled
+  correctly (e.g. "1 essai" / "2 essais").
+- **Definition placement**: the target word's definition sits between the
+  discovered-letters row and the guess grid on the game page.
+- **Keyboard & visual feedback**: the Abandon button carries destructive-action
+  styling; pressing Enter on the starting page starts a round (Play button focused);
+  confirmation dialogs default to the safe (cancel) action.
+- **Accessibility**: all controls and game cells expose localized accessible names
+  via the GTK 4 `Gtk.Accessible` API — screen readers announce cell positions,
+  letters, and states (empty, filled, correct, wrong position, absent, expired,
+  discovered) in the active language.
 - Settings (language, word length, optional help) persisted via GSettings and
   changeable only on the starting page, never mid-round.
 - **Always-visible discovery row** above the grid (read-only): each correctly
@@ -59,8 +77,9 @@ build or run instructions.
 - **Abandon the current round**: confirmation is required; the round ends as
   *abandoned* — neither a win nor a loss, the complete target stays hidden — and the
   starting page is shown.
-- All game logic lives in two GTK-free libraries (`liboxymot-core`, `liboxymot-dict`)
-  and is exercised directly by automated headless tests, without a player-facing CLI.
+- All game logic lives in three GTK-free libraries (`liboxymot-core`, `liboxymot-dict`,
+  `liboxymot-i18n`) and is exercised directly by automated headless tests, without a
+  player-facing CLI.
 
 ## Prerequisites
 
@@ -93,9 +112,10 @@ scenarios are withdrawn.
 ```
 src/core/   liboxymot-core — GTK-free game logic (Word, scoring, Round, Settings, logging)
 src/dict/   liboxymot-dict — GTK-free dictionary lib (normalize, Language, Dictionary)
+src/i18n/   liboxymot-i18n — GTK-free string catalog (StringId, Catalog, FR/EN format helpers)
 src/ui/     oxymot         — GTK 4 / libadwaita app (thin renderer; no game logic)
 data/       dictionaries (GResource), GSettings schema
-tests/      unit/{core,dict} + integration (GLib.Test, run via `meson test`)
+tests/      unit/{core,dict,i18n} + integration (GLib.Test, run via `meson test`)
 packaging/  flatpak/org.oxymot.App.json
 snap/       snapcraft.yaml (Snap project, built from repo root)
 .github/    workflows/ci.yml (build+test), workflows/release.yml (Snap+Flatpak on tags)

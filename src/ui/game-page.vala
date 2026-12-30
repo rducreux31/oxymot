@@ -4,16 +4,35 @@
 // Above the grid sits the always-visible, read-only discovery row (feature 004):
 // it shows each correctly placed letter as soon as it is found, accumulates them
 // for the rest of the round, and displays the help letter in the same row.
-// A thin renderer: all rules live in the injected Round (liboxymot-core).
+// Feature 010: definition sits between the discovery row and the guess grid
+// (FR-001/FR-002); all strings from the i18n catalog (FR-004…FR-006); Abandon
+// button has destructive-action styling (FR-007); cells expose accessible
+// names/states (FR-009). A thin renderer: all rules live in the injected Round.
 using Oxymot.Core;
+using Oxymot.Dict;
+using Oxymot.I18n;
 
 namespace Oxymot.UI {
+    // Feature 010 (T014): UI-layer mapping from RejectReason (liboxymot-core) to
+    // StringId (liboxymot-i18n). Kept in the UI layer so liboxymot-i18n depends
+    // only on liboxymot-dict (plan.md, Project Structure; research R-06).
+    private static StringId reject_reason_to_string_id(RejectReason reason) {
+        switch (reason) {
+            case RejectReason.WRONG_LENGTH:       return StringId.REJECT_WRONG_LENGTH;
+            case RejectReason.NOT_IN_DICTIONARY:  return StringId.REJECT_NOT_IN_DICTIONARY;
+            case RejectReason.INVALID_CHARACTERS: return StringId.REJECT_INVALID_CHARACTERS;
+            case RejectReason.ROUND_ENDED:        return StringId.REJECT_ROUND_ENDED;
+            default:                              return StringId.REJECT_WRONG_LENGTH;
+        }
+    }
+
     public class GamePage : Gtk.Box {
         public signal void round_ended(Round round);
         public signal void quit_requested();   // T044 (FR-002)
         public signal void abandon_requested(); // T053 (FR-006)
 
         private Round round;
+        private Language lang; // Feature 010: fixed at construction (FR-005)
         private Gtk.Grid grid;
         private Gtk.Grid discovery_grid;
         private Gtk.Label[] discovery_cells;
@@ -23,6 +42,7 @@ namespace Oxymot.UI {
         private Gtk.Label definition_label; // Feature 008 (FR-012): target definition
         private Gtk.Box button_row;       // T044: Quit (+ Abandon in T053) under the grid
         private Gtk.Button abandon_button; // T053: visible only while IN_PROGRESS (FR-009)
+        private Gtk.Button quit_button;
         private Gtk.Label[] cells; // row-major: cells[row * n + col]
         private int n;             // word length (columns)
         private string current_input = "";
@@ -38,6 +58,7 @@ namespace Oxymot.UI {
         public GamePage(Round round) {
             Object(orientation: Gtk.Orientation.VERTICAL, spacing: 12);
             this.round = round;
+            this.lang = round.language; // Feature 010 (FR-005): fixed for the round
             this.n = round.word_length;
             halign = Gtk.Align.CENTER;
             valign = Gtk.Align.CENTER;
@@ -62,18 +83,13 @@ namespace Oxymot.UI {
             update_attempts_label();
             update_countdown_label();
 
-            // Feature 008 (FR-012): definition of the target word, displayed
-            // throughout the round — the clue from which the player deduces the word.
-            // Original script preserved (accents, punctuation).
-            definition_label = new Gtk.Label(round.target_definition);
-            definition_label.add_css_class("oxymot-definition");
-            definition_label.halign = Gtk.Align.CENTER;
-            definition_label.justify = Gtk.Justification.CENTER;
-            definition_label.wrap = true;
-            definition_label.max_width_chars = 60;
-            append(definition_label);
+            // Zone label above the discovery row (feature 010 addendum).
+            var discovered_label = new Gtk.Label(Catalog.get_string(lang, StringId.DISCOVERED_LABEL));
+            discovered_label.add_css_class("oxymot-zone-label");
+            discovered_label.halign = Gtk.Align.CENTER;
+            append(discovered_label);
 
-            // Discovery row directly above the guess grid (feature 004:
+            // Discovery row directly above the definition (feature 004:
             // data-model.md → discovery-row). Always visible from construction
             // with empty cells; refreshed after each accepted guess. Shows the
             // target letter at each discovered position (player-found greens
@@ -92,6 +108,24 @@ namespace Oxymot.UI {
             }
             append(discovery_grid);
             update_discovery_row();
+
+            // Zone label above the definition (feature 010 addendum).
+            var definition_zone_label = new Gtk.Label(Catalog.get_string(lang, StringId.DEFINITION_LABEL));
+            definition_zone_label.add_css_class("oxymot-zone-label");
+            definition_zone_label.halign = Gtk.Align.CENTER;
+            append(definition_zone_label);
+
+            // Feature 008 (FR-012) + feature 010 (FR-001/FR-002): definition of
+            // the target word, displayed throughout the round between the
+            // discovery row and the guess grid. Original script preserved
+            // (accents, punctuation). Only the position changed (research R-05).
+            definition_label = new Gtk.Label(round.target_definition);
+            definition_label.add_css_class("oxymot-definition");
+            definition_label.halign = Gtk.Align.CENTER;
+            definition_label.justify = Gtk.Justification.CENTER;
+            definition_label.wrap = true;
+            definition_label.max_width_chars = 60;
+            append(definition_label);
 
             // 8×N grid (FR-002).
             grid = new Gtk.Grid();
@@ -120,18 +154,27 @@ namespace Oxymot.UI {
             // handler applies the mid-round confirmation rule (T046).
             button_row = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             button_row.halign = Gtk.Align.CENTER;
-            abandon_button = new Gtk.Button.with_label("Abandon");
+            abandon_button = new Gtk.Button.with_label(Catalog.get_string(lang, StringId.ABANDON));
             abandon_button.add_css_class("pill");
+            // Feature 010 (FR-007, research R-03): destructive-action styling on
+            // Abandon (ends the round without win/loss). Quit stays neutral.
+            abandon_button.add_css_class("destructive-action");
             // Reclaim keyboard focus on the page so that cancelling the
             // confirmation dialog leaves the round fully playable (G-15/G-23):
             // the dialog returns focus to the widget focused before it opened.
             abandon_button.clicked.connect(() => { grab_focus(); abandon_requested(); });
             button_row.append(abandon_button);
-            var quit_button = new Gtk.Button.with_label("Quit");
+            quit_button = new Gtk.Button.with_label(Catalog.get_string(lang, StringId.QUIT));
             quit_button.add_css_class("pill");
             quit_button.clicked.connect(() => { grab_focus(); quit_requested(); });
             button_row.append(quit_button);
             append(button_row);
+
+            // Accessible names for buttons (FR-009).
+            abandon_button.update_property(Gtk.AccessibleProperty.LABEL,
+                Catalog.get_string(lang, StringId.ABANDON));
+            quit_button.update_property(Gtk.AccessibleProperty.LABEL,
+                Catalog.get_string(lang, StringId.QUIT));
 
             // Keyboard input (FR-003, FR-013): A-Z only, Enter validates, Backspace deletes.
             var keys = new Gtk.EventControllerKey();
@@ -149,10 +192,13 @@ namespace Oxymot.UI {
                     timer_source_id = 0;
                 }
             });
+
+            // Initial accessibility announcements for all cells (FR-009).
+            refresh_all_cell_announcements();
         }
 
         private void update_countdown_label() {
-            countdown_label.set_text("Time left: %ds".printf(remaining_seconds));
+            countdown_label.set_text(Catalog.format_countdown(lang, remaining_seconds));
         }
 
         // Budget reset (data-model.md → Remaining seconds): at construction,
@@ -201,6 +247,8 @@ namespace Oxymot.UI {
             reset_countdown(); // fresh budget for the next attempt
             update_attempts_label();
             update_discovery_row(); // the timeout may have revealed help
+            refresh_row_announcements(row, CellAnnounceState.EXPIRED);
+            refresh_discovery_announcements();
             if (round.status != RoundStatus.IN_PROGRESS) {
                 // Last-attempt timeout: the round is lost; the end-of-round
                 // dialog reveals the target exactly as with ordinary
@@ -213,7 +261,7 @@ namespace Oxymot.UI {
 
         private void update_attempts_label() {
             int display = int.min(round.attempts_used + 1, Round.MAX_ATTEMPTS);
-            attempts_label.set_text("Attempt %d/%d".printf(display, Round.MAX_ATTEMPTS));
+            attempts_label.set_text(Catalog.format_attempts(lang, display, Round.MAX_ATTEMPTS));
         }
 
         // Refresh every discovery cell from the round (feature 004;
@@ -241,6 +289,15 @@ namespace Oxymot.UI {
             }
         }
 
+        // Feature 010 (FR-009): map LetterState to CellAnnounceState.
+        private static CellAnnounceState letter_state_to_announce(LetterState s) {
+            switch (s) {
+                case LetterState.CORRECT_POSITION: return CellAnnounceState.CORRECT;
+                case LetterState.WRONG_POSITION:   return CellAnnounceState.WRONG_POSITION;
+                default:                           return CellAnnounceState.ABSENT;
+            }
+        }
+
         private void add_letter(string letter) {
             int row = round.attempts_used; // derived current row (T086)
             if (row >= Round.MAX_ATTEMPTS) return;
@@ -251,6 +308,8 @@ namespace Oxymot.UI {
             cell.set_text(letter);
             cell.add_css_class("filled");
             message_label.set_text("");
+            // Feature 010 (FR-009): update cell announcement on input.
+            announce_cell(row, col, letter, CellAnnounceState.FILLED);
         }
 
         private void delete_last() {
@@ -261,6 +320,8 @@ namespace Oxymot.UI {
             var cell = cells[row * n + col];
             cell.set_text("");
             cell.remove_css_class("filled");
+            // Feature 010 (FR-009): update cell announcement on delete.
+            announce_cell(row, col, "", CellAnnounceState.EMPTY);
         }
 
         private void submit_current() {
@@ -269,8 +330,9 @@ namespace Oxymot.UI {
             var res = round.submit_guess(current_input);
             if (!res.accepted) {
                 // Rejected: show reason, grid + counter + countdown unchanged
-                // (FR-011, FR-014, FR-010).
-                message_label.set_text(res.reason.to_message());
+                // (FR-011, FR-014, FR-010). Feature 010: message from catalog.
+                message_label.set_text(
+                    Catalog.get_string(lang, reject_reason_to_string_id(res.reason)));
                 return;
             }
             message_label.set_text("");
@@ -279,12 +341,16 @@ namespace Oxymot.UI {
             if (g != null) {
                 for (int col = 0; col < n; col++) {
                     cells[row * n + col].add_css_class(state_to_css(g.evaluations[col]));
+                    // Feature 010 (FR-009): update cell announcement after evaluation.
+                    string letter = current_input.substring(col, 1);
+                    announce_cell(row, col, letter, letter_state_to_announce(g.evaluations[col]));
                 }
             }
             current_input = "";
             reset_countdown(); // fresh budget for the next attempt (T086)
             update_attempts_label();
             update_discovery_row();
+            refresh_discovery_announcements();
             if (round.status != RoundStatus.IN_PROGRESS) {
                 // T053 (FR-009): no Abandon control once the round has ended.
                 abandon_button.visible = false;
@@ -312,6 +378,49 @@ namespace Oxymot.UI {
                 return true;
             }
             return false;
+        }
+
+        // --- Feature 010 (FR-009): accessibility announcements ---
+        // GTK widgets have implicit accessible roles; we set localized LABEL
+        // properties on cells for screen-reader announcements.
+
+        // Announce a single guess-grid cell (1-based row/col for display).
+        private void announce_cell(int row, int col, string letter, CellAnnounceState state) {
+            string announcement = Catalog.format_cell_announcement(
+                lang, row + 1, col + 1, letter, state);
+            cells[row * n + col].update_property(
+                Gtk.AccessibleProperty.LABEL, announcement);
+        }
+
+        // Refresh announcements for an entire row (used on timeout).
+        private void refresh_row_announcements(int row, CellAnnounceState state) {
+            for (int col = 0; col < n; col++) {
+                string letter = cells[row * n + col].get_text();
+                announce_cell(row, col, letter, state);
+            }
+        }
+
+        // Refresh all discovery-row cell announcements from current round state.
+        private void refresh_discovery_announcements() {
+            for (int col = 0; col < n; col++) {
+                bool discovered = round.is_discovered(col);
+                string letter = discovered
+                    ? round.target.letters.substring(col, 1) : "";
+                string announcement = Catalog.format_discovery_announcement(
+                    lang, col + 1, letter, discovered);
+                discovery_cells[col].update_property(
+                    Gtk.AccessibleProperty.LABEL, announcement);
+            }
+        }
+
+        // Initial announcements for all cells at construction (all empty).
+        private void refresh_all_cell_announcements() {
+            for (int row = 0; row < Round.MAX_ATTEMPTS; row++) {
+                for (int col = 0; col < n; col++) {
+                    announce_cell(row, col, "", CellAnnounceState.EMPTY);
+                }
+            }
+            refresh_discovery_announcements();
         }
     }
 }

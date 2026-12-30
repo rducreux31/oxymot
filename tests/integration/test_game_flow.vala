@@ -128,7 +128,6 @@ void test_us_1_5_not_in_dictionary_rejected() {
     var res = round.submit_guess("ZZZZZZZ");
     assert(!res.accepted);
     assert(res.reason == RejectReason.NOT_IN_DICTIONARY);
-    assert(res.reason.to_message() == "not in dictionary");
     assert(round.attempts_used == 0);   // no attempt consumed
     assert(round.guesses.length == 0);  // grid unchanged
     assert(round.status == RoundStatus.IN_PROGRESS);
@@ -140,7 +139,6 @@ void test_us_1_6_wrong_length_rejected() {
     var res = round.submit_guess("ABRICOT"); // 7 letters, round is 9
     assert(!res.accepted);
     assert(res.reason == RejectReason.WRONG_LENGTH);
-    assert(res.reason.to_message() == "wrong length");
     assert(round.attempts_used == 0);
     assert(round.guesses.length == 0);
 }

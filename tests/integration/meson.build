@@ -1,12 +1,14 @@
 # Integration tests (constitution IV): GResource dictionary loading,
-# full round flow, settings schema, help flow, replay.
+# full round flow, settings schema, help flow, replay, i18n catalog × settings.
 
-integration_deps = [glib_dep, gobject_dep, gio_dep, oxymot_core_dep, oxymot_dict_dep]
+integration_deps = [glib_dep, gobject_dep, gio_dep, oxymot_core_dep, oxymot_dict_dep, oxymot_i18n_dep]
 integration_vala_args = [
   '--vapidir=' + oxymot_core_vapi_dir,
   '--vapidir=' + oxymot_dict_vapi_dir,
+  '--vapidir=' + oxymot_i18n_vapi_dir,
   '--pkg', 'oxymot-core',
   '--pkg', 'oxymot-dict',
+  '--pkg', 'oxymot-i18n',
 ]
 
 # Tests that link the libraries directly (headless round flow).
@@ -27,7 +29,7 @@ settings_test_env = [
   'GSETTINGS_BACKEND=memory',
   'OXYMOT_SCHEMA_DIR=' + meson.project_source_root() / 'data',
 ]
-foreach t : ['test_settings', 'test_settings_lock', 'test_replay', 'test_help_flow']
+foreach t : ['test_settings', 'test_settings_lock', 'test_replay', 'test_help_flow', 'test_i18n_settings']
   exe = executable(t,
     files(t + '.vala'),
     oxymot_resources,

@@ -19,13 +19,15 @@ oxymot_ui = executable('oxymot',
   dependencies: [
     glib_dep, gobject_dep, gio_dep,
     gtk_dep, adwaita_dep,
-    oxymot_core_dep, oxymot_dict_dep,
+    oxymot_core_dep, oxymot_dict_dep, oxymot_i18n_dep,
   ],
   vala_args: [
     '--vapidir=' + oxymot_core_vapi_dir,
     '--vapidir=' + oxymot_dict_vapi_dir,
+    '--vapidir=' + oxymot_i18n_vapi_dir,
     '--pkg', 'oxymot-core',
     '--pkg', 'oxymot-dict',
+    '--pkg', 'oxymot-i18n',
   ],
   install: true,
 )

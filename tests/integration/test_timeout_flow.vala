@@ -125,7 +125,7 @@ static void do_guess(Round round, FlowModel model, string word, string context) 
     var res = round.submit_guess(word);
     if (!res.accepted) {
         GLib.error("%s: expected accepted guess %s (reason: %s)",
-                   context, word, res.reason.to_message());
+                   context, word, res.reason.to_string());
     }
     model.accepted_guess(word, round.target.letters);
     model.check(round, context);

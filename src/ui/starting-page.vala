@@ -2,8 +2,13 @@
 // US2 (T029): full settings page — language selector (Français/English) and
 // word-length selector (7-10), both persisted via GSettings on change. This is the
 // ONLY place settings can be changed (FR-008); the GamePage exposes no settings.
+// Feature 010: all player-facing strings rendered from the i18n catalog (FR-004…FR-006);
+// live retranslation on language-dropdown change (research R-07); Play button focus
+// on realize for Enter-to-play (FR-008, research R-04); accessible names on all
+// controls (FR-009, contracts/ui-accessibility.md §D).
 using Oxymot.Core;
 using Oxymot.Dict;
+using Oxymot.I18n;
 
 namespace Oxymot.UI {
     public class StartingPage : Gtk.Box {
@@ -15,6 +20,11 @@ namespace Oxymot.UI {
         private Gtk.SpinButton length_spin;
         private Gtk.DropDown difficulty_dropdown; // Feature 008 (FR-001)
         private Gtk.CheckButton help_checkbox;
+        private Gtk.Label language_label;
+        private Gtk.Label length_label;
+        private Gtk.Label difficulty_label;
+        private Gtk.Button play_button;
+        private Gtk.Button quit_button;
 
         public StartingPage(Oxymot.Core.Settings settings) {
             Object(orientation: Gtk.Orientation.VERTICAL, spacing: 18);
@@ -29,9 +39,6 @@ namespace Oxymot.UI {
             // US2 (T007, FR-003…FR-005): the Oxymot logo replaces the plain text title
             // when it loads; the "OXYMOT" label is kept in code and shown only as
             // fallback if the picture cannot be created (never both at once).
-            // Lookup and texture decoding both throw on failure, unlike
-            // Gtk.Picture.for_resource(), whose missing-resource path cannot be
-            // caught reliably here.
             Gtk.Picture? logo = null;
             try {
                 var logo_bytes = GLib.resources_lookup_data(
@@ -53,9 +60,11 @@ namespace Oxymot.UI {
             }
 
             // Language selector (FR-007, FR-009): Français / English, persisted on change.
+            // Endonyms never translate (contracts/i18n-catalog.md).
             var lang_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             lang_box.halign = Gtk.Align.CENTER;
-            lang_box.append(new Gtk.Label("Language:"));
+            language_label = new Gtk.Label("");
+            lang_box.append(language_label);
             var lang_model = new Gtk.StringList(new string[] { "Français", "English" });
             var expr = new Gtk.PropertyExpression(typeof(Gtk.StringObject), null, "string");
             language_dropdown = new Gtk.DropDown(lang_model, expr);
@@ -64,6 +73,7 @@ namespace Oxymot.UI {
             language_dropdown.selected = (settings.language == Language.FR) ? 0u : 1u;
             language_dropdown.notify["selected"].connect(() => {
                 settings.language = (language_dropdown.selected == 0u) ? Language.FR : Language.EN;
+                retranslate(); // Feature 010 (FR-005): live update on language change
             });
             lang_box.append(language_dropdown);
             append(lang_box);
@@ -71,7 +81,8 @@ namespace Oxymot.UI {
             // Word-length selector (FR-001): integer choice 7-10, persisted on change.
             var length_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             length_box.halign = Gtk.Align.CENTER;
-            length_box.append(new Gtk.Label("Word length:"));
+            length_label = new Gtk.Label("");
+            length_box.append(length_label);
             length_spin = new Gtk.SpinButton.with_range(Word.MIN_GAME_LENGTH,
                                                         Word.MAX_GAME_LENGTH, 1);
             length_spin.value = settings.word_length;
@@ -86,16 +97,9 @@ namespace Oxymot.UI {
             // persisted on change. Localized labels per active language.
             var diff_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             diff_box.halign = Gtk.Align.CENTER;
-            diff_box.append(new Gtk.Label("Difficulty:"));
-            string[] diff_labels;
-            if (settings.language == Language.FR) {
-                diff_labels = new string[] { "Facile", "Moyen", "Difficile" };
-            } else {
-                diff_labels = new string[] { "Easy", "Medium", "Hard" };
-            }
-            var diff_model = new Gtk.StringList(diff_labels);
-            var diff_expr = new Gtk.PropertyExpression(typeof(Gtk.StringObject), null, "string");
-            difficulty_dropdown = new Gtk.DropDown(diff_model, diff_expr);
+            difficulty_label = new Gtk.Label("");
+            diff_box.append(difficulty_label);
+            difficulty_dropdown = new Gtk.DropDown(null, null);
             // Set initial selection BEFORE connecting (same pattern as language).
             switch (settings.difficulty) {
                 case DifficultyLevel.EASY:   difficulty_dropdown.selected = 0u; break;
@@ -113,7 +117,7 @@ namespace Oxymot.UI {
             append(diff_box);
 
             // Opt-in help is configurable only here, before a round starts.
-            help_checkbox = new Gtk.CheckButton.with_label("Enable automatic help");
+            help_checkbox = new Gtk.CheckButton();
             help_checkbox.halign = Gtk.Align.CENTER;
             help_checkbox.active = settings.help_enabled;
             help_checkbox.toggled.connect(() => {
@@ -126,16 +130,67 @@ namespace Oxymot.UI {
             // on this screen, so no confirmation (FR-010).
             var buttons = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             buttons.halign = Gtk.Align.CENTER;
-            var play_button = new Gtk.Button.with_label("Play");
+            play_button = new Gtk.Button();
             play_button.add_css_class("suggested-action");
             play_button.add_css_class("pill");
             play_button.clicked.connect(() => play());
             buttons.append(play_button);
-            var quit_button = new Gtk.Button.with_label("Quit");
+            quit_button = new Gtk.Button();
             quit_button.add_css_class("pill");
             quit_button.clicked.connect(() => quit_requested());
             buttons.append(quit_button);
             append(buttons);
+
+            // Feature 010 (FR-004…FR-006, research R-07): apply catalog strings at
+            // construction, then on every language change via retranslate().
+            retranslate();
+
+            // Feature 010 (FR-008, research R-04): grab keyboard focus on the Play
+            // button when the page is realized — native GTK 4 Enter/Space activation
+            // gives Enter-to-play without a custom key controller.
+            realize.connect(() => { play_button.grab_focus(); });
+        }
+
+        // Feature 010 (research R-07): re-apply all catalog strings for the current
+        // settings.language. Runs at construction and on every language-dropdown
+        // change. Rebuilds the difficulty dropdown model preserving selection.
+        // Also refreshes accessible names (FR-009, contracts/ui-accessibility.md §D).
+        private void retranslate() {
+            var lang = settings.language;
+
+            language_label.set_text(Catalog.get_string(lang, StringId.LANGUAGE_LABEL));
+            length_label.set_text(Catalog.get_string(lang, StringId.WORD_LENGTH_LABEL));
+            difficulty_label.set_text(Catalog.get_string(lang, StringId.DIFFICULTY_LABEL));
+            help_checkbox.set_label(Catalog.get_string(lang, StringId.HELP_CHECKBOX));
+            play_button.set_label(Catalog.get_string(lang, StringId.PLAY));
+            quit_button.set_label(Catalog.get_string(lang, StringId.QUIT));
+
+            // Rebuild difficulty dropdown items in the current language, preserving
+            // the current selection (research R-07).
+            uint current_selection = difficulty_dropdown.selected;
+            string[] diff_labels = {
+                Catalog.get_string(lang, StringId.DIFFICULTY_EASY),
+                Catalog.get_string(lang, StringId.DIFFICULTY_MEDIUM),
+                Catalog.get_string(lang, StringId.DIFFICULTY_HARD),
+            };
+            var diff_model = new Gtk.StringList(diff_labels);
+            var diff_expr = new Gtk.PropertyExpression(typeof(Gtk.StringObject), null, "string");
+            difficulty_dropdown.set_model(diff_model);
+            difficulty_dropdown.set_expression(diff_expr);
+            difficulty_dropdown.selected = current_selection;
+
+            // Accessible names (FR-009; contracts/ui-accessibility.md §D).
+            update_accessible(language_dropdown, Catalog.get_string(lang, StringId.LANGUAGE_LABEL));
+            update_accessible(length_spin, Catalog.get_string(lang, StringId.WORD_LENGTH_LABEL));
+            update_accessible(difficulty_dropdown, Catalog.get_string(lang, StringId.DIFFICULTY_LABEL));
+            update_accessible(help_checkbox, Catalog.get_string(lang, StringId.HELP_CHECKBOX));
+            update_accessible(play_button, Catalog.get_string(lang, StringId.PLAY));
+            update_accessible(quit_button, Catalog.get_string(lang, StringId.QUIT));
+        }
+
+        // Helper: set the accessible label property on a widget (FR-009).
+        private static void update_accessible(Gtk.Widget w, string label) {
+            w.update_property(Gtk.AccessibleProperty.LABEL, label);
         }
     }
 }

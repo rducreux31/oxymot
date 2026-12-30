@@ -1,8 +1,11 @@
 // oxymot — GTK 4 / libadwaita application entry + navigation shell.
-// Thin renderer of liboxymot-core / liboxymot-dict (constitution I): no game rules
-// live here — the UI only renders Round/Dictionary/Settings state and forwards input.
+// Thin renderer of liboxymot-core / liboxymot-dict / liboxymot-i18n
+// (constitution I): no game rules live here — the UI only renders
+// Round/Dictionary/Settings state and forwards input.
+// Feature 010: all player-facing strings from the i18n catalog (FR-004…FR-006).
 using Oxymot.Core;
 using Oxymot.Dict;
+using Oxymot.I18n;
 
 namespace Oxymot.UI {
     // Cell + layout styles (contracts/ui.md visual conventions). Colors use the
@@ -25,6 +28,14 @@ namespace Oxymot.UI {
         .oxymot-message { color: #c94f4f; min-height: 1.6em; }
         .oxymot-attempts { font-weight: bold; }
         .oxymot-timer { font-weight: bold; min-width: 8.5em; }
+        .oxymot-zone-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: alpha(currentColor, 0.55);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
         .oxymot-definition {
             font-style: italic;
             color: alpha(currentColor, 0.75);
@@ -107,10 +118,13 @@ namespace Oxymot.UI {
             bool round_active = current_round != null &&
                                 current_round.status == RoundStatus.IN_PROGRESS;
             if (round_active && !quit_confirmed) {
+                // Feature 010: strings from the catalog in the round's language.
+                var lang = current_round.language;
                 var dialog = new ConfirmDialog(
-                    "Quit Oxymot?",
-                    "The round in progress will be lost.",
-                    "Quit");
+                    Catalog.get_string(lang, StringId.QUIT_CONFIRM_HEADING),
+                    Catalog.get_string(lang, StringId.QUIT_CONFIRM_BODY),
+                    Catalog.get_string(lang, StringId.QUIT),
+                    Catalog.get_string(lang, StringId.CANCEL));
                 dialog.confirmed.connect(() => {
                     quit_confirmed = true;
                     window.close(); // re-enters close-request; now allowed
@@ -154,10 +168,12 @@ namespace Oxymot.UI {
             // asks for confirmation; on confirm the round ends as ABANDONED
             // (T051) and the starting page is shown; on cancel nothing changes.
             page.abandon_requested.connect(() => {
+                // Feature 010: strings from the catalog in the round's language.
                 var dialog = new ConfirmDialog(
-                    "Abandon round?",
-                    "The current round will end without a win or a loss.",
-                    "Abandon");
+                    Catalog.get_string(lang, StringId.ABANDON_CONFIRM_HEADING),
+                    Catalog.get_string(lang, StringId.ABANDON_CONFIRM_BODY),
+                    Catalog.get_string(lang, StringId.ABANDON),
+                    Catalog.get_string(lang, StringId.CANCEL));
                 dialog.confirmed.connect(() => {
                     if (current_round != null) {
                         current_round.abandon(); // T051 (FR-007)

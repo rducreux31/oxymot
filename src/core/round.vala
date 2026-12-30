@@ -42,17 +42,6 @@ namespace Oxymot.Core {
         NOT_IN_DICTIONARY,
         INVALID_CHARACTERS,
         ROUND_ENDED;
-
-        // Human-readable message for the UI message area (contracts/ui.md GamePage).
-        public string to_message() {
-            switch (this) {
-                case RejectReason.WRONG_LENGTH:       return "wrong length";
-                case RejectReason.NOT_IN_DICTIONARY:  return "not in dictionary";
-                case RejectReason.INVALID_CHARACTERS: return "invalid characters";
-                case RejectReason.ROUND_ENDED:        return "round is over";
-                default:                              return "";
-            }
-        }
     }
 
     public class Guess : GLib.Object {
