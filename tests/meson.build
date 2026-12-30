@@ -4,3 +4,4 @@
 
 subdir('unit')
 subdir('integration')
+subdir('gui')

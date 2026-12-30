@@ -216,6 +216,17 @@ namespace Oxymot.UI {
                 countdown_label.visible = false;
                 return false;
             }
+            countdown_tick();
+            return true;
+        }
+
+        // Feature 012 (T004, research R-05): the per-second countdown logic
+        // extracted into a single callable method — one-second advance plus the
+        // timeout transition at zero. The production GLib.Timeout wiring above
+        // calls this same method; GUI tests call it directly N times to
+        // simulate N seconds with no wall-clock dependence (spec FR-010).
+        // Test-only seam, not a player interface (constitution II).
+        public void countdown_tick() {
             if (remaining_seconds > 0) {
                 remaining_seconds--;
                 update_countdown_label();
@@ -223,7 +234,6 @@ namespace Oxymot.UI {
                     on_attempt_timeout(); // T088 (US2): budget elapsed
                 }
             }
-            return true;
         }
 
         // T088 (US2; contracts/ui.md → GamePage timeout behavior): the
