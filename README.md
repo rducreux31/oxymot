@@ -2,11 +2,23 @@
 
 # Oxymot — Multilingual Word-Guessing Game
 
+![Oxymot logo](assets/oxymot-logo.png)
+
 A single-player, offline GNOME desktop game (Vala / GTK 4 / libadwaita) implementing
 the Oxymot word-guessing rules: guess a 7–10 letter target word in 8 attempts with
 green/orange/red per-letter feedback (standard Wordle repeated-letter rule).
 French and English dictionaries are bundled offline; the language defaults to the OS
 locale (English fallback) and is changeable on the starting page.
+
+**Game rules in a nutshell:** deduce the target word (7–10 letters) from its
+definition in 8 attempts. After each guess, letters are colored: 🟩 green = correct
+letter, correct position; 🟧 orange = correct letter, wrong position; 🟥 red =
+letter absent. Each attempt must be played within one minute, or it is lost.
+Correctly placed letters stay visible in a discovery row to help you. Win by
+finding the word before running out of attempts!
+
+**Packaging:** Oxymot is packaged as both **Snap** and **Flatpak** (see the
+[Packaging](#packaging) section for build and install instructions).
 
 **The game is playable only through the graphical interface (IHM). No CLI game mode
 or debug executable is provided.** Current version: **1.6.0** (1.0.0 recorded the
@@ -137,14 +149,14 @@ The same normalization is applied to player input at runtime (`src/dict/normaliz
 
 ### Attribution & licenses (see `data/dictionaries/NOTICE.md`)
 
-- **English (`en.txt`)**: derived from `dwyl/english-words` — **Unlicense** (public domain).
-- **French (`fr.txt`)**: Dicollecte-derived, obtained via `LouanBen/wordle-fr`.
-  > **⚠ License deviation:** the plan specified Dicollecte under **MPL 2.0**, but the
-  > official domain lapsed and a clean MPL expanded list could not be fetched in the
-  > build environment, so the current list is under **GPL-3.0** (its source repo's
-  > license). **Replace `fr.txt` with a verified MPL 2.0 (or otherwise
-  > bundle-compatible) Dicollecte-derived list before any public release** and update
-  > `data/dictionaries/NOTICE.md`. See `NOTICE.md` for regeneration commands.
+- **French (`fr.txt`)**: Dicollecte « Classique » v7.7, obtained via the
+  LibreOffice dictionaries mirror (`fr_FR/dictionaries/fr.dic` + `fr.aff`,
+  <https://github.com/LibreOffice/dictionaries>), expanded and verified with the
+  reference Hunspell engine. License: **MPL 2.0**.
+- **English (`en.txt`)**: derived from `dwyl/english-words` — **Unlicense**
+  (public domain).
+- **Definitions (`fr-curated.txt`)**: sourced from **Wiktionnaire**
+  (CC BY-SA 4.0), retrieved via `scripts/enrich-definitions.py`.
 
 ## Packaging
 
