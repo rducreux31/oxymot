@@ -108,13 +108,57 @@ void test_difficulty_invalid_stored_value_rejected() {
     assert(s.difficulty == DifficultyLevel.HARD);
 }
 
+// Feature 011 (T003b): characterization test for the defensive fallback in
+// Settings.difficulty. Canonical: data-model.md → "Difficulty preference"
+// (unknown stored string → MEDIUM; defensive catch in src/core/settings.vala).
+//
+// The schema <choices> rejects invalid values written through GSettings, so
+// the unknown string is written by hand into a keyfile consumed via the
+// keyfile backend (bypassing <choices>). Because the GSettings backend is a
+// per-process singleton, this runs in a child process of this same test
+// executable (spawned with OXYMOT_TEST_FALLBACK_CHILD=1) so the parent's
+// memory backend is unaffected.
+
+static int run_fallback_child() {
+    string tmp = GLib.DirUtils.make_tmp("oxymot-fallback-XXXXXX");
+    GLib.Environment.set_variable("XDG_CONFIG_HOME", tmp, true);
+    GLib.Environment.set_variable("GSETTINGS_BACKEND", "keyfile", true);
+    string settings_dir = tmp + "/glib-2.0/settings";
+    GLib.DirUtils.create_with_parents(settings_dir, 0700);
+    // Unknown difficulty string, written directly (bypasses schema <choices>).
+    GLib.FileUtils.set_contents(settings_dir + "/keyfile",
+        "[org/oxymot]\ndifficulty='bogus'\nlanguage='en'\n");
+    var s = new_settings();
+    // Defensive fallback: unknown stored string → MEDIUM (existing behavior).
+    assert(s.difficulty == DifficultyLevel.MEDIUM);
+    return 0;
+}
+
+void test_difficulty_unknown_stored_string_falls_back_to_medium() {
+    string exe = GLib.FileUtils.read_link("/proc/self/exe");
+    var launcher = new GLib.SubprocessLauncher(GLib.SubprocessFlags.NONE);
+    launcher.setenv("OXYMOT_TEST_FALLBACK_CHILD", "1", true);
+    try {
+        var sp = launcher.spawnv(new string[] { exe });
+        sp.wait(null);
+        assert(sp.get_if_exited());
+        assert(sp.get_exit_status() == 0);
+    } catch (GLib.Error e) {
+        GLib.error("failed to spawn fallback child: %s", e.message);
+    }
+}
+
 int main(string[] args) {
     Test.init(ref args);
     setup_schema();
+    if (GLib.Environment.get_variable("OXYMOT_TEST_FALLBACK_CHILD") == "1") {
+        return run_fallback_child();
+    }
     Test.add_func("/settings/difficulty-default-medium", test_difficulty_default_is_medium);
     Test.add_func("/settings/difficulty-round-trip", test_difficulty_set_get_round_trip);
     Test.add_func("/settings/difficulty-persistence", test_difficulty_persistence_across_restarts);
     Test.add_func("/settings/difficulty-reset", test_difficulty_reset_returns_to_default);
     Test.add_func("/settings/difficulty-invalid-rejected", test_difficulty_invalid_stored_value_rejected);
+    Test.add_func("/settings/difficulty-unknown-falls-back-medium", test_difficulty_unknown_stored_string_falls_back_to_medium);
     return Test.run();
 }

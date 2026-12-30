@@ -19,6 +19,11 @@ namespace Oxymot.UI {
         private Gtk.DropDown language_dropdown;
         private Gtk.SpinButton length_spin;
         private Gtk.DropDown difficulty_dropdown; // Feature 008 (FR-001)
+        // Feature 011: guards the difficulty notify handler while retranslate()
+        // rebuilds the dropdown model — set_model() emits transient notify["selected"]
+        // signals (e.g. index 0) that must never be persisted (found in manual
+        // validation: fresh profile showed Easy because the rebuild wrote it).
+        private bool rebuilding_diff_model = false;
         private Gtk.CheckButton help_checkbox;
         private Gtk.Label language_label;
         private Gtk.Label length_label;
@@ -95,22 +100,33 @@ namespace Oxymot.UI {
 
             // Difficulty selector (Feature 008, FR-001…FR-004): Easy / Medium / Hard,
             // persisted on change. Localized labels per active language.
+            // Feature 011 (research R-01/R-02): the model is built at construction
+            // time (same pattern as the language dropdown) so the initial selection
+            // is never clamped to GTK_INVALID_LIST_POSITION.
             var diff_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
             diff_box.halign = Gtk.Align.CENTER;
             difficulty_label = new Gtk.Label("");
             diff_box.append(difficulty_label);
-            difficulty_dropdown = new Gtk.DropDown(null, null);
+            var lang = settings.language;
+            string[] diff_labels = {
+                Catalog.get_string(lang, StringId.DIFFICULTY_EASY),
+                Catalog.get_string(lang, StringId.DIFFICULTY_MEDIUM),
+                Catalog.get_string(lang, StringId.DIFFICULTY_HARD),
+            };
+            var diff_model = new Gtk.StringList(diff_labels);
+            var diff_expr = new Gtk.PropertyExpression(typeof(Gtk.StringObject), null, "string");
+            difficulty_dropdown = new Gtk.DropDown(diff_model, diff_expr);
             // Set initial selection BEFORE connecting (same pattern as language).
-            switch (settings.difficulty) {
-                case DifficultyLevel.EASY:   difficulty_dropdown.selected = 0u; break;
-                case DifficultyLevel.MEDIUM: difficulty_dropdown.selected = 1u; break;
-                case DifficultyLevel.HARD:   difficulty_dropdown.selected = 2u; break;
-            }
+            difficulty_dropdown.selected = Oxymot.Dict.difficulty_to_index(settings.difficulty);
             difficulty_dropdown.notify["selected"].connect(() => {
-                switch (difficulty_dropdown.selected) {
-                    case 0u: settings.difficulty = DifficultyLevel.EASY; break;
-                    case 1u: settings.difficulty = DifficultyLevel.MEDIUM; break;
-                    case 2u: settings.difficulty = DifficultyLevel.HARD; break;
+                if (rebuilding_diff_model) {
+                    return; // model rebuild in retranslate(): never persist
+                }
+                try {
+                    settings.difficulty = Oxymot.Dict.difficulty_from_index(difficulty_dropdown.selected);
+                } catch (Oxymot.Dict.DifficultyError e) {
+                    // Defensive: ignore invalid indices (e.g. transient no-selection
+                    // states while the model is rebuilt); never persist garbage.
                 }
             });
             diff_box.append(difficulty_dropdown);
@@ -165,9 +181,14 @@ namespace Oxymot.UI {
             play_button.set_label(Catalog.get_string(lang, StringId.PLAY));
             quit_button.set_label(Catalog.get_string(lang, StringId.QUIT));
 
-            // Rebuild difficulty dropdown items in the current language, preserving
-            // the current selection (research R-07).
-            uint current_selection = difficulty_dropdown.selected;
+            // Rebuild difficulty dropdown items in the current language. The
+            // selection is resolved BEFORE the model swap (an invalid selection
+            // falls back to the persisted difficulty — feature 011, research
+            // R-03; FR-004, FR-006), then re-applied under the rebuilding guard
+            // so the transient notify["selected"] signals emitted by set_model()
+            // are never persisted (FR-007: only user changes write settings).
+            uint target_selection = Oxymot.Dict.resolve_selected_index(
+                difficulty_dropdown.selected, settings.difficulty);
             string[] diff_labels = {
                 Catalog.get_string(lang, StringId.DIFFICULTY_EASY),
                 Catalog.get_string(lang, StringId.DIFFICULTY_MEDIUM),
@@ -175,9 +196,11 @@ namespace Oxymot.UI {
             };
             var diff_model = new Gtk.StringList(diff_labels);
             var diff_expr = new Gtk.PropertyExpression(typeof(Gtk.StringObject), null, "string");
+            rebuilding_diff_model = true;
             difficulty_dropdown.set_model(diff_model);
             difficulty_dropdown.set_expression(diff_expr);
-            difficulty_dropdown.selected = current_selection;
+            difficulty_dropdown.selected = target_selection;
+            rebuilding_diff_model = false;
 
             // Accessible names (FR-009; contracts/ui-accessibility.md §D).
             update_accessible(language_dropdown, Catalog.get_string(lang, StringId.LANGUAGE_LABEL));
