@@ -20,6 +20,7 @@ namespace Oxymot.UI {
         private Gtk.Label message_label;
         private Gtk.Label attempts_label;
         private Gtk.Label countdown_label; // T086 (US1): per-attempt remaining time
+        private Gtk.Label definition_label; // Feature 008 (FR-012): target definition
         private Gtk.Box button_row;       // T044: Quit (+ Abandon in T053) under the grid
         private Gtk.Button abandon_button; // T053: visible only while IN_PROGRESS (FR-009)
         private Gtk.Label[] cells; // row-major: cells[row * n + col]
@@ -60,6 +61,17 @@ namespace Oxymot.UI {
             append(top_row);
             update_attempts_label();
             update_countdown_label();
+
+            // Feature 008 (FR-012): definition of the target word, displayed
+            // throughout the round — the clue from which the player deduces the word.
+            // Original script preserved (accents, punctuation).
+            definition_label = new Gtk.Label(round.target_definition);
+            definition_label.add_css_class("oxymot-definition");
+            definition_label.halign = Gtk.Align.CENTER;
+            definition_label.justify = Gtk.Justification.CENTER;
+            definition_label.wrap = true;
+            definition_label.max_width_chars = 60;
+            append(definition_label);
 
             // Discovery row directly above the guess grid (feature 004:
             // data-model.md → discovery-row). Always visible from construction

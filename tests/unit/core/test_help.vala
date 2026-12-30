@@ -6,10 +6,12 @@ using Oxymot.Core;
 using Oxymot.Dict;
 
 static Dictionary help_dict;
+static CuratedDictionary help_curated;
 
 static Round help_round(string target, bool enabled = true) {
     try {
-        return new Round.with_target(Language.FR, target.length, help_dict, target, enabled);
+        return new Round.with_target(Language.FR, target.length, DifficultyLevel.MEDIUM,
+                                      help_curated, help_dict, target, enabled);
     } catch (RoundError e) {
         GLib.error("help_round(%s) threw: %s", target, e.message);
     }
@@ -37,7 +39,7 @@ static void assert_help_vector(string target, string[] guesses, int expected_pos
 void test_help_defaults_disabled() {
     Round random_round;
     try {
-        random_round = new Round(Language.FR, 7, help_dict);
+        random_round = new Round(Language.FR, 7, DifficultyLevel.MEDIUM, help_curated, help_dict);
     } catch (RoundError e) {
         GLib.error("default round threw: %s", e.message);
         return;
@@ -47,7 +49,8 @@ void test_help_defaults_disabled() {
 
     Round deterministic;
     try {
-        deterministic = new Round.with_target(Language.FR, 7, help_dict, "abricot");
+        deterministic = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM,
+                                               help_curated, help_dict, "abricot");
     } catch (RoundError e) {
         GLib.error("default with_target threw: %s", e.message);
         return;
@@ -201,7 +204,8 @@ void test_with_target_validates_input() {
     foreach (string target in invalid_targets) {
         bool threw = false;
         try {
-            var round = new Round.with_target(Language.FR, 7, help_dict, target, true);
+            var round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM,
+                                               help_curated, help_dict, target, true);
             threw = (round == null);
         } catch (RoundError e) {
             threw = true;
@@ -213,7 +217,8 @@ void test_with_target_validates_input() {
 
     bool bad_length_threw = false;
     try {
-        var round = new Round.with_target(Language.FR, 6, help_dict, "ABRICOT", true);
+        var round = new Round.with_target(Language.FR, 6, DifficultyLevel.MEDIUM,
+                                           help_curated, help_dict, "ABRICOT", true);
         bad_length_threw = (round == null);
     } catch (RoundError e) {
         bad_length_threw = true;
@@ -295,6 +300,7 @@ void main(string[] args) {
     GLib.Test.init(ref args);
     try {
         help_dict = new Dictionary(Language.FR);
+        help_curated = new CuratedDictionary(Language.FR);
     } catch (DictionaryError e) {
         GLib.error("dictionary load failed: %s", e.message);
     }

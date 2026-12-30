@@ -1,0 +1,3 @@
+# oxymot-dictionary-format: 1
+ABRICOT
+ELEPHANT

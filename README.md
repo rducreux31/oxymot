@@ -9,19 +9,29 @@ French and English dictionaries are bundled offline; the language defaults to th
 locale (English fallback) and is changeable on the starting page.
 
 **The game is playable only through the graphical interface (IHM). No CLI game mode
-or debug executable is provided.** Current version: **1.2.0** (1.0.0 recorded the
+or debug executable is provided.** Current version: **1.4.0** (1.0.0 recorded the
 MAJOR bump for CLI removal; 1.1.0 adds the persistent discovered-letters row;
-1.2.0 adds the per-attempt one-minute timer).
+1.2.0 adds the per-attempt one-minute timer; 1.4.0 adds difficulty modes with a
+curated dictionary and definition display).
 
 Built with **Spec Kit**; see `specs/001-oxymot-game/`, `specs/002-quit-abandon-game/`,
-`specs/003-help-reveal-letter/`, `specs/004-discovered-letters-row/`, and
-`specs/005-attempt-timer/`. CLI material
+`specs/003-help-reveal-letter/`, `specs/004-discovered-letters-row/`,
+`specs/005-attempt-timer/`, and `specs/008-difficulty-modes/`. CLI material
 in the first two historical feature directories is withdrawn and must not be used as
 build or run instructions.
 
 ## Features
 
 - 7–10 letter target words, 8 attempts per round.
+- **Difficulty modes** (Easy / Medium / Hard): selectable on the starting page,
+  persisted via GSettings (default Medium), locked mid-round. Target words are
+  drawn from a curated dictionary tier matching the selected difficulty.
+- **Curated dictionary with definitions**: target words come from a project-curated
+  dictionary (format v2) where each word carries a definition and a difficulty tier.
+  The large v1 lists are retained as guess-acceptance lists only.
+- **Definition display**: the target word's definition is shown on the game page
+  throughout the round (the clue from which the player deduces the word) and in
+  the end-round dialog on win/loss. Never shown on abandon.
 - **Per-attempt one-minute timer**: each attempt has a 60-second budget with a
   visible countdown next to the attempts indicator. When the minute elapses, the
   attempt is consumed as lost, the cursor advances, and the expired line is

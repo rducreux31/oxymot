@@ -22,5 +22,15 @@
       <summary>Automatic help</summary>
       <description>Capture whether a new round may reveal one letter when three attempts remain. Unchecked by default.</description>
     </key>
+    <key name="difficulty" type="s">
+      <choices>
+        <choice value="easy"/>
+        <choice value="medium"/>
+        <choice value="hard"/>
+      </choices>
+      <default>"medium"</default>
+      <summary>Difficulty level</summary>
+      <description>Difficulty of target words: easy = most frequent words, medium = less frequent, hard = sustained/rare words of the active language (FR-003). Default medium. Locked while a round is in progress (FR-004).</description>
+    </key>
   </schema>
 </schemalist>

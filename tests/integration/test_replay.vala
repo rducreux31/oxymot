@@ -38,9 +38,18 @@ static Dictionary load_dict(Language lang) {
     }
 }
 
-static Round new_round(Oxymot.Core.Settings s, Dictionary dict) {
+static CuratedDictionary load_curated(Language lang) {
     try {
-        return new Round(s.language, s.word_length, dict);
+        return new CuratedDictionary(lang);
+    } catch (DictionaryError e) {
+        GLib.error("curated load failed: %s", e.message);
+    }
+}
+
+static Round new_round(Oxymot.Core.Settings s, Dictionary dict) {
+    var curated = load_curated(s.language);
+    try {
+        return new Round(s.language, s.word_length, s.difficulty, curated, dict);
     } catch (RoundError e) {
         GLib.error("new round failed: %s", e.message);
     }

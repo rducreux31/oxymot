@@ -21,10 +21,13 @@ namespace Oxymot.Core {
     }
 
     // Round lifecycle (data-model.md → Round observability).
-    public static void log_round_start(Oxymot.Dict.Language lang, int length) {
+    // Feature 008 (R-09): difficulty level name added; no word/definition content.
+    public static void log_round_start(Oxymot.Dict.Language lang, int length,
+                                       Oxymot.Dict.DifficultyLevel difficulty) {
         var b = new_fields();
         b.add("{sv}", "LANGUAGE", new GLib.Variant.string(Oxymot.Dict.language_to_code(lang)));
         b.add("{sv}", "WORD_LENGTH", new GLib.Variant.int32(length));
+        b.add("{sv}", "DIFFICULTY", new GLib.Variant.string(difficulty.to_string()));
         emit(GLib.LogLevelFlags.LEVEL_INFO, "round_start", b);
     }
 
@@ -73,10 +76,15 @@ namespace Oxymot.Core {
     }
 
     // Dictionary loading (data-model.md → Dictionary loading rules / constitution V).
-    public static void log_dictionary_loaded(Oxymot.Dict.Language lang, int word_count) {
+    // Feature 008 (R-09): reports acceptance-word and curated-entry counts separately.
+    public static void log_dictionary_loaded(Oxymot.Dict.Language lang, int word_count,
+                                             int curated_count = -1) {
         var b = new_fields();
         b.add("{sv}", "LANGUAGE", new GLib.Variant.string(Oxymot.Dict.language_to_code(lang)));
         b.add("{sv}", "WORD_COUNT", new GLib.Variant.int32(word_count));
+        if (curated_count >= 0) {
+            b.add("{sv}", "CURATED_COUNT", new GLib.Variant.int32(curated_count));
+        }
         emit(GLib.LogLevelFlags.LEVEL_INFO, "dictionary_loaded", b);
     }
 

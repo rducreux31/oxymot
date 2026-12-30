@@ -32,6 +32,11 @@ namespace Oxymot.Dict {
         return "/org/oxymot/dictionaries/%s.txt".printf(language_to_code(lang));
     }
 
+    // GResource path for the language's bundled curated dictionary (format v2).
+    public static string curated_resource_path(Language lang) {
+        return "/org/oxymot/dictionaries/%s-curated.txt".printf(language_to_code(lang));
+    }
+
     // OS locale string (LC_ALL > LC_MESSAGES > LANG), "" if none set.
     public static string get_os_locale() {
         foreach (string name in new string[] { "LC_ALL", "LC_MESSAGES", "LANG" }) {

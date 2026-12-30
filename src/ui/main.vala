@@ -25,12 +25,21 @@ namespace Oxymot.UI {
         .oxymot-message { color: #c94f4f; min-height: 1.6em; }
         .oxymot-attempts { font-weight: bold; }
         .oxymot-timer { font-weight: bold; min-width: 8.5em; }
+        .oxymot-definition {
+            font-style: italic;
+            color: alpha(currentColor, 0.75);
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-left: 3px solid alpha(currentColor, 0.25);
+        }
     """;
 
     public class OxymotApplication : Adw.Application {
         private Adw.ApplicationWindow? window = null;
         private Dictionary dict_fr;
         private Dictionary dict_en;
+        private CuratedDictionary curated_fr;
+        private CuratedDictionary curated_en;
         private Oxymot.Core.Settings? settings = null;
         // T046: navigation state for the quit-confirmation rule (data-model.md →
         // UI-layer state). Set in start_round, cleared when leaving the game page.
@@ -49,9 +58,11 @@ namespace Oxymot.UI {
             // Construction-site structured logging (dictionary.vala stays pure).
             try {
                 dict_fr = new Dictionary(Language.FR);
-                log_dictionary_loaded(Language.FR, dict_fr.total_count);
+                curated_fr = new CuratedDictionary(Language.FR);
+                log_dictionary_loaded(Language.FR, dict_fr.total_count, curated_fr.total_count);
                 dict_en = new Dictionary(Language.EN);
-                log_dictionary_loaded(Language.EN, dict_en.total_count);
+                curated_en = new CuratedDictionary(Language.EN);
+                log_dictionary_loaded(Language.EN, dict_en.total_count, curated_en.total_count);
             } catch (DictionaryError e) {
                 log_dictionary_error(Language.FR, e.message);
                 GLib.error("Fatal: cannot load bundled dictionaries: %s", e.message);
@@ -125,10 +136,12 @@ namespace Oxymot.UI {
             var lang = settings.language;
             var length = settings.word_length;
             var help_enabled = settings.help_enabled;
+            var difficulty = settings.difficulty; // Feature 008 (FR-001)
             var dict = (lang == Language.FR) ? dict_fr : dict_en;
+            var curated = (lang == Language.FR) ? curated_fr : curated_en;
             Round round;
             try {
-                round = new Round(lang, length, dict, help_enabled);
+                round = new Round(lang, length, difficulty, curated, dict, help_enabled);
             } catch (RoundError e) {
                 GLib.error("Cannot start round: %s", e.message);
                 return;

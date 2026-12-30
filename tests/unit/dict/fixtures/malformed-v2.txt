@@ -1,0 +1,10 @@
+# oxymot-dictionary-format: 2
+# Fixture with malformed lines
+ABRICOT	E	Fruit comestible.
+BADLINE_NO_TABS
+ALSO	BAD	TIER	CODE
+ELEPHANT	M	Grand mammifère.
+TOO	SHORT
+XYLOPHAGE	H	Qui se nourrit de bois.
+lowerCase	E	should be rejected
+TOOLONGWORDHERE	E	more than 10 letters

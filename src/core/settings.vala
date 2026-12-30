@@ -62,6 +62,23 @@ namespace Oxymot.Core {
             set { gsettings.set_boolean("help-enabled", value); }
         }
 
+        // Feature 008 (FR-001, FR-002): difficulty level, persisted via GSettings.
+        // Default "medium" per contracts/settings.md. Unknown stored string → error.
+        public DifficultyLevel difficulty {
+            get {
+                string s = gsettings.get_string("difficulty");
+                try {
+                    return difficulty_from_gsettings_string(s);
+                } catch (DifficultyError e) {
+                    // Schema <choices> prevents invalid values; this is defensive.
+                    return DifficultyLevel.MEDIUM;
+                }
+            }
+            set {
+                gsettings.set_string("difficulty", difficulty_to_gsettings_string(value));
+            }
+        }
+
         // Set word_length only if it is a valid game length (7-10). Returns false
         // when rejected (the schema <range> also enforces this at the GSettings level).
         public bool try_set_word_length(int value) {
@@ -77,6 +94,7 @@ namespace Oxymot.Core {
             gsettings.reset("language");
             gsettings.reset("word-length");
             gsettings.reset("help-enabled");
+            gsettings.reset("difficulty");
         }
     }
 }

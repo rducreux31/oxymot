@@ -1,0 +1,14 @@
+# oxymot-dictionary-format: 2
+# Fixture for tier/length grouping tests — exactly one word per cell
+AAAAAAA	E	Definition for seven letter easy word.
+CCCCCCC	M	Seven letter medium word.
+DDDDDDD	H	Seven letter hard word.
+EEEEEEEE	E	Eight letter easy word.
+FFFFFFFF	M	Eight letter medium word.
+GGGGGGGG	H	Eight letter hard word.
+HHHHHHHHH	E	Nine letter easy word.
+IIIIIIIII	M	Nine letter medium word.
+JJJJJJJJJ	H	Nine letter hard word.
+KKKKKKKKKK	E	Ten letter easy word.
+LLLLLLLLLL	M	Ten letter medium word.
+MMMMMMMMMM	H	Ten letter hard word.

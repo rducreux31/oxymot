@@ -18,3 +18,17 @@ foreach t : ['test_word', 'test_scoring', 'test_round', 'test_help', 'test_disco
   )
   test(t, exe, suite: 'unit-core')
 endforeach
+
+# T003: settings unit test — needs GSettings schema compiled to a temp dir.
+settings_test_env = [
+  'GSETTINGS_BACKEND=memory',
+  'OXYMOT_SCHEMA_DIR=' + meson.project_source_root() / 'data',
+]
+exe = executable('test_settings',
+  files('test_settings.vala'),
+  oxymot_resources,
+  dependencies: core_test_deps,
+  vala_args: core_test_vala_args,
+  install: false,
+)
+test('test_settings', exe, suite: 'unit-core', env: settings_test_env)

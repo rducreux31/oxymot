@@ -6,7 +6,9 @@ using Oxymot.Core;
 using Oxymot.Dict;
 
 static Dictionary dict_fr;
+static CuratedDictionary curated_fr;
 static Dictionary dict_en;
+static CuratedDictionary curated_en;
 
 static Dictionary load_or_abort(Language lang) {
     try {
@@ -16,9 +18,18 @@ static Dictionary load_or_abort(Language lang) {
     }
 }
 
-static Round make_round(Dictionary dict, Language lang, int length) {
+static CuratedDictionary load_curated_or_abort(Language lang) {
     try {
-        return new Round(lang, length, dict);
+        return new CuratedDictionary(lang);
+    } catch (DictionaryError e) {
+        GLib.error("curated dict load failed: %s", e.message);
+    }
+}
+
+static Round make_round(Dictionary dict, Language lang, int length) {
+    var curated = (lang == Language.FR) ? curated_fr : curated_en;
+    try {
+        return new Round(lang, length, DifficultyLevel.MEDIUM, curated, dict);
     } catch (RoundError e) {
         GLib.error("make_round(%d) threw: %s", length, e.message);
     }
@@ -225,7 +236,9 @@ void test_us_2_4_abandon_after_win_rejected() {
 int main(string[] args) {
     Test.init(ref args);
     dict_fr = load_or_abort(Language.FR);
+    curated_fr = load_curated_or_abort(Language.FR);
     dict_en = load_or_abort(Language.EN);
+    curated_en = load_curated_or_abort(Language.EN);
     Test.add_func("/game-flow/us-1-1-round-starts-with-length", test_us_1_1_round_starts_with_length);
     Test.add_func("/game-flow/us-1-2-valid-guess-feedback", test_us_1_2_valid_guess_feedback);
     Test.add_func("/game-flow/us-1-3-win", test_us_1_3_win);

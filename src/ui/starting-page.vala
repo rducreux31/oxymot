@@ -13,6 +13,7 @@ namespace Oxymot.UI {
         private Oxymot.Core.Settings settings;
         private Gtk.DropDown language_dropdown;
         private Gtk.SpinButton length_spin;
+        private Gtk.DropDown difficulty_dropdown; // Feature 008 (FR-001)
         private Gtk.CheckButton help_checkbox;
 
         public StartingPage(Oxymot.Core.Settings settings) {
@@ -80,6 +81,36 @@ namespace Oxymot.UI {
             });
             length_box.append(length_spin);
             append(length_box);
+
+            // Difficulty selector (Feature 008, FR-001…FR-004): Easy / Medium / Hard,
+            // persisted on change. Localized labels per active language.
+            var diff_box = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 12);
+            diff_box.halign = Gtk.Align.CENTER;
+            diff_box.append(new Gtk.Label("Difficulty:"));
+            string[] diff_labels;
+            if (settings.language == Language.FR) {
+                diff_labels = new string[] { "Facile", "Moyen", "Difficile" };
+            } else {
+                diff_labels = new string[] { "Easy", "Medium", "Hard" };
+            }
+            var diff_model = new Gtk.StringList(diff_labels);
+            var diff_expr = new Gtk.PropertyExpression(typeof(Gtk.StringObject), null, "string");
+            difficulty_dropdown = new Gtk.DropDown(diff_model, diff_expr);
+            // Set initial selection BEFORE connecting (same pattern as language).
+            switch (settings.difficulty) {
+                case DifficultyLevel.EASY:   difficulty_dropdown.selected = 0u; break;
+                case DifficultyLevel.MEDIUM: difficulty_dropdown.selected = 1u; break;
+                case DifficultyLevel.HARD:   difficulty_dropdown.selected = 2u; break;
+            }
+            difficulty_dropdown.notify["selected"].connect(() => {
+                switch (difficulty_dropdown.selected) {
+                    case 0u: settings.difficulty = DifficultyLevel.EASY; break;
+                    case 1u: settings.difficulty = DifficultyLevel.MEDIUM; break;
+                    case 2u: settings.difficulty = DifficultyLevel.HARD; break;
+                }
+            });
+            diff_box.append(difficulty_dropdown);
+            append(diff_box);
 
             // Opt-in help is configurable only here, before a round starts.
             help_checkbox = new Gtk.CheckButton.with_label("Enable automatic help");

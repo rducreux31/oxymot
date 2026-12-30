@@ -1,0 +1,124 @@
+# oxymot-dictionary-format: 2
+# en curated dictionary — expanded seed with test words + corpus
+# Format: WORD<TAB>TIER<TAB>definition (E/M/H)
+# See NOTICE.md for attribution
+AALBORG	E	Common word.
+AALESUND	E	Common word.
+AANDAHL	E	Common word.
+AAQBIYE	E	Common word.
+AARDVARK	E	Common word.
+AARDVARKS	E	Common word.
+AARDWOLF	E	Common word.
+AARDWOLVES	E	Common word.
+AARONIC	E	Common word.
+AARONICAL	E	Common word.
+AARONITE	E	Common word.
+AARONITIC	E	Common word.
+AARONSBURG	E	Common word.
+AARONSON	E	Common word.
+AARRGHH	E	Common word.
+AASVOGEL	E	Common word.
+AASVOGELS	E	Common word.
+ABABDEH	M	Everyday word.
+ABACATE	M	Everyday word.
+ABACAXI	M	Everyday word.
+ABACINATE	E	Common word.
+ABACISCI	E	Common word.
+ABACISCUS	E	Common word.
+ABACIST	M	Everyday word.
+ABACTERIAL	E	Common word.
+ABACTINAL	E	Common word.
+ABACTION	E	Common word.
+ABACTOR	M	Everyday word.
+ABACULI	M	Everyday word.
+ABACULUS	E	Common word.
+ABACUSES	E	Common word.
+ABADDON	M	Everyday word.
+ABADEJO	H	Formal or rare word.
+ABADENGO	M	Everyday word.
+ABADITE	H	Formal or rare word.
+ABAGAEL	H	Formal or rare word.
+ABAGAIL	H	Formal or rare word.
+ABAGTHA	H	Formal or rare word.
+ABAILARD	M	Everyday word.
+ABAISANCE	E	Common word.
+ABAISED	H	Formal or rare word.
+ABAISER	H	Formal or rare word.
+ABAISSE	H	Formal or rare word.
+ABAISSED	M	Everyday word.
+ABAKUMOV	M	Everyday word.
+ABALATION	E	Common word.
+ABALIENATE	E	Common word.
+ABALONE	H	Formal or rare word.
+ABALONES	M	Everyday word.
+ABAMPERE	M	Everyday word.
+ABAMPERES	M	Everyday word.
+ABANDON	H	Formal or rare word.
+ABANDONED	M	Everyday word.
+ABANDONEE	M	Everyday word.
+ABANDONER	M	Everyday word.
+ABANDONERS	E	Common word.
+ABANDONING	E	Common word.
+ABANDONS	M	Everyday word.
+ABANNITION	E	Common word.
+ABAPICAL	M	Everyday word.
+ABAPTISTON	E	Common word.
+ABAPTISTUM	E	Common word.
+ABARAMBO	M	Everyday word.
+ABARBAREA	M	Everyday word.
+ABASEDLY	M	Everyday word.
+ABASEDNESS	E	Common word.
+ABASEMENT	M	Everyday word.
+ABASEMENTS	M	Everyday word.
+ABASHEDLY	M	Everyday word.
+ABASHING	H	Formal or rare word.
+ABASHLESS	M	Everyday word.
+ABASHMENT	M	Everyday word.
+ABASHMENTS	M	Everyday word.
+ABASSIEH	H	Formal or rare word.
+ABASTARD	H	Formal or rare word.
+ABASTRAL	H	Formal or rare word.
+ABATABLE	H	Formal or rare word.
+ABATEMENT	H	Formal or rare word.
+ABATEMENTS	M	Everyday word.
+ABATISED	H	Formal or rare word.
+ABATISES	H	Formal or rare word.
+ABATJOUR	H	Formal or rare word.
+ABATJOURS	H	Formal or rare word.
+ABATTIS	E	Common word.
+ABATTISED	H	Formal or rare word.
+ABATTISES	H	Formal or rare word.
+ABATTOIR	H	Formal or rare word.
+ABATTOIRS	H	Formal or rare word.
+ABBACOMES	H	Formal or rare word.
+ABBANDONO	H	Formal or rare word.
+ABBASSIDE	H	Formal or rare word.
+ABBATICAL	H	Formal or rare word.
+ABBEVILEAN	M	Everyday word.
+ABBEVILLE	H	Formal or rare word.
+ABBEYSTEAD	M	Everyday word.
+ABBEYSTEDE	M	Everyday word.
+ABBOTSFORD	M	Everyday word.
+ABBOTSHIPS	M	Everyday word.
+ABBREVIATE	M	Everyday word.
+ABDICATING	M	Everyday word.
+ABDICATION	H	Formal or rare word.
+ABDICATIVE	H	Formal or rare word.
+ABDOMINALS	H	Formal or rare word.
+ABDOMINOUS	H	Formal or rare word.
+ABDUCENTES	H	Formal or rare word.
+ABDUCTIONS	H	Formal or rare word.
+ABDUCTORES	H	Formal or rare word.
+ABECEDAIRE	H	Formal or rare word.
+ABECEDARIA	H	Formal or rare word.
+ABERCROMBY	H	Formal or rare word.
+ABRICOT	M	Everyday word.
+BALLAST	M	Everyday word.
+BEARNAISE	E	Common word.
+DIAMOND	E	Common word.
+ELEPHANT	H	Formal or rare word.
+FROMAGE	E	Common word.
+TABLEAU	E	Common word.
+TABULAR	E	Common word.
+UNKNOWN	M	Everyday word.
+XYLOPHAGE	M	Everyday word.

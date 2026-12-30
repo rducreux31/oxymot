@@ -1,8 +1,12 @@
 // EndRoundDialog — shown when a round ends (contracts/ui.md, FR-006).
-// Win variant: congratulations + attempts used. Loss variant: reveals the target
-// word. Both offer "Play again" (new round, same settings), "Back to start", and
+// Win variant: congratulations + attempts used + target word.
+// Loss variant: reveals the target word.
+// Both offer "Play again" (new round, same settings), "Back to start", and
 // "Quit" (T045, FR-003 — immediate exit, no confirmation; the round has ended).
-// Abandoned variant (defensive, FR-011): the target word stays hidden.
+// Abandoned variant (defensive, FR-011, R-08): the target word stays hidden.
+// NOTE (user feedback 2026-12-30): definition NOT shown in end dialog — it was
+// already visible during the round on the game page. Showing it again here
+// would be redundant.
 using Oxymot.Core;
 
 namespace Oxymot.UI {
@@ -15,14 +19,16 @@ namespace Oxymot.UI {
             Object();
             if (round.status == RoundStatus.WON) {
                 set_heading("Congratulations!");
-                set_body("You found the word in %d attempt%s.".printf(
-                    round.attempts_used, round.attempts_used == 1 ? "" : "s"));
+                set_body("You found the word in %d attempt%s.\n\n%s".printf(
+                    round.attempts_used, round.attempts_used == 1 ? "" : "s",
+                    round.target.letters));
             } else if (round.status == RoundStatus.LOST) {
                 // Loss: reveal the target word (FR-006).
                 set_heading("Game over");
                 set_body("The word was %s.".printf(round.target.letters));
             } else {
-                // ABANDONED (defensive): never reveal the target word (FR-011).
+                // ABANDONED (defensive, R-08): never reveal the target word
+                // (FR-011).
                 set_heading("Round abandoned");
                 set_body("The round was abandoned. The word stays hidden.");
             }

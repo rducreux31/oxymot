@@ -1,0 +1,8 @@
+# oxymot-dictionary-format: 2
+# Test fixture — small valid v2 file
+ABRICOT	E	Fruit comestible à noyau.
+ELEPHANT	M	Grand mammifère gris.
+XYLOPHAGE	H	Qui se nourrit de bois.
+BALLAST	E	Material used to provide stability.
+DIAPHANE	M	Qui laisse passer la lumière.
+ZEBRURE	E	Trace laissée par un coup de fouet.

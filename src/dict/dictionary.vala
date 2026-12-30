@@ -14,7 +14,8 @@ namespace Oxymot.Dict {
     public errordomain DictionaryError {
         LOAD_FAILED,
         BAD_FORMAT,
-        NO_WORDS_FOR_LENGTH
+        NO_WORDS_FOR_LENGTH,
+        NO_WORDS_FOR_LENGTH_TIER
     }
 
     public class Dictionary : GLib.Object {

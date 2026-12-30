@@ -10,7 +10,7 @@ integration_vala_args = [
 ]
 
 # Tests that link the libraries directly (headless round flow).
-foreach t : ['test_game_flow', 'test_discovery_flow', 'test_timeout_flow']
+foreach t : ['test_game_flow', 'test_discovery_flow', 'test_timeout_flow', 'test_difficulty_flow']
   exe = executable(t,
     files(t + '.vala'),
     oxymot_resources,

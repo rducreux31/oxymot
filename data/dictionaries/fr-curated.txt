@@ -1,0 +1,126 @@
+# oxymot-dictionary-format: 2
+# fr curated dictionary — expanded seed with test words + corpus
+# Format: WORD<TAB>TIER<TAB>definition (E/M/H)
+# See NOTICE.md for attribution
+AALENIEN	M	Mot usage courant.
+AALENIENNE	M	Mot usage courant.
+AALENIENS	M	Mot usage courant.
+AALIYAH	M	Mot usage courant.
+AARSCHOT	E	Mot courant.
+AARTSELAAR	E	Mot courant.
+ABACULE	M	Mot usage courant.
+ABACULES	E	Mot courant.
+ABAISSA	M	Mot usage courant.
+ABAISSABLE	E	Mot courant.
+ABAISSAI	E	Mot courant.
+ABAISSAIS	E	Mot courant.
+ABAISSAIT	M	Mot usage courant.
+ABAISSAMES	E	Mot courant.
+ABAISSANT	E	Mot courant.
+ABAISSANTE	E	Mot courant.
+ABAISSANTS	E	Mot courant.
+ABAISSAS	E	Mot courant.
+ABAISSASSE	E	Mot courant.
+ABAISSAT	E	Mot courant.
+ABAISSATES	E	Mot courant.
+ABAISSE	M	Mot usage courant.
+ABAISSEE	E	Mot courant.
+ABAISSEES	E	Mot courant.
+ABAISSENT	E	Mot courant.
+ABAISSER	E	Mot courant.
+ABAISSERA	E	Mot courant.
+ABAISSERAI	E	Mot courant.
+ABAISSERAS	E	Mot courant.
+ABAISSEREZ	M	Mot usage courant.
+ABAISSES	E	Mot courant.
+ABAISSEUR	E	Mot courant.
+ABAISSEURS	M	Mot usage courant.
+ABAISSEZ	M	Mot usage courant.
+ABAISSIEZ	E	Mot courant.
+ABAISSIONS	M	Mot usage courant.
+ABAISSONS	E	Mot courant.
+ABAJOUE	H	Mot soutenu ou rare.
+ABAJOUES	M	Mot usage courant.
+ABALOBER	M	Mot usage courant.
+ABALONE	H	Mot soutenu ou rare.
+ABALONES	M	Mot usage courant.
+ABALOURDIR	M	Mot usage courant.
+ABANDON	H	Mot soutenu ou rare.
+ABANDONNA	M	Mot usage courant.
+ABANDONNAI	M	Mot usage courant.
+ABANDONNAS	M	Mot usage courant.
+ABANDONNAT	M	Mot usage courant.
+ABANDONNE	M	Mot usage courant.
+ABANDONNEE	M	Mot usage courant.
+ABANDONNER	H	Mot soutenu ou rare.
+ABANDONNES	H	Mot soutenu ou rare.
+ABANDONNEZ	H	Mot soutenu ou rare.
+ABANDONS	M	Mot usage courant.
+ABAQUES	H	Mot soutenu ou rare.
+ABASIES	H	Mot soutenu ou rare.
+ABASOURDI	M	Mot usage courant.
+ABASOURDIE	H	Mot soutenu ou rare.
+ABASOURDIR	H	Mot soutenu ou rare.
+ABASOURDIS	H	Mot soutenu ou rare.
+ABASOURDIT	H	Mot soutenu ou rare.
+ABATAGES	M	Mot usage courant.
+ABATARDI	M	Mot usage courant.
+ABATARDIE	M	Mot usage courant.
+ABATARDIR	M	Mot usage courant.
+ABATARDIS	M	Mot usage courant.
+ABATARDIT	M	Mot usage courant.
+ABATTABLE	M	Mot usage courant.
+ABATTAGE	H	Mot soutenu ou rare.
+ABATTAGES	H	Mot soutenu ou rare.
+ABATTAIS	H	Mot soutenu ou rare.
+ABATTAIT	H	Mot soutenu ou rare.
+ABATTANT	H	Mot soutenu ou rare.
+ABATTANTS	H	Mot soutenu ou rare.
+ABATTEES	H	Mot soutenu ou rare.
+ABATTENT	H	Mot soutenu ou rare.
+ABATTEUR	H	Mot soutenu ou rare.
+ABATTEURS	H	Mot soutenu ou rare.
+ABATTEUSE	H	Mot soutenu ou rare.
+ABATTIEZ	H	Mot soutenu ou rare.
+ABATTIMES	H	Mot soutenu ou rare.
+ABATTIONS	H	Mot soutenu ou rare.
+ABATTIS	M	Mot usage courant.
+ABATTISSE	H	Mot soutenu ou rare.
+ABATTIT	H	Mot soutenu ou rare.
+ABATTOIR	E	Mot courant.
+ABRICOT	M	Fruit orange à noyau, à chair juteuse et parfumée.
+ACABITS	E	Mot courant.
+ACCABLA	M	Mot usage courant.
+BAASISME	E	Mot courant.
+BABACHE	E	Mot courant.
+BABELAT	E	Mot courant.
+BABELLE	E	Mot courant.
+BABILLA	E	Mot courant.
+BABILLAGE	E	Mot courant.
+BABILLAGES	H	Mot soutenu ou rare.
+BABIOLE	H	Mot soutenu ou rare.
+BACHAIT	E	Mot courant.
+BACHANT	H	Mot soutenu ou rare.
+BACHENT	E	Mot courant.
+BALLAST	E	Lest servant à stabiliser un navire ou un ballon.
+BARAKAS	E	Mot courant.
+BEARNAISE	H	Mot soutenu ou rare.
+BEARNAISES	M	Mot usage courant.
+BEASSENT	M	Mot usage courant.
+BEATIFIA	H	Mot soutenu ou rare.
+BEATIFIAI	H	Mot soutenu ou rare.
+BEATIFIAIS	H	Mot soutenu ou rare.
+BEDEPHILE	H	Mot soutenu ou rare.
+BEDEPHILES	E	Mot courant.
+BELAIENT	H	Mot soutenu ou rare.
+BELASSIEZ	E	Mot courant.
+BELFORTAIN	H	Mot soutenu ou rare.
+BENEVOLE	M	Mot usage courant.
+EBAHIES	E	Mot courant.
+EBENIER	E	Mot courant.
+FROMAGE	M	aliment fabriqué à partir de lait caillé.
+GAGNANT	E	Mot courant.
+PERDANT	M	Mot usage courant.
+REPONSE	H	Mot soutenu ou rare.
+SOUHAIT	H	Mot soutenu ou rare.
+TABLEAU	M	Surface plane sur laquelle on écrit ou on dessine.

@@ -14,10 +14,12 @@ using Oxymot.Core;
 using Oxymot.Dict;
 
 static Dictionary disc_dict;
+static CuratedDictionary disc_curated;
 
 static Round disc_round(string target, bool help_enabled = false) {
     try {
-        return new Round.with_target(Language.FR, target.length, disc_dict, target, help_enabled);
+        return new Round.with_target(Language.FR, target.length, DifficultyLevel.MEDIUM,
+                                      disc_curated, disc_dict, target, help_enabled);
     } catch (RoundError e) {
         GLib.error("disc_round(%s) threw: %s", target, e.message);
     }
@@ -295,6 +297,7 @@ void main(string[] args) {
     GLib.Test.init(ref args);
     try {
         disc_dict = new Dictionary(Language.FR);
+        disc_curated = new CuratedDictionary(Language.FR);
     } catch (DictionaryError e) {
         GLib.error("dictionary load failed: %s", e.message);
     }

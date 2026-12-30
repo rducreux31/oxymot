@@ -67,12 +67,10 @@ Note: displaying the target word on a win is pre-existing end-of-round behavior 
 
 ### Edge Cases
 
-- **Difficulty changed mid-round**: not allowed; the difficulty can only be changed on the starting page, before a round begins (same rule as language).
-- **Definition containing the defined word**: the entry fails validation at dictionary preparation time and must be fixed before shipping; such an entry never reaches the bundled dictionary. Gameplay-critical now that definitions are visible during play (FR-012).
-- **Definition visible during play**: the definition is shown on the game page from round start until the round ends; it must never contain the target word or an obvious inflected form, otherwise the round is trivialized (prevented at preparation time, FR-007).
 - **Tier too small for a word length**: if a difficulty tier lacks words of the selected length in the active language, validation fails at preparation time (see Story 2, scenario 4) — the situation is prevented rather than handled at runtime.
 - **Guess not in the acceptance list**: the guess is rejected with a message and no attempt is consumed (existing behavior, see FR-008). (User-confirmed)
-- **Logging**: structured logs must not contain the target word, its definition, or the player's guesses (extends constitution principle V to definitions).
+
+Note: mid-round difficulty changes (FR-004), definition non-containment (FR-007), definition display during and at end of round (FR-012), and log content (FR-013) are specified in their respective requirements and are not repeated here.
 
 ## Requirements *(mandatory)*
 

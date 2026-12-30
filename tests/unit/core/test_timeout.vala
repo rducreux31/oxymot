@@ -9,6 +9,7 @@ using Oxymot.Core;
 using Oxymot.Dict;
 
 static Dictionary dict_fr;
+static CuratedDictionary curated_fr;
 
 static Dictionary load_or_abort(Language lang) {
     try {
@@ -18,9 +19,17 @@ static Dictionary load_or_abort(Language lang) {
     }
 }
 
+static CuratedDictionary load_curated_or_abort(Language lang) {
+    try {
+        return new CuratedDictionary(lang);
+    } catch (DictionaryError e) {
+        GLib.error("curated dict load failed: %s", e.message);
+    }
+}
+
 static Round make_round(int length, bool help_enabled = false) {
     try {
-        return new Round(Language.FR, length, dict_fr, help_enabled);
+        return new Round(Language.FR, length, DifficultyLevel.MEDIUM, curated_fr, dict_fr, help_enabled);
     } catch (RoundError e) {
         GLib.error("make_round(%d) threw: %s", length, e.message);
     }
@@ -28,7 +37,8 @@ static Round make_round(int length, bool help_enabled = false) {
 
 static Round make_deterministic_round(string target, bool help_enabled = false) {
     try {
-        return new Round.with_target(Language.FR, target.length, dict_fr, target, help_enabled);
+        return new Round.with_target(Language.FR, target.length, DifficultyLevel.MEDIUM,
+                                      curated_fr, dict_fr, target, help_enabled);
     } catch (RoundError e) {
         GLib.error("make_deterministic_round(%s) threw: %s", target, e.message);
     }
@@ -317,6 +327,7 @@ void test_accepted_guess_marks_completed_and_activates_next() {
 void main(string[] args) {
     GLib.Test.init(ref args);
     dict_fr = load_or_abort(Language.FR);
+    curated_fr = load_curated_or_abort(Language.FR);
 
     GLib.Test.add_func("/timeout/fresh-round-initial-states", test_fresh_round_initial_states);
     GLib.Test.add_func("/timeout/out-of-range-pending", test_attempt_state_out_of_range_returns_pending);

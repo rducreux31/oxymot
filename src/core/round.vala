@@ -1,11 +1,15 @@
-// Round state machine (FR-005, FR-006, FR-011, FR-014).
+// Round state machine (FR-005, FR-006, FR-011, FR-014; feature 008: FR-001…FR-004, FR-008, FR-011, FR-012).
 // Canonical constraints: data-model.md → Round (fields + state transitions table),
 // Guess.attempt_index.
 //
-// A Round is created with an injected Dictionary (dependency injection) so the
-// dictionary is loaded once and shared across rounds. The constructor picks a
-// random target (FR-010); submit_guess enforces V-G1 (length) and V-G2 (dictionary)
-// BEFORE consuming an attempt — rejections consume no attempt (FR-011, FR-014).
+// A Round is created with an injected CuratedDictionary (target source, format v2)
+// and Dictionary (guess acceptance, format v1) — dependency injection so both are
+// loaded once and shared across rounds. The constructor picks a random target from
+// the curated (language, length, difficulty) cell (FR-011); submit_guess enforces
+// V-G1 (length) and V-G2 (v1 acceptance dictionary, FR-008) BEFORE consuming an
+// attempt — rejections consume no attempt (FR-011, FR-014).
+using Oxymot.Dict;
+
 namespace Oxymot.Core {
     public enum RoundStatus {
         IN_PROGRESS,
@@ -89,10 +93,14 @@ namespace Oxymot.Core {
         public Word target { get; private set; }
         public int word_length { get; private set; }
         public Oxymot.Dict.Language language { get; private set; }
+        public DifficultyLevel difficulty { get; private set; } // Feature 008 (FR-001)
         public int attempts_used { get; private set; }
         public RoundStatus status { get; private set; }
         public bool help_enabled { get; private set; }
         public int help_position { get; private set; }
+
+        // FR-012: definition of the target word, exposed from round start.
+        public string target_definition { get; private set; }
 
         // Private backing field: Vala does not allow += on a public array property.
         private Guess[] _guesses;
@@ -100,34 +108,54 @@ namespace Oxymot.Core {
             get { return _guesses; }
         }
 
-        private Oxymot.Dict.Dictionary dictionary;
+        private Oxymot.Dict.Dictionary dictionary;        // v1 acceptance list (FR-008)
+        private Oxymot.Dict.CuratedDictionary curated;    // v2 curated (target source)
 
         // Per-row attempt states (feature 005; data-model.md → Round). Size is
         // fixed at MAX_ATTEMPTS; row 0 starts ACTIVE, all others PENDING.
         private AttemptState[] _attempt_states;
 
-        // Pick a random target. The help preference is captured once; the default
-        // preserves the existing opt-out behavior for all current callers.
-        public Round(Oxymot.Dict.Language lang, int length, Oxymot.Dict.Dictionary dict,
+        // Pick a random target from the curated (language, length, difficulty) cell.
+        // The help preference and difficulty are captured once at construction.
+        // DEBUG: OXYMOT_DEBUG_TARGET env var forces a specific target word.
+        public Round(Oxymot.Dict.Language lang, int length, DifficultyLevel difficulty,
+                     Oxymot.Dict.CuratedDictionary curated_dict,
+                     Oxymot.Dict.Dictionary acceptance_dict,
                      bool help_enabled = false) throws RoundError {
             validate_round_length(length);
-            initialize_round(lang, length, dict, help_enabled);
+            initialize_round(lang, length, difficulty, curated_dict, acceptance_dict, help_enabled);
             try {
-                string tw = dict.pick_target(length);
+                string tw;
+                string? debug_target = GLib.Environment.get_variable("OXYMOT_DEBUG_TARGET");
+                if (debug_target != null && debug_target.length > 0) {
+                    tw = Oxymot.Dict.normalize(debug_target);
+                    if (!curated_dict.contains(tw)) {
+                        throw new RoundError.NO_TARGET(
+                            "Debug target '%s' not in curated dictionary".printf(tw));
+                    }
+                } else {
+                    tw = curated_dict.pick_target(length, difficulty);
+                }
                 this.target = new Word(tw, lang);
+                this.target_definition = curated_dict.definition_of(tw);
             } catch (GLib.Error e) {
                 throw new RoundError.NO_TARGET(
-                    "No target available for length %d: %s".printf(length, e.message));
+                    "No target available for length %d, difficulty %s: %s".printf(
+                        length, difficulty.to_string(), e.message));
             }
-            log_round_start(lang, length);
+            log_round_start(lang, length, difficulty);
         }
 
         // Test-only deterministic library constructor; not a player interface.
+        // Validates the target against the curated (language, length, difficulty) cell.
         public Round.with_target(Oxymot.Dict.Language lang, int length,
-                                 Oxymot.Dict.Dictionary dict, string target_word,
+                                 DifficultyLevel difficulty,
+                                 Oxymot.Dict.CuratedDictionary curated_dict,
+                                 Oxymot.Dict.Dictionary acceptance_dict,
+                                 string target_word,
                                  bool help_enabled = false) throws RoundError {
             validate_round_length(length);
-            initialize_round(lang, length, dict, help_enabled);
+            initialize_round(lang, length, difficulty, curated_dict, acceptance_dict, help_enabled);
             try {
                 var candidate = new Word(target_word, lang);
                 if (candidate.length != length) {
@@ -135,16 +163,27 @@ namespace Oxymot.Core {
                         "Deterministic target length must be %d, got %d".printf(
                             length, candidate.length));
                 }
-                if (!dict.contains(candidate.letters)) {
+                // Feature 008: target must be a curated entry for (language, length, difficulty)
+                if (!curated_dict.contains(candidate.letters)) {
                     throw new RoundError.INVALID_TARGET(
-                        "Deterministic target is not in the active dictionary");
+                        "Deterministic target is not in the curated dictionary");
+                }
+                if (curated_dict.tier_of(candidate.letters) != difficulty) {
+                    throw new RoundError.INVALID_TARGET(
+                        "Deterministic target tier %s does not match round difficulty %s".printf(
+                            curated_dict.tier_of(candidate.letters).to_string(),
+                            difficulty.to_string()));
                 }
                 this.target = candidate;
+                this.target_definition = curated_dict.definition_of(candidate.letters);
             } catch (WordError e) {
                 throw new RoundError.INVALID_TARGET(
                     "Invalid deterministic target: %s".printf(e.message));
+            } catch (DictionaryError e) {
+                throw new RoundError.INVALID_TARGET(
+                    "Deterministic target lookup failed: %s".printf(e.message));
             }
-            log_round_start(lang, length);
+            log_round_start(lang, length, difficulty);
         }
 
         private static void validate_round_length(int length) throws RoundError {
@@ -156,14 +195,20 @@ namespace Oxymot.Core {
         }
 
         private void initialize_round(Oxymot.Dict.Language lang, int length,
-                                      Oxymot.Dict.Dictionary dict, bool help_enabled) {
+                                      DifficultyLevel difficulty,
+                                      Oxymot.Dict.CuratedDictionary curated_dict,
+                                      Oxymot.Dict.Dictionary acceptance_dict,
+                                      bool help_enabled) {
             this.language = lang;
             this.word_length = length;
-            this.dictionary = dict;
+            this.difficulty = difficulty;
+            this.curated = curated_dict;
+            this.dictionary = acceptance_dict;
             this.help_enabled = help_enabled;
             this.help_position = -1;
             this.attempts_used = 0;
             this.status = RoundStatus.IN_PROGRESS;
+            this.target_definition = "";
             this._guesses = new Guess[0];
             // Round start transition: row 0 ACTIVE, all other rows PENDING
             // (PENDING is the AttemptState zero value).

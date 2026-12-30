@@ -40,6 +40,14 @@ static Oxymot.Core.Settings new_settings() {
     }
 }
 
+static CuratedDictionary load_curated(Language lang) {
+    try {
+        return new CuratedDictionary(lang);
+    } catch (DictionaryError e) {
+        GLib.error("curated load failed: %s", e.message);
+    }
+}
+
 static Dictionary load_dict(Language lang) {
     try {
         return new Dictionary(lang);
@@ -72,7 +80,7 @@ void test_win_does_not_write_settings() {
     var dict = load_dict(Language.FR);
     Round round;
     try {
-        round = new Round(s.language, s.word_length, dict); // exactly what the UI does
+        round = new Round(s.language, s.word_length, s.difficulty, load_curated(s.language), dict); // exactly what the UI does
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;
@@ -96,7 +104,7 @@ void test_loss_does_not_write_settings() {
     var dict = load_dict(Language.EN);
     Round round;
     try {
-        round = new Round(s.language, s.word_length, dict);
+        round = new Round(s.language, s.word_length, s.difficulty, load_curated(s.language), dict);
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;
@@ -122,7 +130,7 @@ void test_rejections_do_not_write_settings() {
     var dict = load_dict(Language.FR);
     Round round;
     try {
-        round = new Round(s.language, s.word_length, dict);
+        round = new Round(s.language, s.word_length, s.difficulty, load_curated(s.language), dict);
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;

@@ -33,6 +33,14 @@ static Oxymot.Core.Settings new_help_settings() {
     }
 }
 
+static CuratedDictionary new_help_curated() {
+    try {
+        return new CuratedDictionary(Language.FR);
+    } catch (DictionaryError e) {
+        GLib.error("curated load failed: %s", e.message);
+    }
+}
+
 static Dictionary new_help_dict() {
     try {
         return new Dictionary(Language.FR);
@@ -55,11 +63,12 @@ void test_help_round_captures_setting_at_construction() {
     settings.reset_all();
     settings.language = Language.FR;
     var dict = new_help_dict();
+    var curated = new_help_curated();
 
     settings.help_enabled = true;
     Round enabled;
     try {
-        enabled = new Round.with_target(Language.FR, 7, dict, "ABRICOT", settings.help_enabled);
+        enabled = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, curated, dict, "ABRICOT", settings.help_enabled);
     } catch (RoundError e) {
         GLib.error("enabled round failed: %s", e.message);
         return;
@@ -73,7 +82,7 @@ void test_help_round_captures_setting_at_construction() {
 
     Round disabled;
     try {
-        disabled = new Round.with_target(Language.FR, 7, dict, "ABRICOT", settings.help_enabled);
+        disabled = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, curated, dict, "ABRICOT", settings.help_enabled);
     } catch (RoundError e) {
         GLib.error("disabled round failed: %s", e.message);
         return;
@@ -89,10 +98,11 @@ void test_help_normal_round_constructor_captures_value() {
     settings.reset_all();
     settings.language = Language.FR;
     var dict = new_help_dict();
+    var curated = new_help_curated();
 
     settings.help_enabled = true;
     try {
-        var round = new Round(settings.language, settings.word_length, dict, settings.help_enabled);
+        var round = new Round(settings.language, settings.word_length, settings.difficulty, curated, dict, settings.help_enabled);
         assert_true(round.help_enabled);
         assert_cmpint(round.help_position, GLib.CompareOperator.EQ, -1);
     } catch (RoundError e) {
@@ -106,9 +116,10 @@ void test_help_play_does_not_write_preference() {
     settings.language = Language.FR;
     settings.help_enabled = true;
     var dict = new_help_dict();
+    var curated = new_help_curated();
 
     try {
-        var round = new Round.with_target(Language.FR, 7, dict, "ABRICOT", settings.help_enabled);
+        var round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, curated, dict, "ABRICOT", settings.help_enabled);
         play_help_vector(round);
         assert_cmpint(round.help_position, GLib.CompareOperator.EQ, 0);
     } catch (RoundError e) {

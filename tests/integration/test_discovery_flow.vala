@@ -15,12 +15,21 @@ using Oxymot.Core;
 using Oxymot.Dict;
 
 static Dictionary flow_dict;
+static CuratedDictionary flow_curated;
 
 static Dictionary load_or_abort(Language lang) {
     try {
         return new Dictionary(lang);
     } catch (DictionaryError e) {
         GLib.error("dict load failed: %s", e.message);
+    }
+}
+
+static CuratedDictionary load_curated_or_abort(Language lang) {
+    try {
+        return new CuratedDictionary(lang);
+    } catch (DictionaryError e) {
+        GLib.error("curated dict load failed: %s", e.message);
     }
 }
 
@@ -85,7 +94,7 @@ static string valid_not_target(Dictionary dict, int length, string target) {
 void test_discovery_flow_random_round_no_help() {
     Round round;
     try {
-        round = new Round(Language.FR, 7, flow_dict);
+        round = new Round(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict);
     } catch (RoundError e) {
         GLib.error("round creation failed: %s", e.message);
         return;
@@ -111,7 +120,7 @@ void test_discovery_flow_random_round_no_help() {
 void test_discovery_flow_random_round_with_help() {
     Round round;
     try {
-        round = new Round(Language.FR, 7, flow_dict, true);
+        round = new Round(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, true);
     } catch (RoundError e) {
         GLib.error("round creation failed: %s", e.message);
         return;
@@ -138,7 +147,7 @@ void test_discovery_flow_random_round_with_help() {
 void test_discovery_flow_deterministic_vector() {
     Round round;
     try {
-        round = new Round.with_target(Language.FR, 7, flow_dict, "ABRICOT");
+        round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, "ABRICOT");
     } catch (RoundError e) {
         GLib.error("deterministic round failed: %s", e.message);
         return;
@@ -179,7 +188,7 @@ void test_discovery_flow_deterministic_vector() {
 void test_discovery_flow_deterministic_with_help() {
     Round round;
     try {
-        round = new Round.with_target(Language.FR, 7, flow_dict, "ABRICOT", true);
+        round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, "ABRICOT", true);
     } catch (RoundError e) {
         GLib.error("deterministic help round failed: %s", e.message);
         return;
@@ -210,7 +219,7 @@ void test_discovery_flow_deterministic_with_help() {
 void test_discovery_flow_win_discovers_all() {
     Round round;
     try {
-        round = new Round.with_target(Language.FR, 7, flow_dict, "ABRICOT");
+        round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, "ABRICOT");
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;
@@ -235,7 +244,7 @@ void test_discovery_flow_win_discovers_all() {
 void test_discovery_flow_loss_freezes_discovered() {
     Round round;
     try {
-        round = new Round.with_target(Language.FR, 7, flow_dict, "ABRICOT");
+        round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, "ABRICOT");
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;
@@ -268,7 +277,7 @@ void test_discovery_flow_loss_freezes_discovered() {
 void test_discovery_flow_abandon_freezes_discovered() {
     Round round;
     try {
-        round = new Round.with_target(Language.FR, 7, flow_dict, "ABRICOT");
+        round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, "ABRICOT");
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;
@@ -292,7 +301,7 @@ void test_discovery_flow_abandon_freezes_discovered() {
 void test_discovery_flow_rejected_guesses_neutral() {
     Round round;
     try {
-        round = new Round.with_target(Language.FR, 7, flow_dict, "ABRICOT");
+        round = new Round.with_target(Language.FR, 7, DifficultyLevel.MEDIUM, flow_curated, flow_dict, "ABRICOT");
     } catch (RoundError e) {
         GLib.error("round failed: %s", e.message);
         return;
@@ -325,7 +334,7 @@ void test_discovery_flow_all_word_lengths() {
     foreach (int len in new int[] {7, 8, 9, 10}) {
         Round round;
         try {
-            round = new Round(Language.FR, len, flow_dict);
+            round = new Round(Language.FR, len, DifficultyLevel.MEDIUM, flow_curated, flow_dict);
         } catch (RoundError e) {
             GLib.error("round(len=%d) failed: %s", len, e.message);
             continue;
@@ -345,6 +354,7 @@ void test_discovery_flow_all_word_lengths() {
 int main(string[] args) {
     Test.init(ref args);
     flow_dict = load_or_abort(Language.FR);
+    flow_curated = load_curated_or_abort(Language.FR);
 
     Test.add_func("/discovery-flow/random-round-no-help", test_discovery_flow_random_round_no_help);
     Test.add_func("/discovery-flow/random-round-with-help", test_discovery_flow_random_round_with_help);
