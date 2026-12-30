@@ -113,11 +113,29 @@ Run the IHM (point GSettings at the compiled schema when running uninstalled):
 GSETTINGS_SCHEMA_DIR=build/data ./build/src/ui/oxymot
 ```
 
-The automated suites cover core logic, dictionaries, settings, and integration flows.
-Automated IHM tests are temporarily deferred by the project constitution; use
-`specs/004-discovered-letters-row/quickstart.md` for the required manual IHM scenarios.
-Historical IHM scenarios remain in the feature 001/002/003 quickstarts; their CLI
-scenarios are withdrawn.
+The automated suites cover core logic, dictionaries, settings, integration
+flows, and the full player journey through the graphical interface
+(`tests/gui/`: home page, complete rounds, help, timer, abandon/quit
+confirmations, end-of-round dialogs, FR/EN strings). All suites run through the
+standard entry point:
+
+```bash
+meson test -C build --print-errorlogs          # everything, on your display
+meson test -C build --suite gui --print-errorlogs   # GUI suite only
+```
+
+The GUI tests drive the real production widgets in-process (signal emission,
+no screen scraping) and need a display. Headlessly (CI, or a machine without a
+display), run them under a virtual X server:
+
+```bash
+sudo apt-get install -y xvfb   # once
+GDK_BACKEND=x11 WAYLAND_DISPLAY= xvfb-run -a meson test -C build --print-errorlogs
+```
+
+The GitHub Actions pipeline runs the whole suite this way on every push.
+Historical manual IHM scenarios remain in the feature quickstarts as an
+optional supplement; automated coverage is now required by the constitution.
 
 ## Project structure
 
@@ -125,9 +143,9 @@ scenarios are withdrawn.
 src/core/   liboxymot-core — GTK-free game logic (Word, scoring, Round, Settings, logging)
 src/dict/   liboxymot-dict — GTK-free dictionary lib (normalize, Language, Dictionary)
 src/i18n/   liboxymot-i18n — GTK-free string catalog (StringId, Catalog, FR/EN format helpers)
-src/ui/     oxymot         — GTK 4 / libadwaita app (thin renderer; no game logic)
+src/ui/     liboxymot-ui + oxymot — GTK 4 / libadwaita app (thin renderer; no game logic)
 data/       dictionaries (GResource), GSettings schema
-tests/      unit/{core,dict,i18n} + integration (GLib.Test, run via `meson test`)
+tests/      unit/{core,dict,i18n} + integration + gui (GLib.Test, run via `meson test`)
 packaging/  flatpak/org.oxymot.App.json
 snap/       snapcraft.yaml (Snap project, built from repo root)
 .github/    workflows/ci.yml (build+test), workflows/release.yml (Snap+Flatpak on tags)
