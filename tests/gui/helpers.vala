@@ -55,6 +55,15 @@ namespace Oxymot.GuiTest {
     // and in the meson test() environment.
     public static void init_env() {
         install_abort_handler();
+        // No accessibility bus on CI runners (and none on our private D-Bus
+        // bus): on some GTK versions gtk_at_context_create logs FATALLY when
+        // the a11y bus is unavailable, aborting every widget creation (seen on
+        // ubuntu-latest runners). GTK itself prescribes GTK_A11Y=none for
+        // running without a11y support. Tests assert on widget properties
+        // (including accessible LABEL properties), not on AT-SPI bus traffic,
+        // so disabling the bus integration is safe. Must be set before
+        // Gtk.init().
+        GLib.Environment.set_variable("GTK_A11Y", "none", true);
         GLib.Environment.set_variable("GSETTINGS_BACKEND", "memory", true);
         setup_schema();
         setup_icon_theme();
