@@ -88,8 +88,53 @@ ABATTISSE	H	Mettre à bas ; jeter à terre ; faire tomber.
 ABATTIT	H	Mettre à bas ; jeter à terre ; faire tomber.
 ABATTOIR	E	Bâtiment où l’on tue les bestiaux pour les boucheries.
 ABRICOT	M	Fruit à noyau, à la chair orange et parfumée.
+ABSOLUMENT	E	D’une manière absolue ; complètement ; tout à fait.
 ACABITS	E	Fait référence à la nature, la bonne ou mauvaise qualité de certaines choses.
 ACCABLA	M	Faire succomber, faire tomber.
+ACCIDENT	E	Événement inattendu qui survient par hasard. — Il se prend d’ordinaire en mal, quand il n’est accompagné d’aucune épithète qui en détermine le sens en bien.
+ACCOMPAGNE	E	Aller de compagnie avec quelqu’un.
+ADDICTION	M	Dépendance physique à une drogue, entraînant une perte de liberté d’action.
+ADRESSANT	M	Adressé, pour une lettre.
+ADRESSEES	M	Envoyer directement à une personne, en un lieu.
+ADROITE	M	Qui a de l’adresse ; qui fait preuve de dextérité.
+AFFAIRE	E	Chose dont on doit s’occuper à faire.
+AFFAIRES	E	Effet personnel, biens propres.
+AFFICHEZ	M	Apposer une affiche.
+AGONISANT	M	Qui est à l’agonie.
+AGRANDIS	M	Rendre plus grand.
+AIDERAIENT	M	Faciliter l’accomplissement d’une action.
+AILLEURS	E	En un autre lieu.
+AIMERAIS	E	Ressentir un fort sentiment d’attirance pour quelqu’un ou quelque chose.
+ALARMEZ	M	Faire prendre les armes à une garnison.
+ALCOOLOS	M	Qui souffre d’alcoolisme.
+ALTIERE	M	Droit et haut.
+AMOCHER	M	Frapper.
+AMORTIR	M	Rendre moins ardent.
+AMUSEMENTS	M	Ce qui amuse.
+ANGELIQUE	M	Prénom féminin.
+ANNUELS	M	Qui dure un an.
+APPARTIENT	E	Être la propriété légitime de quelqu’un, que celui à qui est la chose l’ait en sa possession ou non.
+APPELER	E	Désigner quelqu’un par son nom ; pourvoir quelqu’un d’un nom.
+APPELLE	E	Manque de peau.
+APPORTEREZ	M	Porter quelque chose à quelqu’un. — L’objet du verbe apporter est toujours un inanimé.
+APPRENDRE	E	Acquérir une connaissance ou un savoir-faire.
+ARCHIVISTE	M	Personne qui est préposée à la garde des archives.
+ARRANGEES	M	Mettre dans un certain ordre, dans l’ordre convenable.
+ARRETER	E	Empêcher quelqu’un ou quelque chose de continuer son déplacement ou son fonctionnement.
+ARRETEZ	E	Empêcher quelqu’un ou quelque chose de continuer son déplacement ou son fonctionnement.
+ARRIVER	E	Parvenir à destination. — Sans complément, on sous-entend que la destination est le lieu où se tient le locuteur.
+ASSAILLE	M	Survenir subitement et violemment, en parlant d’intempéries ou d’éléments naturels.
+ASSIEGENT	M	Action de mener un siège, d’encercler une ville, une citadelle.
+ASSISTENT	M	Être présent ; être témoin ; être spectateur.
+ASSISTEREZ	M	Être présent ; être témoin ; être spectateur.
+ATTEINDREZ	M	Toucher de loin au moyen d’un projectile.
+ATTENDAIS	E	Ne pas bouger, rester là où l’on est pour la venue de quelque chose ou de quelqu’un.
+ATTENDEZ	E	Ne pas bouger, rester là où l’on est pour la venue de quelque chose ou de quelqu’un.
+ATTENDRE	E	Ne pas bouger, rester là où l’on est pour la venue de quelque chose ou de quelqu’un.
+ATTENDS	E	Ne pas bouger, rester là où l’on est pour la venue de quelque chose ou de quelqu’un.
+ATTENTION	E	Concentration particulière sur quelque chose ; application d’esprit à quelque chose.
+AUDITIVE	M	Personne chez qui l’ouïe est plus importante que pour la moyenne.
+AVOUERAIT	M	Confesser et reconnaître qu’une chose est ou n’est pas, témoigner de la vérité.
 BAASISME	E	Théorie du parti Baath, au Moyen-Orient.
 BABACHE	E	Joue d'un enfant.
 BABELAT	E	Bavarder.
@@ -101,25 +146,570 @@ BABIOLE	H	Jouet d’enfants.
 BACHAIT	E	Couvrir d’une bâche.
 BACHANT	H	Commune française, située dans le département du Nord.
 BACHENT	E	Couvrir d’une bâche.
+BAIGNERA	M	Immerger et faire séjourner un corps plus ou moins longtemps dans l’eau ou dans quelque autre liquide.
 BALLAST	E	Lest permettant de gérer la stabilité, l’assiette ou la gîte d’un navire.
+BAMBOUS	M	Poacée (ex Graminée) originaire d’Asie et d’Amérique du Sud, dont la tige ligneuse peut s’élever à plus de 20 mètres, utilisée pour sa légèreté, son élasticité et sa résistance à la traction. Ce nom est donné à de très nombreuses espèces appartenant à une vingtaine de genres.
+BAPTISES	M	Rendre chrétien par le baptême.
 BARAKAS	E	Nom de famille arabe.
+BATTREZ	M	Frapper de coups répétés.
+BATTUES	M	Qualifie un métal qui a été travaillé à la forge.
 BEARNAISE	H	Préparation à base de beurre, de jaune d’œuf, d’échalote et d’estragon, servie pour relever les viandes.
 BEARNAISES	M	Préparation à base de beurre, de jaune d’œuf, d’échalote et d’estragon, servie pour relever les viandes.
 BEASSENT	M	Ouvrir la bouche d’étonnement, d’admiration ou de curiosité, regarder avec étonnement.
 BEATIFIA	H	Mettre au nombre des bienheureux.
 BEATIFIAI	H	Mettre au nombre des bienheureux.
 BEATIFIAIS	H	Mettre au nombre des bienheureux.
+BEAUCOUP	E	En grande quantité.
 BEDEPHILE	H	Amateur de bande dessinée.
 BEDEPHILES	E	Amateur de bande dessinée.
 BELAIENT	H	Pousser le cri du mouton et de la chèvre.
 BELASSIEZ	E	Pousser le cri du mouton et de la chèvre.
 BELFORTAIN	H	Relatif à Belfort, commune française située dans le Territoire de Belfort.
+BELLIQUEUX	M	Qui aime la guerre, qui cherche à la provoquer, à l’encourager.
 BENEVOLE	M	Faire du bénévolat, vouloir le bien d’autrui.
+BIENTOT	E	Dans peu de temps ; incessamment.
+BLAMONS	M	Reprocher ; imputer la faute d'une situation déplorable à quelqu’un ou à quelque chose.
+BONDAGE	M	Pratique érotique qui consiste à attacher son ou sa partenaire à l’aide de cordes, de bâillons, de bande adhésive, de lanières ou de chaînes, etc.
+BONHEURS	M	État heureux causé par une complète satisfaction.
+BONJOUR	E	Formulation de salutation utilisée lorsqu’on quitte quelqu’un dans la journée comme on dirait bonne journée, ou la nuit bonsoir, bonne soirée. Emploi courant au Québec mais devenu très rare en France (sauf encore en Occitanie), quoique consigné dans le Trésor de la langue française ou le Grand Larousse de la langue française.
+BRANCHAGES	M	Ensemble des branches d’un arbre ou d'un arbuste.
+CAPITAINE	E	Officier qui porte ce grade.
+CARAVANIER	M	Nomade.
+CELEBRERA	H	Louer avec éclat ; publier avec éloge.
+CEREALE	H	Qualifie les plantes qui produisent des graines propres à la nourriture de l’homme et de certains animaux domestiques.
+CHAMBRE	E	Logement dans une auberge, un hôtel, un hospice, etc.
+CHANGEMENT	E	Modification plus ou moins profonde d'une situation
+CHARADES	M	Sorte d’énigme qui donne à deviner un mot de plusieurs syllabes décomposé en parties dont chacune fait un mot.
+CHARDONNAY	M	Cépage originaire de Bourgogne, donnant du raisin blanc.
+CHARNIERS	M	Cimetière, lieu où l’on déposait les ossements des morts, fosse commune, ossuaire.
+CHARRIEZ	M	Voiturer dans une charrette, dans un chariot, etc.
+CHAUSSURES	E	Ferrure d'un cheval.
+CHERCHER	E	Se donner du mouvement, du soin ou de la peine pour trouver quelqu’un ou quelque chose.
+CHICANE	M	Procès.
+COCHERS	M	Masculin pluriel de .
+COMATEUX	M	Relatif au coma.
+COMBIEN	E	En quelle quantité, en quel nombre. Utilisé avec de, en.
+COMMANDANT	E	Qui commande dans une place, ou qui commande des troupes, une troupe, un bâtiment de guerre.
+COMMENCE	E	Entrer dans un nouvel état, dans une nouvelle situation.
+COMMENCER	E	Engager une action, entreprendre une tâche, donner à une chose un commencement d’existence.
+COMMENT	E	De quelle manière ; de quelle sorte ; par quel procédé.
+COMPAGNIE	E	Réunion de plusieurs personnes assemblées pour le plaisir d’être en société.
+COMPATIT	M	Être touché de compassion pour les maux d’autrui.
+COMPORTA	M	Être muni de, en parlant d’une chose.
+COMPRENDRE	E	Contenir en soi.
+COMPRENDS	E	Contenir en soi.
+COMPRENEZ	E	Contenir en soi.
+COMPRIS	E	Contenu dans quelque chose.
+CONFIANCE	E	Sentiment de sécurité vis-à-vis de quelqu’un ou quelque chose.
+CONFUSIONS	M	État de ce qui est confus, en parlant des choses physiques et des choses morales.
+CONJOINTS	M	Qui est joint.
+CONNAIS	E	Faire ou avoir fait l’expérience permettant une représentation mentale de quelque chose ou quelqu’un, avoir l’idée, la notion d’une personne ou d’une chose.
+CONNAISSEZ	E	Deuxième personne du pluriel de l’indicatif présent de connaître (ou connaitre).
+CONNAITRE	E	Faire ou avoir fait l’expérience permettant une représentation mentale de quelque chose ou quelqu’un. Avoir l’idée, la notion d’une personne ou d’une chose.
+CONNERIES	E	Fait d’être con, état de celui qui est con.
+CONSCIENCE	E	Subjectivité ; sentiment intime de présence à soi, de vivre l’expérience actuelle du réel, d’être le sujet de nos perceptions, émotions, pensées…
+CONSERVENT	M	Maintenir en bon état ; apporter le soin nécessaire pour empêcher qu’une chose ne se gâte ou ne dépérisse.
+CONSOLEE	M	Soulager quelqu’un dans son affliction par des discours, par des soins, ou de quelque autre manière que ce soit.
+CONSPIRE	M	Poursuivre en commun avec plusieurs personnes quelque dessein bon ou mauvais.
+CONSPIRER	M	Poursuivre en commun avec plusieurs personnes quelque dessein bon ou mauvais.
+CONSTATAI	M	Établir pour réel.
+CONSTRUIRE	E	Bâtir, élever, avec de la pierre, du bois, du métal, etc., d’après un plan déterminé.
+CONTENANCE	M	Capacité ou étendue superficielle.
+CONTINUE	E	Dans une filature appareil destiné à diviser la nappe en fils.
+CONTINUER	E	Poursuivre ce qui est commencé.
+CONTRAIRE	E	Concept inverse, logiquement opposé.
+CONTRARIES	M	Empêcher d’agir, d’aboutir.
+CONVAINCRE	E	Amener quelqu’un par le raisonnement ou par des preuves à demeurer d’accord d’une vérité, d’un fait ; faire entrer fortement une opinion dans l’esprit de quelqu’un.
+COPYRIGHT	M	Protection des œuvres contre la copie, et qui protège le propriétaire des droits patrimoniaux sur l’œuvre (pas forcément l’auteur ou ses descendants, si les droits ont été cédés).
+CORBEILLES	M	Panier souvent fait d’osier.
+COUTERONT	M	Valoir tel ou tel prix d’achat.
+COUVERTURE	E	Grande pièce d’étoffe épaisse couvrant le lit, se plaçant au-dessus des draps.
+CREVERAI	M	S’ouvrir par un effort violent.
+CROYAIS	E	Tenir pour véritable.
+CUISANTS	H	Qui produit une douleur âpre et aiguë.
+CULTURISME	M	Sport qui consiste à développer sa musculature.
+CURATEUR	H	Celui qui est établi par justice, soit pour veiller aux intérêts d’un mineur émancipé et l’assister dans certains actes, soit pour administrer les biens d’un majeur déclaré incapable de les gouverner lui-même, soit enfin pour régir une succession vacante ou une chose abandonnée.
+DANGEREUX	E	Qui met en danger, qui expose à un danger ; ou simplement, qui est nuisible, pernicieux.
+DANSANTS	M	Qui danse.
+DEALANT	H	Vendeur de drogue, de stupéfiants.
+DEBARQUEE	H	Transporté par mer avant d'être mis à terre .
+DEBITEE	H	Vendre d’une façon continue, répétée, surtout au détail.
+DEBONNAIRE	H	Bon ; gentil ; bienveillant.
+DEBORDEZ	H	Dépasser le bord, en parlant notamment des fleuves, des rivières, des étangs, de l’eau en général.
+DEBOUTE	H	Chasser quelqu'un d'un lieu, le repousser.
+DEBRIDE	H	Débarrasser de la bride.
+DEBRIDES	H	Débarrasser de la bride.
+DEBRIDEZ	H	Débarrasser de la bride.
+DEBRIEFE	H	Faire le point, faire un bilan rapide à chaud après une action, un événement, tirer la leçon des événements, des résultats de l’intervention.
+DECADENTS	H	Qui appartient à ce que l'on considère comme époque de décadence.
+DECALEE	H	Avancé ou reculé en parlant d’objets ou de faits.
+DECALQUE	H	Reproduire par le calque un dessin ou un tableau sur du papier, sur une toile, sur une muraille, sur une planche de cuivre, etc.
+DECALQUER	H	Reproduire par le calque un dessin ou un tableau sur du papier, sur une toile, sur une muraille, sur une planche de cuivre, etc.
+DECERVELE	H	Enlever la cervelle.
+DECHAINERA	H	Détacher d’une chaîne, de chaînes.
+DECHAINEZ	H	Détacher d’une chaîne, de chaînes.
+DECHARGEES	H	Ôter ce qui formait la charge d’un navire, d’un bateau, d’une voiture de transport, d’une bête de somme, etc.
+DECHIFFREE	H	Décoder ce qui est écrit en chiffres.
+DECIMER	M	Supprimer un dixième de quelque chose, pratiquer la .
+DECOCHER	H	Tirer une flèche avec l’arbalète ou avec toute autre arme de trait semblable.
+DECODEZ	H	Déchiffrer ce qui est codé.
+DECOLLEES	H	Séparer, détacher une chose qui était collée.
+DECRIRIEZ	M	Représenter, dépeindre dans son ensemble une personne, une chose, soit par écrit, soit de vive voix.
+DECRIVIEZ	H	Représenter, dépeindre dans son ensemble une personne, une chose, soit par écrit, soit de vive voix.
+DEDAIGNENT	H	Considérer avec dédain, regarder comme au-dessous de soi, comme indigne de ses désirs.
+DEDAIGNER	M	Considérer avec dédain, regarder comme au-dessous de soi, comme indigne de ses désirs.
+DEFENDRAS	H	Protéger, soutenir, quelqu'un ou quelque chose contre une attaque, une agression.
+DEFENDRIEZ	H	Protéger, soutenir, quelqu'un ou quelque chose contre une attaque, une agression.
+DEFONCAIS	H	Dégarnir de son fond.
+DEFONCERA	H	Dégarnir de son fond.
+DEFOULAIS	H	Donner les moyens de satisfaire son agressivité ou ses tensions.
+DEFRAICHI	H	Qui a perdu sa fraicheur.
+DEGAINAIT	H	Tirer un instrument perçant ou tranchant de sa gaine, de son fourreau.
+DEGRISER	H	Tirer quelqu’un de l’ivresse.
+DEGUEULE	M	Vomir.
+DEJEUNIEZ	H	Repas de midi. Repas du matin.
+DEJEUNIONS	H	Repas de midi. Repas du matin.
+DELOYAUX	H	Qui n’est pas loyal.
+DELTOIDE	H	Qui a la forme d’un delta.
+DEMANDE	E	Action qu’on intente en justice pour obtenir une chose à laquelle on a ou l’on croit avoir droit, plainte, accusation, requête.
+DEMANDER	E	Indiquer à quelqu’un par des paroles, par un écrit ou tout autre moyen ce qu’on désire obtenir de lui.
+DEMARCHAGE	H	Action de démarcher.
+DEMARRAIS	H	Quitter le port en parlant d’un bâtiment.
+DEMENTS	M	Qui est dans l’état de démence.
+DEMESURE	M	Perte du sens de la mesure, exagération excessive.
+DEMEURERA	M	S’arrêter assez longtemps en un lieu. — Conjugué avec l’auxiliaire être.
+DEMEUREREZ	H	S’arrêter assez longtemps en un lieu. — Conjugué avec l’auxiliaire être.
+DEMOLIRAI	H	Abattre un bâtiment, une construction.
+DEMONTAGE	H	Action de démonter, de désassembler.
+DEMONTES	H	Qualifie une mer fortement agitée.
+DEMONTRANT	H	Prouver d’une manière évidente et convaincante.
+DENICHEZ	M	Ôter du nid.
+DEPASSAIS	H	Aller au-delà de quelque chose.
+DEPENSEES	H	Employer telle ou telle somme à l’achat de telle ou telle chose.
+DEPERIR	M	S’affaiblir graduellement jusqu’à l’anéantissement total.
+DEPERIS	H	S’affaiblir graduellement jusqu’à l’anéantissement total.
+DEPIAUTER	H	Dépouiller de la peau ; écorcher ; écorcer.
+DEPOSERAIT	H	Ôter un objet de la place où on l’avait fixé.
+DEPRAVER	H	Corrompre, pervertir.
+DEPRIMAIS	H	Enfoncer, affaisser.
+DEPUCELAGE	M	Action de dépuceler ou effet de cette action, le fait de perdre sa virginité.
+DERANGEES	H	Qui gère mal ses finances.
+DERAPES	H	Quitter prise sur le fond en parlant d’une ancre, ce qui a pour effet de faire dériver le navire. [[File:Joetsu Shinkansen derailed by the 2004 Chuetsu Earthquake 20041024.png|thumb|180px|Train japonais ayant dérapé [2] suite à un tremblement de terre]]
+DERIVAIT	H	Détourner un cours d’eau.
+DERIVEES	H	Qui dérive d’autre chose.
+DERNIERE	E	Femme qui arrive après tous les autres.
+DERRICKS	H	Engin de manutention généralement fixe, formé d'un mât vertical qui soutient par câble une flèche articulée au bas du mât, et servant à soulever des charges tout autour du mât.
+DERRIERE	E	En arrière ou du côté opposé à la face.
+DESCENDRE	E	Aller de haut en bas.
+DESENFLE	H	Faire qu’une chose enflée cesse de l’être, ou le soit moins.
+DESIGNEES	H	Styliste, concepteur utilisant les méthodes du design.
+DESIREUSES	H	Qui désire.
+DESOBEISSE	H	Ne pas obéir, refuser d’obéir à quelqu’un, soit en faisant ce qui est défendu, soit en ne faisant pas ce qui est commandé, refuser de se soumettre à une volonté.
+DESOPILANT	M	Qui fait beaucoup rire.
+DESPERADOS	H	Personne qu’une situation sans issue pousse à des actes désespérés.
+DESUETUDE	H	État de cessation d’un usage, d’une habitude. Se dit surtout en parlant des lois ou des règlements qu’on a cessé d’observer sans qu’ils n’aient formellement été révoqués.
+DETALENT	H	Ôter, resserrer la marchandise qu’on avait étalée.
+DETENAIS	H	Garder en sa possession.
+DETENTES	H	Diminution progressive de la pression d’un gaz ou d’une vapeur qui augmente de volume, ou bien de la tension d’un ressort qui revient à son équilibre.
+DETOURNEES	H	Se dit des endroits écartés ou des moyens de communication qui ne sont pas directs.
+DETRAQUER	M	Faire perdre à un cheval ses bonnes allures, son allure ordinaire.
+DETRUISAIT	M	Démolir, ruiner, en parlant d'un édifice, d'une construction.
+DEVANCENT	H	Précéder quelqu’un en gagnant le devant, arriver avant lui.
+DEVERSAIT	H	Faire couler un liquide d’un lieu dans un autre.
+DEVERSES	H	Qui est penché d’un côté.
+DEVERSEZ	H	Faire couler un liquide d’un lieu dans un autre.
+DEVINERAIT	H	Prédire ce qui doit arriver, découvrir, par des sortilèges, ce qui est caché.
+DEVISSE	M	Dégager une chose des vis qui servaient à la retenir, à la fixer.
+DEVOILAIT	H	Découvrir ce qui était couvert d’un voile.
+DEVOUEES	H	Qui est disposé à tout faire pour être utile ou agréable à quelqu’un.
+DEVRAIS	E	Avoir à payer une somme d’argent, à rendre ou à donner quelque chose que ce soit.
+DEVRAIT	E	Avoir à payer une somme d’argent, à rendre ou à donner quelque chose que ce soit.
+DIATOMEES	H	Organisme unicellulaire et planctonique, souvent associé aux microalgues, enfermé entre deux valves siliceuses : le frustule.
+DICTAPHONE	M	Appareil de bureau inventé dans les années 1960 pour pouvoir dicter du courrier sans avoir recours à la présence d’une sténo. Les bandes (en forme de manchon), puis les disquettes ou les minis cassettes étaient transmises au "pool dactylo" ou au secrétariat pour la frappe.
+DIFFERENCE	E	Objet de comparaison, de distinction d’une chose par rapport à une autre.
+DIFFERENT	E	Qui n’est pas pareil ; qui est autre ou distinct.
+DIFFEREZ	H	Remettre à un autre temps, à plus tard.
+DIFFICILE	E	Non facile, qui nécessite un grand effort.
+DIGRESSION	H	Ce qui dans un exposé, dans une conversation, un discours ou un développement s’écarte du sujet principal.
+DIRECTEUR	E	Qui dirige.
+DIRIGEA	H	Conduire en exerçant un pouvoir, un commandement.
+DIRIGEABLE	M	Ballon pouvant être dirigé.
+DIRIGERONS	H	Conduire en exerçant un pouvoir, un commandement.
+DISCORDES	H	Qualifie un instrument de musique qui est mal accordé.
+DISETTE	H	Manque de certaines choses utiles.
+DISEURS	H	Personne qui dit. dans cette acception, ne se rencontre que dans un certain nombre de locutions toutes faites :
+DISEUSES	H	Celle qui dit.
+DISPERSEES	M	Qui est disséminé.
+DISTORDUE	H	Déformer en tordant.
+DISTRAIRA	M	Détourner de quelque application.
+DIVERGENCE	M	Le fait de diverger.
+DIVISIBLES	H	Qui peut être divisé.
+DIVORCERAI	M	Prononcer, demander, obtenir la dissolution d'un mariage.
+DIVULGUEES	H	Rendre public ce qui n’était pas su ; dévoiler un secret.
+DOCTEUR	E	Personne promue dans une université au grade le plus élevé de quelque faculté.
+DONZELLE	M	Femme ou jeune fille.
+DORMIONS	M	Se reposer dans un état inconscient, de sommeil.
+DOUBLANT	H	Élève qui redouble.
+DOUBLON	H	Élément redondant dans un ensemble.
+DOUCEMENT	E	D’une manière douce.
+DRAGONNE	H	, femelle.
+DRAGUANT	H	Curer avec la drague ou déminer avec un bateau dragueur.
+DRAGUEURS	H	Sorte d'engin de forage.
+DRAINAGE	M	Action de drainer.
+DRIVERS	H	Club de golf.
+DROGUANT	H	Traiter avec des drogues.
+DROITIERE	H	Qui se sert mieux de la main droite que de la gauche.
+DROSOPHILE	H	Petit insecte diptère, holométabole, dont l'espèce la plus courante est la mouche du vinaigre.
+DUCHESSES	H	Pluriel de .
+DUETTISTES	H	Musicien qui joue un duo.
+DUREREZ	H	Continuer d’être, se prolonger.
+DYSPLASIE	H	Malformation ou déformation résultant d’une anomalie du développement d'un tissu ou d’un organe, qui survient au cours de la période embryonnaire ou après la naissance.
 EBAHIES	E	Étonné fortement, surpris.
 EBENIER	E	Type de la famille des ébénacées, arbre qui fournit l’ébène noire.
+ECRIREZ	M	Créer une représentation de mots à l’aide de lettres et de symboles, par le biais d’un média.
+EFFACAIENT	H	Faire disparaître plus ou moins, en parlant de la forme, des couleurs de quelque chose.
+EFFLEUREE	M	Raser, passer tout près, atteindre légèrement.
+EFFLUVES	H	Substances organiques altérées, tenues en suspension dans l’air, principalement aux endroits marécageux, et donnant particulièrement lieu à des fièvres intermittentes, rémittentes et continues.
+EFFONDRENT	M	Remuer, fouiller des terres profondément, en y mêlant de l’engrais.
+EJECTION	M	Action ou fait d’éjecter ou d’être éjecté.
+ELLIPTIQUE	H	Qui renferme une ellipse.
+EMBARQUAIT	H	Mettre dans une barque, dans un navire, dans un vaisseau, en parlant des hommes, des armes, des vivres, des marchandises, etc.
+EMBOUTIS	H	Bomber un morceau de plomb et le rendre convexe d’un côté et concave de l’autre.
+EMMERDERA	H	Souiller d’excréments.
+EMPARERAIS	H	Fortifier, mettre en état de défense.
+EMPIETES	H	Usurper dans ou sur la propriété d’autrui.
+EMPIRANT	H	Rendre pire, faire devenir de pire qualité, de pire condition, mettre en pire état.
+EMPLOYANT	M	Utiliser ; user ; se servir de.
+EMPORTIEZ	M	Porter hors d’un lieu.
+EMPREINTES	E	Figure empreinte, impression, marque obtenue par pression.
+ENCERCLEES	H	Entourer d’un cercle, entourer à 360°.
+ENCHAINENT	M	Lier quelqu’un avec une chaine ou attacher quelqu’un avec des chaines à quelque chose.
+ENCLINS	M	Masculin pluriel d’'.
+ENCODAGE	H	Transcription de données vers un format ou un protocole codé.
+ENCODER	H	Transcrire des données vers un format ou un protocole codé.
+ENCODEUR	H	Qui encode.
+ENCULAGE	H	Action de sodomiser, relation sexuelle consistant en un coït anal.
+ENDEUILLEE	H	Qui porte le deuil.
+ENDIABLEES	H	Qui est comme possédé du démon.
+ENDIMANCHE	H	Revêtir quelqu'un de ses habits du dimanche.
+ENDROIT	E	Partie déterminée d’un espace.
+ENFANTS	E	Pluriel d’.
+ENFILENT	H	Traverser d’un fil par une ouverture pratiquée à cet effet.
+ENFILERAIS	H	Traverser d’un fil par une ouverture pratiquée à cet effet.
+ENFUIRENT	M	(Factitif) (Utilisé uniquement dans ) Échapper rapidement quelque part.
+ENFUYEZ	M	(Factitif) (Utilisé uniquement dans ) Échapper rapidement quelque part.
+ENFUYIEZ	H	(Factitif) (Utilisé uniquement dans ) Échapper rapidement quelque part.
+ENGAGERENT	H	Mettre en gage, donner en gage.
+ENGENDREES	H	Produire son semblable par voie de génération, en parlant de l’homme et des animaux. — Le dictionnaire de l’Académie de 1932 indique que cela ne s’applique guère qu’aux mâles.
+ENGENDREZ	H	Produire son semblable par voie de génération, en parlant de l’homme et des animaux. — Le dictionnaire de l’Académie de 1932 indique que cela ne s’applique guère qu’aux mâles.
+ENGLOBER	H	Réunir plusieurs choses ou plusieurs personnes pour en former un tout.
+ENGRAISSE	M	Faire devenir gras ou gros.
+ENJAMBEE	H	Action d’enjamber ou espace qu’on enjambe, qu’on peut enjamber.
+ENLEVIEZ	M	Déplacer vers le haut.
+ENNUIEREZ	H	Causer de l’ennui, fatiguer l’esprit par quelque chose d’insignifiant, de monotone, de déplaisant, ou de trop long.
+ENSEMBLE	E	L’un avec l’autre : les uns avec les autres ; conjointement.
+ENSUIVRA	H	Suivre.
+ENTASSAIT	H	Mettre en tas.
+ENTENDRE	E	Percevoir un son.
+ENTENDS	E	Percevoir un son.
+ENTENDU	E	Qui s’entend bien à une chose.
+ENTRAIDAIT	H	(Utilisé uniquement dans s’entraider) S’aider mutuellement.
+ENTRAVERA	H	Gêner, empêcher la marche par une entrave.
+ENVELOPPEZ	M	Entourer de tous côtés quelque chose avec du papier, une étoffe, un linge, etc., qui couvre, qui environne de tous côtés.
+ENVOLERAIS	H	(Utilisé uniquement dans ) Voler ailleurs.
+ERGONOMIE	H	Étude quantitative et qualitative du travail dans l’entreprise, visant à adapter le travail à l’être humain en analysant notamment les différentes étapes du travail industriel, leur perception par celui qui exécute, la transmission de l'information, etc.
+ESCORTEREZ	H	Accompagner pour protéger, défendre, surveiller ou honorer pendant la marche.
+ESPACER	H	Ranger plusieurs choses de manière à laisser entre elles des espaces déterminés.
+ESQUISSER	H	Dessiner, prendre en esquisse.
+ESSUYAIT	M	Sécher en frottant, par exemple avec un objet absorbant.
+ESTANCIA	H	Vaste exploitation agricole d’Amérique du Sud.
+ETAIENT	E	Définir un état, une caractéristique du sujet. En grammaire, ce type de verbe est appelé une copule, et le mot qu’il introduit est un attribut. En linguistique, il existe différentes manières de caractériser ces constructions attributives, existentielles, locatives ou posturales qui peuvent être introduites en français par être.
+EVIDEMMENT	E	D’une manière évidente.
+EXACTEMENT	E	D’une manière exacte, correctement précise.
+EXAUCANT	H	Écouter favorablement une prière et accorder ce qui est demandé. Se dit des prières ou de ceux qui prient.
+EXCLUES	M	À qui l’on interdit.
+EXCUSERA	M	Disculper dans une certaine mesure, présenter une personne ou une action comme moins coupable qu’elle ne semble.
+EXCUSERAIT	H	Disculper dans une certaine mesure, présenter une personne ou une action comme moins coupable qu’elle ne semble.
+EXCUSEZ	E	Disculper dans une certaine mesure, présenter une personne ou une action comme moins coupable qu’elle ne semble.
+EXECRABLES	H	Qu’on doit exécrer, dont on doit avoir horreur.
+EXEMPTIONS	H	Droit, grâce, privilège qui exempte.
+EXHORTER	H	Exciter, encourager par ses paroles.
+EXISTIEZ	M	Être actuellement, en acte ne pas être imaginé, en puissance, mais avoir une réalité.
+EXONERER	H	Décharger de quelque obligation.
+EXPEDIAIT	H	Envoyer, faire partir quelque chose pour une certaine destination.
+EXPERIENCE	E	Connaissance des choses, acquise par l’usage du monde et de la vie.
+EXPLICITER	H	Énoncer clairement, énoncer complètement, rendre explicite.
+EXPLIQUER	E	Rendre clair ; faire comprendre.
+EXPLORIONS	H	Parcourir une région inconnue qu’on vient de découvrir pour en connaître la situation, l’étendue, les mœurs, etc.
+EXPORTS	H	Exportation.
+EXTENSEUR	H	Qui sert à étendre.
+EXTRAVERTI	H	Qui est tourné vers l’extérieur, vers les autres, vers son environnement.
+FABULEZ	H	Raconter des choses inventées, des fabulations.
+FACADES	M	Un des côtés d’un bâtiment, d’un édifice, lorsqu’il se présente au spectateur.
+FACILEMENT	E	Avec facilité ; sans peine.
+FACILITEE	H	Rendre facile.
+FACTRICE	H	Celle qui fait, qui concourt à un résultat.
+FAGOTES	H	Mettre en fagots.
+FAILLIBLE	H	Qui est sujet à faillir, à se tromper ou à commettre une faute.
+FALSIFIEE	M	Altérer une substance, un document, etc. dans le but de tromper en le faisant passer comme authentique.
+FAMILLE	E	Ensemble formé par les parents et leurs enfants.
+FATALISTE	H	Qui concerne le fatalisme.
+FATIDIQUE	M	Qui révèle ce que les destins ont ordonné.
+FAUSSEES	H	Rendre faux, déformer la réalité, la vérité ou l'exactitude de quelque chose.
+FAVORISANT	H	Qui favorise.
+FELICITANT	H	Complimenter quelqu’un sur un succès, sur un événement agréable.
+FELICITERA	H	Complimenter quelqu’un sur un succès, sur un événement agréable.
+FENDARD	H	Qui est particulièrement drôle.
+FESSEES	M	Châtiment corporel consistant en une série de claques ou de coups administrés sur les fesses à main nue ou à l’aide d’un instrument.
+FEUILLET	H	Chaque partie d’une feuille de papier qui a été pliée ou coupée en deux, en quatre, en huit, etc., en vue d’y écrire, d’y imprimer ou d’y dessiner.
+FEUILLETTE	M	Fût contenant environ 225 litres de vin. (Selon certaine source ce serait entre 120 et 130 litres.)
+FICTIVE	M	Qui n'existe que par imagination, qui est irréel.
+FICTIVES	H	Qui n'existe que par imagination, qui est irréel.
+FIDUCIE	H	Contrat par lequel un constituant (ou fiduciant) transfère temporairement la propriété de biens ou de droits à un fiduciaire, à charge pour ce dernier d’agir dans l’intérêt du constituant ou d’autres bénéficiaires ou dans un but déterminé.
+FINALEMENT	E	Pour en finir ; en dernier résultat ; en dernier lieu.
+FINASSER	H	Agir avec une sorte de finesse plus ou moins mal intentionnée.
+FINISSIEZ	M	Achever, terminer, arriver à échéance, cesser, finaliser.
+FISCALES	M	Relatif aux taxes et à l’impôt.
+FLAGADA	H	Qui n’est pas très en forme ; qui ne se sent pas très bien ; qui est fatigué, mou, à plat.
+FORCIEZ	H	Briser, rompre, ouvrir quelque chose avec violence.
+FORMIDABLE	E	Fantastique ; extraordinaire.
+FOUDROYANT	M	Qui lance la foudre.
+FOUETTERA	H	Frapper à l’aide d’un fouet.
+FOULEES	H	Traces légères que la bête laisse de son pied, en passant sur l’herbe ou sur les feuilles.
+FOURBES	M	Qui emploie, pour tromper, une adresse perfide.
+FOURNIRONT	H	Pourvoir ; approvisionner.
+FREDAINES	H	Folie de jeunesse, escapade.
+FRETILLENT	H	Se remuer ; s’agiter par des mouvements vifs et courts.
+FRICOTE	M	Faire un fricot, faire cuire, préparer.
 FROMAGE	M	Aliment moulé, obtenu à partir de la coagulation du lait suivie ou non de fermentation.
+FRONCEZ	H	Plisser en contractant, en resserrant.
+FROTTERAIS	H	Passer une chose sur une autre à quelques ou plusieurs reprises, en appuyant, en pressant.
+FRUITES	H	Donner des fruits, fructifier.
+FUCHSIA	H	Fleur de cette plante.
 GAGNANT	E	Qui gagne.
+GALLIUM	H	Élément chimique métallique, de symbole Ga et de numéro atomique 31.
+GASCONS	H	Relatif à la Gascogne, à ses habitants, à leur idiome.
+GASPILLENT	M	Dépenser ou consommer avec prodigalité.
+GERBAIT	H	Mettre en gerbe.
+GHETTOS	M	Quartier juif.
+GLACAIT	H	Solidifier un liquide, en sorte qu’il passe à l’état de glace.
+GLANEUR	H	Celui qui glane.
+GLISSERAI	M	Se mettre en mouvement, comme en coulant sur une surface lisse ou le long d’un autre corps.
+GOURBIS	H	Cabane, hutte d’Afrique du Nord.
+GRACIEE	H	Faire grâce à un condamné, commuer ou remettre sa peine.
+GRILLADE	M	Action de griller, manière d’apprêter certains morceaux de viande ou de poisson en les grillant.
+GUERISONS	M	Action de guérir ; résultat de cette action.
+GUINDEE	H	Qui a l’air contraint, qui veut paraître toujours grave. — S’applique surtout aux manières, aux allures.
+HABITEREZ	M	Faire sa demeure, son séjour quelque part ; y vivre d’habitude.
+HABITUDE	E	Disposition acquise par des actes réitérés.
+HABLEUR	H	Qui hâble, qui parle des faits avec exagération, emphase et vantardise.
+HALTERE	H	Balancier, masse de pierre ou de plomb dont on se sert pour faire le contrepoids dans les exercices gymnastiques, comme en dansant sur la corde.
+HARCELENT	M	Tourmenter une personne, ou un animal, en le poursuivant sans relâche, en le malmenant.
+HERNIES	H	Tumeur molle formée par un organe ou une partie d’organe sorti de la cavité qui le contient normalement par un orifice naturel ou accidentel.
+HEUREUSE	E	Qui jouit du bonheur, qui possède ce qui peut le rendre content.
+HIDALGO	H	Membre de la petite noblesse espagnole.
+HISTOIRE	E	Récit d’actions, d’événements, de choses dignes de mémoire.
+HISTOIRES	E	Récit d’actions, d’événements, de choses dignes de mémoire.
+HUITIEMES	M	Qui arrive après le ou la septième dans un décompte.
+HUMANISME	M	Mouvement intellectuel apparu au cours de la Renaissance qui puise de textes antiques des modèles de vie, d’écriture et de pensée, culture des belles-lettres, des humanités.
+IDYLLES	H	Petit poème à sujet pastoral ou amoureux.
+IGUANES	H	Reptile saurien, herbivore, qui ressemble à un grand lézard.
+IMPARABLE	M	Qui ne peut être paré ou contredit ; à quoi on ne peut rien opposer.
+IMPARFAITS	M	Qui n’est pas parfait.
+IMPORTANCE	E	Ce qui fait qu’une chose est d’un grand intérêt, est considérable par elle-même, ou par les circonstances qui l’accompagnent, ou par les suites qu’elle peut avoir.
+IMPORTANT	E	Qui importe ; qui est majeur, conséquent, considérable ou d’un grand intérêt.
+IMPORTANTE	E	Féminin singulier dimportant.
+IMPORTE	E	Apporter, introduire dans un pays des productions étrangères.
+IMPOSEZ	M	Mettre dessus. — En ce sens, il ne se dit guère au propre que dans : imposer les mains, l'encens, les cendres.
+IMPOSSIBLE	E	Qui ne peut être ; qui ne se peut faire.
+IMPRESSION	E	Action d’imprimer par laquelle une chose appliquée sur une autre y laisse une empreinte.
+IMPURETE	M	Ce qu’il y a dans une chose d’impur, de grossier et d’étranger, qui l’altère ou la gâte.
+INCITEE	H	Pousser, porter vivement à (une action, une attitude, un comportement, un état).
+INCROYABLE	E	Qui ne peut pas être cru, ou qui est difficile à croire. — Il se dit surtout des choses.
+INEDITS	H	Qui n’a pas été imprimé ou publié.
+INFIRMIERE	E	Celle qui soigne et sert les malades dans une infirmerie, dans un hôpital, dans une ambulance.
+INHALEZ	H	Introduire dans les voies respiratoires certaines substances thérapeutiques.
+INJUSTIFIE	M	Qui n’est pas justifié ; que rien ne peut justifier.
+INQUIETE	E	En parlant d'une émotion ou d'une activité, qui prive du repos moral ou psychologique.
+INSPECTEUR	E	Celui dont la fonction est d’inspecter, de surveiller quelque chose.
+INSTANT	E	Qui est pressant.
+INSULTANTE	M	Qui tient de l’insulte.
+INTERESSE	E	Mêler, , faire intervenir.
+INTERIEUR	E	Qui est au dedans ; qui est relatif au dedans.
+INTRUSE	H	Fenêtre qui s’affiche soudainement à l’écran sans que l’utilisateur en ait fait la demande.
+JAUGENT	H	Mesurer un tonneau, une futaille, et en général un récipient quelconque, pour voir s’il est de la mesure dont il doit être ou pour voir quel est son contenu, à un moment donné.
+JOBARDS	H	Simple d’esprit, crédule, niais.
+JOURNEE	E	Période diurne, du lever au coucher du Soleil.
+JUSTEMENT	E	Avec justice.
+LACTATE	H	Sel produit par la combinaison de l’acide lactique avec une base.
+LAISSAI	M	Quitter quelqu’un ou quelque chose.
+LAISSER	E	Quitter quelqu’un ou quelque chose.
+LAISSEZ	E	Quitter quelqu’un ou quelque chose.
+LANCAIS	M	Jeter en avant avec force, avec raideur, pour atteindre au loin.
+LAUREAT	M	Quelqu’un des poètes qui ont reçu solennellement une couronne de laurier.
+LEGISLATIF	M	Qui fait les lois.
+LIBEREES	M	Rendu libre, mis en liberté.
+LIBERERONT	M	Rendre libre une personne ou un objet qui est détenu par une loi ou une personne.
+LICENCIEUX	M	Qui fait preuve de licence, qui est déréglé, désordonné, contraire à la pudeur.
+LIEUTENANT	E	Celui qui est immédiatement au-dessous d’un chef, qu’il supplée dans certains cas.
+LONDONIENS	M	Relatif à Londres et à ses habitants.
+LONGTEMPS	E	Pendant un long temps.
+LUDIQUE	M	Qui permet de s’amuser.
+MAGISTRATS	M	Officier civil revêtu d’une autorité administrative.
+MAGNIFIQUE	E	Qui est plein de magnificence ; qui est somptueux.
+MAILLET	M	Outil ressemblant à un marteau à deux têtes, en bois, en caoutchouc ou en plastique. Il est utilisé par exemple en menuiserie pour le travail au ciseau ou par les campeurs pour planter des sardines dans le sol, mais aussi pour frapper sur des objets fragiles sans laisser de marque.
+MAINTENANT	E	À l’instant présent ou dans la période de temps actuelle plus ou moins étendue.
+MAINTIENNE	M	Tenir ferme et fixe.
+MARASME	M	Affaiblissement des forces morales ou physiques.
+MAUVAISE	E	Défavorable ; qui cause une impression défavorable.
+MEGOTER	M	Négocier sur des détails inutiles (des mégots, métaphoriquement parlant), vouloir économiser mesquinement.
+MEILLEUR	E	. Qui est d’un degré supérieur à bon, qui vaut plus que la personne ou la chose à laquelle on le compare.
+MEILLEURE	E	Celle qui est la mieux placée, la première ; qui est au maximum, au top.
+MESSIEURS	E	Membres du parlement ou d’une autre cour souveraine.
+MILLIONS	E	Nom de nombre cardinal. Mille fois mille, 10<sup>6</sup>.
+MINUTES	E	Unité de mesure de temps, compatible avec le Système international, et qui compte soixante secondes. Son symbole est min.
+MONSIEUR	E	Appellation servant à s’adresser de façon polie à un homme sans le nommer.
+MOQUEUR	M	Qui se moque ; qui raille ; qui a l’habitude de se moquer ou de railler.
+MUSIQUE	E	Art de composer des sons pouvant apparaitre sous différentes formes : une mélodie, une harmonie, un rythme […] ; théorie de cet art, science des sons considérés sous le rapport de la mélodie, l’harmonie, le rythme.
+MUTUELS	M	Qui est réciproque entre deux ou plusieurs personnes, entre deux ou plusieurs choses.
+NECESSAIRE	E	Qui permet de réaliser une tâche.
+NOURRITURE	E	Aliment.
+NOUVEAU	E	Qui n’existait pas auparavant, avant telle date donnée, avec rien de pareil ni de comparable.
+NOUVELLE	E	Genre littéraire basé sur un récit de fiction habituellement court, en prose, centré sur un seul événement, laissant peu de répit au lecteur et dont la chute est souvent surprenante.
+NOUVELLES	E	Renseignement sur l’état d’une personne ou d’une chose dont on n’était pas informé depuis quelque temps.
+OPERATION	E	Action d’opérer.
+ORDINATEUR	E	Qui ordonne.
+PARENTS	E	(Collectivement) Le père et la mère, ou les pères, ou les mères d'une personne.
+PENDANT	E	Qui pend.
+PENSAIS	E	Exercer l’activité de l’esprit ; accomplir quelque opération de l’intelligence ; concevoir ; imaginer ; réfléchir.
 PERDANT	M	Celui qui perd.
+PERMISSION	E	Autorisation qui donne le pouvoir, la liberté de faire, de dire, etc.
+PERSONNE	E	Être humain considéré en tant qu’individu.
+PERSONNES	E	Être humain considéré en tant qu’individu.
+PIMBECHE	M	Femme impertinente qui se donne des airs de hauteur.
+PIPELINE	M	Oiseau de mer, voisin des mauves, huitrier.
+PIROUETTE	M	Tour entier qu’on fait de tout le corps, en se tenant sur la pointe d’un seul pied.
+PLAIDERA	M	Contester en justice.
+PLAISIR	E	Sentiment, sensation agréable.
+PLANTEUR	M	Celui qui plante des arbres, etc.
+PLUSIEURS	E	Un certain nombre, un nombre indéfini mais facilement dénombrable, supérieur à un et le plus souvent à deux.
+PLUVIEUX	M	Se dit du temps et de la saison, lorsqu’ils sont abondants en pluie.
+POIRIER	M	Arbre fruitier qui produit les poires.
+POSSIBLE	E	Qui peut être.
+POUDRER	M	Couvrir légèrement de poudre, surtout en parlant du visage, des cheveux ou d’une perruque.
+POURQUOI	E	Pour quelle raison ; dans quelle intention ; pour quelle cause ; pour quelle chose.
+POURRAIENT	E	Être capable de ; avoir la faculté de ; être en état de ; être en mesure de.
+POURRAIS	E	Être capable de ; avoir la faculté de ; être en état de ; être en mesure de.
+POURRAIT	E	Être capable de ; avoir la faculté de ; être en état de ; être en mesure de.
+POURRIEZ	E	Être capable de ; avoir la faculté de ; être en état de ; être en mesure de.
+POURTANT	E	Néanmoins ; cependant ; malgré cela.
+PREMIERE	E	Nom donné à tout événement qui ne s’était jusqu’alors jamais produit.
+PRENDRE	E	Saisir, mettre en sa main.
+PRESENTER	E	Montrer une première fois ; mettre un objet sous les yeux de quelqu'un.
+PRESIDENT	E	Personne qui préside une compagnie, une assemblée, un tribunal, une cour, une réunion.
+PRESQUE	E	À peu près, peu s’en faut.
+PRETENT	M	Fournir, donner.
+PREVALOIR	M	Avoir l’avantage, remporter l’avantage.
+PRIERONS	M	Adorer la divinité en lui demandant une grâce, en la remerciant d’une grâce.
+PROBLEME	E	Question scientifique à résoudre.
+PROBLEMES	E	Question scientifique à résoudre.
+PROCHAINE	E	Suivante.
+PROFESSEUR	E	Personne qui enseigne une science ou un art, quel que soit le niveau : de l’enseignement primaire à l’université, ou en dehors d’une structure.
+PROGRESSIF	M	Qui porte en avant, qui relève du progrès.
+QUADRUPLE	M	La quantité quatre fois plus grande.
+QUELQUE	E	Un parmi d’autres. — Il est alors utilisé avec un dénombrable. On peut dire simplement un ou une.
+QUELQUES	E	Pluriel de l’adjectif indéfini quelque. Un petit nombre de. — Ce mot peut s’utiliser comme un numéral après un cardinal et et.
+QUESTION	E	Interrogation, demande que l’on fait pour s’informer de quelque chose.
+QUESTIONS	E	Pluriel de .
+QUOTIENT	M	Résultat de la division d’un nombre (le dividende) par un autre (le diviseur).
+RALLUMEZ	M	Allumer de nouveau.
+RAMASSEES	M	Qui est épais, trapu, vigoureux.
+RAMENERAS	M	Amener de nouveau.
+RAPIDEMENT	E	Avec rapidité ; d’une manière rapide.
+RAPPELLE	E	Appeler de nouveau.
+RASSURENT	M	Redonner l’assurance, rendre la confiance, la tranquillité, le sentiment de sécurité.
+RECHERCHE	E	Travaux de science et d’érudition. Publication de ces travaux.
+RECHERCHES	E	Action de rechercher.
+RECOMMENCE	E	Commencer de nouveau à faire ce qu’on a déjà fait, commencer deux fois quelque chose.
+RECUEILLIE	M	Mineure ayant fait l’objet d’un recueil légal.
+REDONNONS	M	Donner de nouveau la même chose.
+REEDUQUER	M	Procéder à une rééducation après un accident ayant provoqué un handicap physique, mental ou psychique.
+REGARDE	E	Porter ses regards sur quelque chose ou quelqu’un.
+REGARDER	E	Porter ses regards sur quelque chose ou quelqu’un.
+REGARDEZ	E	Porter ses regards sur quelque chose ou quelqu’un.
+REMUANT	M	Qui est sans cesse en mouvement.
+RENCONTRE	E	Hasard, occasion qui fait trouver fortuitement une personne, une chose.
+RENCONTRER	E	Trouver en chemin une personne ou une chose.
+RENTRER	E	Entrer de nouveau, entrer après être sorti, revenir à.
+REORGANISE	M	Organiser à nouveau.
+REPAREES	M	Parer de nouveau.
+REPLIQUER	M	Donner la réplique, répondre sur ce qui a été répondu par celui à qui l’on parle.
 REPONSE	H	Parole dite, ou acte effectué, en réaction à une question posée, une demande, ou à une déclaration, ou encore à un évènement.
+RESSEMBLE	E	Avoir du rapport, de la conformité avec quelqu’un, avec quelque chose.
+RESTAURANT	E	Aliment ou nourriture qui revigore, d’où repas.
+RESULTANT	M	Qui résulte de quelque chose ou d'autre chose.
+RETENAIENT	M	Garder par-devers soi ce qui est à un autre.
+RETOURNE	E	Aller de nouveau en un lieu.
+RETOURNER	E	Aller de nouveau en un lieu.
+RETROUVER	E	Revenir en contact avec quelqu'un ou quelque chose dont on avait été séparé, qu'on avait perdu ou qu'on avait oublié.
+REUNISSONS	M	Rejoindre ce qui est désuni, séparé.
+REVERBERE	M	Réfléchir, renvoyer, diffuser la lumière, la chaleur ou le son.
+REVIENDRAI	E	Venir une autre fois, venir de nouveau.
+REVIENS	E	Venir une autre fois, venir de nouveau.
+RONDELLE	M	Cylindre de faible hauteur ; disque épais, de petit diamètre.
+ROUILLES	M	Matière friable, composée d’hydroxyde de fer, qui se forme sur les métaux ferreux par oxydation au contact de l’eau et de l’air.
+ROUPILLON	M	Percer, entamer légèrement avec quelque chose de pointu ; enfoncer, faire pénétrer une pointe.
+RUDESSE	M	Caractère de ce qui est rude, âpre au toucher.
+SALOONS	M	Bar, taverne du Far West.
+SAUMURE	M	Préparation salée faite pour y conserver de la viande, du poisson, des olives, etc.
+SAUVERONS	M	Garantir ; préserver ; tirer du péril ; mettre en sûreté.
+SAVEURS	M	Qualité qui est l’objet du goût, impression produite sur les organes du goût et de l’olfaction.
+SECRETAIRE	E	Personne de confiance qui détient les secrets de l’entreprise où elle travaille.
+SECURITE	E	Confiance, tranquillité d’esprit qui résulte de l’opinion, bien ou mal fondée, qu’on n’a pas à craindre de danger.
+SEIGNEUR	E	Maître, possesseur d’un pays, d’un État, d’une terre.
+SEMAINE	E	Durée d’une campagne publicitaire.
+SEMAINES	E	Séquence constituée des sept jours : lundi, mardi, mercredi, jeudi, vendredi, samedi et dimanche. Chaque date a un seul jour de la semaine dans cet ordre, mais le commencement de la semaine dépend de la tradition locale.
+SENTIMENTS	E	Faculté que nous avons d’apprécier, de sentir directement certaines choses sans le secours du raisonnement, de l’observation ou de l’expérience.
+SERVITUDE	M	Esclavage, captivité ; état d’un peuple ou d’un individu entièrement subjugué.
+SEULEMENT	E	Uniquement ; rien que ; sans quelqu’un ou quelque chose de plus.
+SIMPLEMENT	E	Sans complication.
+SITUATION	E	Position d’une ville, d’un château, d’une maison, d’un jardin, etc.
 SOUHAIT	H	Vœu, désir qu’une chose s’accomplisse.
+SOUVIENS	E	Avoir mémoire de quelque chose ; rappeler.
+SPECTACLE	E	Vue d’ensemble qui attire les regards, l’attention.
+SUCREES	M	Qui contient du sucre.
+SUPPLIES	M	Prier avec humilité et instance.
+SUREMENT	E	De manière sure ; certainement.
+SURPRISE	E	Action par laquelle on surprend.
+SURVEILLER	E	Observer avec attention ; examiner ; contrôler.
 TABLEAU	M	Peinture déplaçable exécuté sur un panneau de bois, sur une plaque de cuivre, sur une toile tendue sur un châssis, etc.
+TELEPHONE	E	Appareil utilisé par deux personnes ou plus, pour mener une conversation à distance, qu'il soit fixe (relié à un réseau câblé) ou mobile (communiquant via des ondes radio).
+TELLEMENT	E	De telle manière ; à un tel point.
+TENDRAI	M	Qui peut aisément être entamé.
+TENTAIS	M	Essayer, éprouver ou mettre en usage quelque moyen pour faire réussir quelque chose.
+TERRIBLE	E	Qui cause de la terreur ; qui est propre à donner de la terreur.
+TOILETTES	E	Petit espace clos utilisé pour se soulager des déjections corporelles, telles que l’urine, les selles et les vomissures.
+TOTALEMENT	E	Entièrement ; tout à fait.
+TOUJOURS	E	En tout temps, continuellement, sans cesse, sans relâche, sans fin.
+TRANQUILLE	E	Qui est paisible, calme, sans agitation.
+TRAVAIL	E	Labeur, application à une tâche, effort soutenu pour faire quelque chose, en parlant de l’esprit comme du corps.
+TRAVAILLE	E	Tourmenter ; soumettre à une gêne ; causer de la peine ; torturer psychologiquement.
+TRAVAILLER	E	Tourmenter ; soumettre à une gêne ; causer de la peine ; torturer psychologiquement.
+TRIMBALER	M	Traîner, mener, porter partout.
+TROUVER	E	Rencontrer la personne ou la chose que l’on cherche.
+UNIVERSITE	E	Centre d’enseignement supérieur, public ou privé, divisé en groupes appelés facultés, dont chacune délivre des grades au nom de l’État ou en son nom propre.
+URBAINES	M	Relatif à la ville.
+VACHERIE	M	Étable à vaches.
+VAINCRAI	M	Remporter la victoire sur un ennemi, sur un rival, sur un concurrent.
+VAPORISE	M	Faire passer une substance de l’état liquide à l’état gazeux.
+VAUDRONT	M	Être d’un certain prix ; avoir un certain mérite.
+VENGEANCES	M	Peine causée à l’offenseur pour la satisfaction personnelle de l’offensé.
+VERBALISER	M	Énoncer des raisons ou des faits pour les faire mettre dans un procès-verbal.
+VERRIERE	M	Baie vitrée située soit en toiture, soit en façade.
+VETEMENTS	E	Ce qui sert à se .
+VIENNENT	E	Se rendre sur le lieu où se trouve celui qui parle ou dont on parle.
+VOITURE	E	Véhicule consistant en une caisse montée sur des roues.
+VOUDRAIS	E	Avoir l’intention, la volonté de faire quelque chose, s’y déterminer.
+VOULAIS	E	Avoir l’intention, la volonté de faire quelque chose, s’y déterminer.
+VOULAIT	E	Avoir l’intention, la volonté de faire quelque chose, s’y déterminer.
+VRAIMENT	E	Effectivement ; véritablement , d’une manière vraie ; réellement.

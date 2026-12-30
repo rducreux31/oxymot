@@ -163,7 +163,8 @@ _INFLECTION_KEYWORDS = (
 )
 _TEMPLATE_LEMMA_RE = re.compile(
     r"\{\{\s*[\w\- ]*?(?:form of|feminine of|masculine of|plural of"
-    r"|pluriel|singulier|flexion|conjugaison)[\w\- ]*?\|\s*([^}|]+)",
+    r"|pluriel|singulier|flexion|conjugaison)[\w\- ]*?"
+    r"\|\s*(?:[a-z]{2,3}\|\s*)?([^}|]+)",
     re.I,
 )
 _TEXT_LEMMA_RE = re.compile(

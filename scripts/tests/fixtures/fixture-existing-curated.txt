@@ -1,0 +1,13 @@
+# oxymot-dictionary-format: 2
+# fixture existing curated file (~10 entries)
+# Format: WORD<TAB>TIER<TAB>definition (E/M/H)
+ABRICOT	E	Fruit orange à noyau.
+ACHETER	M	Acquérir contre paiement.
+ADRESSE	E	Indication du lieu où habite quelqu'un.
+AGRICULTURE	H	Culture des terres.
+AIGUILLE	M	Objet pointu pour coudre.
+ALGORITHME	H	Suite finie d'instructions.
+AMOUR	E	Sentiment d'affection.
+APPAREIL	M	Ensemble d'organes ou dispositif technique.
+ARGENT	E	Métal précieux ou monnaie.
+ARTISTE	M	Personne qui pratique un art.

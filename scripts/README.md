@@ -4,6 +4,78 @@ Build-time tooling for Oxymot dictionaries. These are maintainer tools, not
 player interfaces (constitution II). The application only reads the generated
 files bundled in `data/dictionaries/`.
 
+## expand-curated.py — curated dictionary expansion (feature 013)
+
+Expands the curated dictionaries (`fr-curated.txt`, `en-curated.txt`) from
+~120 to 600+ entries per language. Selects candidate words from the full
+acceptance dictionaries (`fr.txt` / `en.txt`) by intersecting with
+frequency-ranked lists, assigns difficulty tiers by frequency rank thirds,
+samples per (tier, length) cell, fetches definitions from
+Wiktionary/Wiktionnaire, and emits a raw TSV that `prepare-curated.py`
+validates and writes.
+
+### Procedure
+
+```bash
+# 1. Prepare frequency lists (one-time, maintainer)
+#    French: scripts/frequency-lists/fr-lexique383.txt (Lexique383, CC BY-SA 4.0)
+#    English: scripts/frequency-lists/en-frequency.txt (FrequencyWords, MIT)
+#    Helper: scripts/prepare-frequency-lists.py --lang <fr|en>
+
+# 2. Expand: select words + assign tiers + fetch definitions
+scripts/expand-curated.py --lang fr \
+    --acceptance data/dictionaries/fr.txt \
+    --frequency scripts/frequency-lists/fr-lexique383.txt \
+    --existing data/dictionaries/fr-curated.txt \
+    --cell-target 50 \
+    --out /tmp/fr-expanded.tsv
+
+# 3. Validate + write (sole validator: V-D1..V-D6)
+scripts/prepare-curated.py --lang fr \
+    --input /tmp/fr-expanded.tsv \
+    --out data/dictionaries/fr-curated.txt \
+    --acceptance data/dictionaries/fr.txt --strict
+
+# 4. Run the test suites:
+python3 -m unittest discover -s scripts/tests -v
+meson test -C build
+```
+
+### Options
+
+- `--lang <fr|en>` : target language (required)
+- `--acceptance <path>` : v1 full acceptance dictionary (required)
+- `--frequency <path>` : frequency list `WORD<TAB>RANK` (required)
+- `--existing <path>` : current curated v2 file for preservation (required)
+- `--out <path>` : raw TSV output path (required)
+- `--tier-overrides <path>` : optional `WORD<TAB>TIER` override file
+- `--cache-dir <path>` : Wiktionary cache (default `scripts/.wiktionary-cache/`)
+- `--offline` : cache only, no network
+- `--refresh` : ignore cache, refetch everything
+- `--cell-target <N>` : target entries per (tier, length) cell (default: 50)
+- `--placeholder` : use tier-based placeholder definitions when fetch fails
+  (useful for offline development)
+
+### Word selection policy (research R-09)
+
+- **Proper nouns**: excluded via normalization (pure A-Z, 7–10 letters) and
+  frequency-list intersection. Residual proper nouns are excluded via the
+  maintainer-reviewed frequency list preparation.
+- **Abbreviations**: filtered out by the normalization rules (pure A-Z).
+- **Offensive words**: excluded via the maintainer-reviewed exclusion list
+  applied when preparing the frequency lists. The exclusion list is a committed
+  maintainer input, not ad-hoc per-word editing (FR-009).
+
+### Tier assignment
+
+- Frequency rank thirds within the candidate pool: top third → E (Easy),
+  middle third → M (Medium), bottom third → H (Hard).
+- Existing curated entries keep their current tiers (FR-010).
+- Maintainer overrides via `--tier-overrides` file (`WORD<TAB>TIER`).
+
+See `specs/013-expand-curated-dictionaries/contracts/expand-script.md` for the
+full CLI contract.
+
 ## enrich-definitions.py — definition enrichment (feature 009)
 
 Fetches definitions from Wiktionary/Wiktionnaire (CC BY-SA 4.0) and emits a raw

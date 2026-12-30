@@ -1,124 +1,582 @@
 # oxymot-dictionary-format: 2
-# en curated dictionary — expanded seed with test words + corpus
+# en curated dictionary — see NOTICE.md for attribution
 # Format: WORD<TAB>TIER<TAB>definition (E/M/H)
-# See NOTICE.md for attribution
-AALBORG	E	Common word.
-AALESUND	E	Common word.
-AANDAHL	E	Common word.
-AAQBIYE	E	Common word.
-AARDVARK	E	Common word.
-AARDVARKS	E	Common word.
-AARDWOLF	E	Common word.
-AARDWOLVES	E	Common word.
-AARONIC	E	Common word.
-AARONICAL	E	Common word.
-AARONITE	E	Common word.
-AARONITIC	E	Common word.
-AARONSBURG	E	Common word.
-AARONSON	E	Common word.
-AARRGHH	E	Common word.
-AASVOGEL	E	Common word.
-AASVOGELS	E	Common word.
-ABABDEH	M	Everyday word.
-ABACATE	M	Everyday word.
-ABACAXI	M	Everyday word.
-ABACINATE	E	Common word.
-ABACISCI	E	Common word.
-ABACISCUS	E	Common word.
-ABACIST	M	Everyday word.
-ABACTERIAL	E	Common word.
-ABACTINAL	E	Common word.
-ABACTION	E	Common word.
-ABACTOR	M	Everyday word.
-ABACULI	M	Everyday word.
-ABACULUS	E	Common word.
-ABACUSES	E	Common word.
-ABADDON	M	Everyday word.
-ABADEJO	H	Formal or rare word.
-ABADENGO	M	Everyday word.
-ABADITE	H	Formal or rare word.
-ABAGAEL	H	Formal or rare word.
-ABAGAIL	H	Formal or rare word.
-ABAGTHA	H	Formal or rare word.
-ABAILARD	M	Everyday word.
-ABAISANCE	E	Common word.
-ABAISED	H	Formal or rare word.
-ABAISER	H	Formal or rare word.
-ABAISSE	H	Formal or rare word.
-ABAISSED	M	Everyday word.
-ABAKUMOV	M	Everyday word.
-ABALATION	E	Common word.
-ABALIENATE	E	Common word.
-ABALONE	H	Formal or rare word.
-ABALONES	M	Everyday word.
-ABAMPERE	M	Everyday word.
-ABAMPERES	M	Everyday word.
-ABANDON	H	Formal or rare word.
-ABANDONED	M	Everyday word.
-ABANDONEE	M	Everyday word.
-ABANDONER	M	Everyday word.
-ABANDONERS	E	Common word.
-ABANDONING	E	Common word.
-ABANDONS	M	Everyday word.
-ABANNITION	E	Common word.
-ABAPICAL	M	Everyday word.
-ABAPTISTON	E	Common word.
-ABAPTISTUM	E	Common word.
-ABARAMBO	M	Everyday word.
-ABARBAREA	M	Everyday word.
-ABASEDLY	M	Everyday word.
-ABASEDNESS	E	Common word.
-ABASEMENT	M	Everyday word.
-ABASEMENTS	M	Everyday word.
-ABASHEDLY	M	Everyday word.
-ABASHING	H	Formal or rare word.
-ABASHLESS	M	Everyday word.
-ABASHMENT	M	Everyday word.
-ABASHMENTS	M	Everyday word.
-ABASSIEH	H	Formal or rare word.
-ABASTARD	H	Formal or rare word.
-ABASTRAL	H	Formal or rare word.
-ABATABLE	H	Formal or rare word.
-ABATEMENT	H	Formal or rare word.
-ABATEMENTS	M	Everyday word.
-ABATISED	H	Formal or rare word.
-ABATISES	H	Formal or rare word.
-ABATJOUR	H	Formal or rare word.
-ABATJOURS	H	Formal or rare word.
-ABATTIS	E	Common word.
-ABATTISED	H	Formal or rare word.
-ABATTISES	H	Formal or rare word.
-ABATTOIR	H	Formal or rare word.
-ABATTOIRS	H	Formal or rare word.
-ABBACOMES	H	Formal or rare word.
-ABBANDONO	H	Formal or rare word.
-ABBASSIDE	H	Formal or rare word.
-ABBATICAL	H	Formal or rare word.
-ABBEVILEAN	M	Everyday word.
-ABBEVILLE	H	Formal or rare word.
-ABBEYSTEAD	M	Everyday word.
-ABBEYSTEDE	M	Everyday word.
-ABBOTSFORD	M	Everyday word.
-ABBOTSHIPS	M	Everyday word.
-ABBREVIATE	M	Everyday word.
-ABDICATING	M	Everyday word.
-ABDICATION	H	Formal or rare word.
-ABDICATIVE	H	Formal or rare word.
-ABDOMINALS	H	Formal or rare word.
-ABDOMINOUS	H	Formal or rare word.
-ABDUCENTES	H	Formal or rare word.
-ABDUCTIONS	H	Formal or rare word.
-ABDUCTORES	H	Formal or rare word.
-ABECEDAIRE	H	Formal or rare word.
-ABECEDARIA	H	Formal or rare word.
-ABERCROMBY	H	Formal or rare word.
-ABRICOT	M	Everyday word.
-BALLAST	M	Everyday word.
-BEARNAISE	E	Common word.
-DIAMOND	E	Common word.
-ELEPHANT	H	Formal or rare word.
-FROMAGE	E	Common word.
-TABLEAU	E	Common word.
-TABULAR	E	Common word.
-UNKNOWN	M	Everyday word.
-XYLOPHAGE	M	Everyday word.
+AARDVARK	E	A member of the species of nocturnal, insectivorous, burrowing mammals, of the order somewhat resembling a pig, common in some parts of sub-Saharan Africa.
+AARDVARKS	E	A member of the species of nocturnal, insectivorous, burrowing mammals, of the order somewhat resembling a pig, common in some parts of sub-Saharan Africa.
+AARDWOLF	E	A nocturnal, insectivorous mammal (), having yellowish fur with vertical black stripes, and a long mane down the midline of the neck and back; it is related to and resembles the hyena, and is native to eastern and southern Africa.
+AARDWOLVES	E	A nocturnal, insectivorous mammal (), having yellowish fur with vertical black stripes, and a long mane down the midline of the neck and back; it is related to and resembles the hyena, and is native to eastern and southern Africa.
+AARONIC	E	Relating to Aaron, the biblical high priest.
+AARONICAL	E	Relating to Aaron or his priestly order.
+AARONITE	E	A descendant of Aaron; a member of the Aaronic priesthood.
+AARONITIC	E	Relating to the Aaronic priesthood.
+AARRGHH	E	Timid; cowardly.
+AASVOGEL	E	Vulture.
+AASVOGELS	E	Vulture.
+ABACATE	M	.
+ABACAXI	M	A large Brazilian pineapple.
+ABACINATE	E	To blind by holding a red-hot metal rod or plate before the eyes
+ABACISCI	E	One of the tiles or squares of a tessellated pavement; an abaculus.
+ABACISCUS	E	One of the tiles or squares of a tessellated pavement; an abaculus.
+ABACIST	M	One who uses an abacus in casting accounts; a calculator.
+ABACTERIAL	E	Not caused by bacteria; characterized by a lack of bacteria.
+ABACTINAL	E	Pertaining to the surface or end opposite to the mouth in a radiate animal.
+ABACTION	E	Carrying away by force, of animals.
+ABACTOR	M	One who steals and drives away cattle or beasts by herds or droves; a cattle rustler.
+ABACULI	M	A small tile of glass, marble, or other substance, of various colors, used in making ornamental patterns in mosaic pavements; abaciscus.
+ABACULUS	E	A small tile of glass, marble, or other substance, of various colors, used in making ornamental patterns in mosaic pavements; abaciscus.
+ABACUSES	E	A table or tray scattered with sand which was used for calculating or drawing.
+ABADDON	M	An informer; a criminal who informs on other criminals to the authorities.
+ABAISANCE	E	Demonstration of an obedient attitude, especially by bowing deeply; a deep bow which demonstrates such an attitude.
+ABAISER	H	Ivory black; animal charcoal.
+ABAISSE	H	A thin undercrust of pastry.
+ABALATION	E	The act of removing or taking away; ablation.
+ABALIENATE	E	To make another's that which was once yours; to transfer the title of from one to another; to alienate.
+ABALONE	H	An edible univalve mollusc of the genus , having a shell lined with mother-of-pearl.
+ABALONES	M	An edible univalve mollusc of the genus , having a shell lined with mother-of-pearl.
+ABAMPERE	M	Unit of electrical current in electromagnetic and Gaussian cgs systems of units, equal to 10 amperes in SI units.
+ABAMPERES	M	Unit of electrical current in electromagnetic and Gaussian cgs systems of units, equal to 10 amperes in SI units.
+ABANDON	H	To give up or relinquish control of, to surrender or to give oneself over, or to yield to one's emotions.
+ABANDONED	M	Having given oneself up to vice; immoral; extremely wicked, or sinning without restraint; irreclaimably wicked.
+ABANDONEE	M	One to whom something is abandoned.
+ABANDONER	M	One who abandons.
+ABANDONERS	E	One who abandons.
+ABANDONING	E	An act by which something or someone is abandoned; abandonment; neglect.
+ABANDONS	M	Abandoned children; foundlings.
+ABANNITION	E	The act of banishing or proclaiming someone an outlaw.
+ABAPICAL	M	Of or pertaining to something at its lowest point; designating the part opposite to the apex. <ref>
+ABAPTISTON	E	A trepan having a conical shape so that injurious penetration of the brain is impossible.
+ABASEDLY	M	In an abased manner; abjectly.
+ABASEDNESS	E	The quality of being abased.
+ABASEMENT	M	The act of abasing, humbling, or bringing low.
+ABASEMENTS	M	The act of abasing, humbling, or bringing low.
+ABASHEDLY	M	In an abashed manner.
+ABASHING	H	Tending to abash; causing embarrassment or the loss of self-possession.
+ABASHLESS	M	Not disconcerted or embarrassed; not concealed; not eliciting shame.
+ABASHMENT	M	The state of feeling abashed; embarrassment from shame; timid shyness as from one's modesty being challenged.
+ABASHMENTS	M	The state of feeling abashed; embarrassment from shame; timid shyness as from one's modesty being challenged.
+ABASTARD	H	To degenerate from a higher to a lower type; to bastardize.
+ABATABLE	H	Capable of being abated.
+ABATEMENT	H	The act of abating, or the state of being abated; a lessening, diminution, or reduction; a moderation; removal or putting an end to; the suppression.
+ABATEMENTS	M	The act of abating, or the state of being abated; a lessening, diminution, or reduction; a moderation; removal or putting an end to; the suppression.
+ABATISED	H	Provided with an abatis.
+ABATISES	H	A means of defense formed by felled trees, or sometimes by bent trees, the ends of whose branches are sharpened and directed outwards, or against the enemy, and more recently fortified with barbed wire.
+ABATJOUR	H	.
+ABATJOURS	H	.
+ABATTIS	E	.
+ABATTISED	H	.
+ABATTISES	H	.
+ABATTOIR	H	A public slaughterhouse for cattle, sheep, etc.
+ABATTOIRS	H	A public slaughterhouse for cattle, sheep, etc.
+ABBATICAL	H	.
+ABBEYSTEAD	M	The seat of an abbey.
+ABBEYSTEDE	M	The seat of an abbey.
+ABBOTSHIPS	M	The state, term, or office of an abbot; abbacy.
+ABBREVIATE	M	To shorten by omitting parts or details.
+ABDICATING	M	Giving up sovereign power or high office formally.
+ABDICATION	H	The act of disowning or disinheriting a child.
+ABDICATIVE	H	Causing, or implying, abdication.
+ABDOMINALS	H	Of or pertaining to the abdomen; ventral.
+ABDOMINOUS	H	Having a protuberant belly; potbellied.
+ABDUCENTES	H	. <ref>
+ABDUCTIONS	H	A leading away; a carrying away.
+ABDUCTORES	H	One who abducts; a kidnapper.
+ABECEDARIA	H	A book used to teach the alphabet; alphabet book; primer.
+ABSOLUTELY	E	In an absolute or unconditional manner; utterly, positively, wholly.
+ABSOLVED	H	That has been cleared from a sin or an offence.
+ACCESSIBLE	M	Easy of access or approach.
+ACCIDENT	E	An unexpected event with negative consequences occurring without the intention of the one suffering the consequences, and (in the strict sense) not directly caused by humans.
+ACCORDING	E	Agreeing; in agreement or harmony; harmonious.
+ACOUSTIC	M	Pertaining to the sense of hearing, the organs of hearing, or the science of sounds.
+ACTUALLY	E	In act or in fact; really; in truth; positively.
+ADMISSIONS	M	The act or practice of admitting.
+ADOLESCENT	M	Of, relating to, or at the age of adolescence; at the stage between being a child and an adult.
+AFTERNOON	E	The part of the day from noon or lunchtime until sunset, evening, or suppertime or 6pm.
+AGAINST	E	In a contrary direction to.
+AGREEMENTS	M	An understanding between entities to follow a specific course of conduct.
+ALREADY	E	Prior to some specified time, either past, present, or future; by this time; previously.
+ALRIGHT	E	OK.
+AMASSED	H	Having been gathered or assembled in a large group.
+ANARCHIST	M	One who believes in or advocates the absence of hierarchy and authority in most forms (compare anarchism), especially one who works toward the realization of such.
+ANCESTRAL	M	Of, pertaining to, derived from, or possessed by, an ancestor or ancestors.
+ANIMATED	M	Full of life or spirit; lively; vigorous; spritely.
+ANOTHER	E	One more further, in addition to the quantity by then; a second or additional one, similar in likeness or in effect.
+ANYBODY	E	Any one out of an indefinite number of persons; anyone; any person.
+ANYMORE	E	From a given time onwards; longer, again.
+ANYTHING	E	Any object, act, state, event, or fact whatsoever; a thing of any kind; something or other.
+ANYWHERE	E	In or at any location.
+APARTMENT	E	A complete domicile occupying only part of a building, especially one for rent; a flat.
+APOLOGIZE	E	To make an apology or excuse; to acknowledge some fault or offense, with expression of regret for it, by way of amends
+APPARENTLY	E	Plainly; clearly; manifestly; evidently.
+APPETIZERS	M	A small, light, and usually savory first course in a meal.
+APPRECIATE	E	To be grateful or thankful for.
+ARCHEOLOGY	H	.
+ASPARAGUS	M	Any of various perennial plants of the genus having leaflike stems, scalelike leaves, and small flowers.
+ASSAILANTS	H	Someone who attacks or assails another violently, or criminally.
+ASTONISHED	M	Amazed; surprised.
+ASTOUNDING	M	That astounds or astound.
+ATROCITIES	M	An extremely cruel act; a horrid act of injustice.
+ATTENTION	E	Mental focus.
+AUCTIONS	H	A public event where goods or property are sold to the highest bidder.
+AUTOGRAPHS	M	A person’s own handwriting, especially the signature of a famous or admired person.
+BACKGROUND	E	Less important or less noticeable in a scene or system.
+BACKSTREET	H	Associated with neighborhoods on back streets, often in older neighborhoods, with poorer residents.
+BALLAST	M	Heavy material that is placed in the hold of a ship (or in the gondola of a balloon), to provide stability.
+BASEMENTS	H	A floor of a building below ground level.
+BEARNAISE	E	A sauce made with butter, egg yolks, and tarragon.
+BEAUTIFUL	E	Possessing beauty, impressing the eye; attractive.
+BECAUSE	E	By or for the cause that; on this account that; for the reason that.
+BEGINNING	E	The act of doing that which begins anything; commencement of an action, state, or space of time; entrance into being or upon a course; the first act, effort, or state of a succession of acts or states.
+BELIEVE	E	To accept as true, particularly without absolute certainty (i.e., as opposed to knowing).
+BETWEEN	E	In the position or interval that separates (two things), or intermediate in quantity or degree. (See Usage notes below.)
+BIOGRAPHY	M	A person's life story, especially one published.
+BIRTHDAY	E	The anniversary of the day on which someone is born.
+BLASPHEMY	M	An act of irreverence or contempt toward a god or toward something considered sacred; an impious act, utterance, view, etc.
+BORDERLINE	M	Nearly; not clearly on one side or the other of a border or boundary, ambiguous.
+BOUNCER	M	A person or thing that bounces something, such as a ball.
+BOYFRIEND	E	A male partner in an unmarried romantic relationship.
+BOYHOOD	H	The state or condition of being a boy.
+BREAKFAST	E	The first meal of the day, usually eaten in the morning.
+BREATHING	E	: The act of respiration; a single instance of this.
+BREWERY	M	A building where beer is produced.
+BRIDESMAID	M	A woman who attends a bride during her wedding ceremony, as part of the main wedding party.
+BROTHER	E	Son of the same parents as another person.
+BROWNSTONE	H	A variety of brown to red-brown sandstone once popular as a building material.
+BUILDING	E	The act or process by which something is built; construction.
+BUSINESS	E	A specific commercial enterprise or establishment.
+CACKLES	M	The cry of a hen or goose, especially when laying an egg.
+CANCELS	H	To cross out something with lines etc.
+CANNIBAL	M	An organism which eats others of its own species or kind, especially a human who consumes human flesh.
+CANTINA	H	A drinking establishment, often specifically of the type found in Latin America.
+CAPTAIN	E	A chief or leader.
+CARRIERS	M	A person or object that carries someone or something else.
+CASINGS	M	Dried cattle dung used as fuel.
+CEREMONIAL	M	Of, relating to, consisting of, or used in a ceremony.
+CERTAINLY	E	In a way which is certain; with certainty.
+CERTIFY	H	To attest to (a fact) as the truth.
+CHALLENGE	E	A confrontation; a dare.
+CHANGELING	H	In pre-modern European folklore: an infant of a magical creature that was secretly exchanged for a human infant. In British, Irish and Scandinavian mythology the exchanged infants were thought to be those of fairies, sprites or trolls; in other places, they were ascribed to demons, devils, or witches.
+CHAPERONE	M	An older person who accompanies other younger people to ensure the propriety of their behavior, often an older woman accompanying a young woman.
+CHAPTERS	M	One of the main sections into which a published work is divided, especially a book.
+CHARACTER	E	A being involved in the action of a story; a persona.
+CHARISMA	M	A gift or power of leadership or authority.
+CHATTERING	E	That chatters
+CHILDREN	E	A person who has not yet reached adulthood, whether natural (puberty), cultural (initiation), or legal (majority).
+CHILLED	M	Cooled.
+CHRONOS	H	A steady, quantifiable beat or rhythm; measured or objective time.
+CHUCKLES	E	A quiet laugh.
+CLIPPED	M	Having an end cut off; trimmed or cut back.
+CLUBHOUSE	M	Any building used by a club for meetings or social activities.
+COLOSSEUM	H	.
+COMMANDER	E	One who exercises control and direction of a military or naval organization.
+COMMEND	M	To congratulate or reward.
+COMPANY	E	A team; a group of people who work together for a common purpose.
+COMPLETELY	E	In a complete manner; thoroughly.
+COMPUTER	E	A programmable electronic device that performs mathematical calculations and logical operations, especially one that can process, store and retrieve large amounts of data very quickly; now especially, a small one for personal or home use employed for manipulating text or graphics, accessing the Internet, or playing games or media.
+CONCLUSIVE	M	Pertaining to a conclusion.
+CONFERENCE	E	The act of consulting together formally; serious conversation or discussion; interchange of views.
+CONFIDENCE	E	Self-assurance.
+CONNECTION	E	The act of connecting.
+CONSIDERED	E	Having been carefully thought out; maturely reflected upon.
+CONTINUE	E	To proceed with ; to prolong .
+CONTINUES	E	To proceed with ; to prolong .
+CONVERTER	H	A person or thing that converts.
+COOLERS	H	Anything which cools.
+COUNCILLOR	M	A member of a council.
+COUNTRY	E	The territory of a nation; a sovereign state or a region once independent and still distinct in institutions, language, etc.
+CRAYFISH	H	Any of numerous freshwater decapod crustaceans in superfamily or , resembling the related lobster but usually much smaller.
+CRESCENT	M	The figure of the moon as it appears between its first or last quarter and the new moon, with concave and convex edges terminating in points.
+CROSSHAIRS	H	A set of two perpendicular lines in the sight of a firearm, used to align the gun with the target.
+CYCLING	M	The activity of riding cycles, especially bicycles (for transport, sport, physical exercise, recreation, tourism...)
+DANGEROUS	E	Full of danger.
+DAUGHTER	E	One’s female offspring.
+DEALERSHIP	M	A place that sells items, especially cars.
+DECIPHER	M	To convert a code or cipher to plain text.
+DECISION	E	The act of deciding.
+DECLARING	M	The act of making something known; announcing; proclaiming
+DECREPIT	H	Weakened or worn out from age or wear.
+DEFINITELY	E	Without question and beyond doubt.
+DEHYDRATED	M	From which the water has been removed.
+DELEGATE	M	A person authorized to act as representative for another; a deputy.
+DEPARTMENT	E	A part, portion, or subdivision.
+DEPICTION	H	A lifelike image of something, either verbal or visual.
+DEPLOYMENT	M	An arrangement or classification of things.
+DEPRIVE	M	Used with “of”, to take something away from (someone) and keep it away; to deny someone something.
+DESCENDANT	M	Descending; going down.
+DESERTS	M	A barren area of land or desolate terrain, especially one with little water or vegetation; a wasteland.
+DESERVING	M	Worthy of reward or praise; meritorious.
+DETECTIVE	E	A police officer tasked with collecting evidence and information in order to solve a crime; an investigator.
+DETONATION	M	An explosion or sudden report made by the near-instantaneous decomposition or combustion of unstable substances. Specifically, combustion that spreads supersonically via shock compression.
+DIAGNOSTIC	M	Of, or relating to diagnosis.
+DIAMOND	E	A glimmering glass-like mineral that is an allotrope of carbon in which each atom is surrounded by four others in the form of a tetrahedron.
+DIFFERENCE	E	The quality of being different.
+DIFFERENT	E	Not the same; exhibiting a difference.
+DIFFICULT	E	Hard, not easy, requiring much effort.
+DIRECTIVE	M	That which directs; serving to direct, indicate, or guide.
+DISCLOSURE	M	The act of revealing something.
+DISGUSTING	E	Causing disgust; repulsive; distasteful.
+DISPATCHES	H	To send (a shipment) with promptness.
+DISPLAYS	M	A show or spectacle.
+DISTRAUGHT	M	Deeply hurt, saddened, or worried; incapacitated by distress.
+DOCTRINE	M	A belief or tenet, especially about philosophical or theological matters.
+DOOMSDAY	M	The day when God is expected to judge the world; the end times.
+DORMANT	M	, sleeping, asleep, suspended.
+DOWNSTAIRS	E	Located on a lower floor.
+DUELING	H	The act of taking part in a duel.
+DUSTBIN	H	A bin for holding rubbish until it can be collected; a garbage can.
+DWELLING	M	A house or place in which a person lives; a habitation, a home.
+DWINDLING	H	declining; growing less
+EFFEMINATE	H	Of a boy or man, exhibiting behavior or mannerisms considered typical of a woman or unmasculine.
+EFFORTLESS	H	Without effort.
+ELEPHANT	H	A large mammal of the family in the order , having a trunk, and native to Africa and Asia.
+EMBRACING	M	The act by which something is embraced .
+EMERGENCY	E	A situation which poses an immediate risk and which requires urgent attention.
+EMPLOYERS	M	A person, firm or other entity which pays for or hires the services of another person.
+EMPOWERING	H	That empowers; serving to empower.
+ENABLED	M	Being capable for use or action; not disabled.
+ENJOYMENT	M	The condition of enjoying anything.
+ENORMOUSLY	M	, greatly: to an enormous degree.
+ENTROPY	H	A measure of the disorder present in a system.
+ESCALADE	H	An act of scaling walls or fortifications.
+ESPECIALLY	E	In a special manner; specially.
+ETHICALLY	H	In an ethical manner.
+EVENTFUL	H	Of or pertaining to high levels of activity; having many memorable events.
+EVENTUALLY	E	; at some later time, especially after a long time, a series of problems, struggles, delays or setbacks.
+EVERYBODY	E	Every individual in a set; all people.
+EVERYONE	E	Every individual in a set; every person.
+EVERYTHING	E	the things under discussion.
+EVERYWHERE	E	In or to all locations under discussion.
+EVIDENCE	E	Facts or observations presented in support of an assertion.
+EXACTLY	E	Of a manner, without approximation; precisely.
+EXCELLENT	E	Having excelled, having surpassed.
+EXHALING	M	exhalation
+EXPERIENCE	E	The effect upon the judgment or feelings produced by any event, whether witnessed or participated in; personal and direct impressions as contrasted with description or fancies; personal acquaintance; actual enjoyment or suffering.
+EYELIDS	M	A thin skin membrane that covers and moves over an eye.
+FAMILIAL	H	Of or pertaining to a human family.
+FANTASTIC	E	Wonderful; marvelous; excellent; extraordinarily good or great (used especially as an intensifier).
+FARAWAY	M	or remote in time or space.
+FEELING	E	Emotionally sensitive.
+FIENDISH	H	Sinister; evil; like a fiend.
+FIGHTING	E	Engaged in war or other conflict.
+FINISHED	E	Processed or perfected.
+FLATTERY	M	praise or approval, which is often insincere and sometimes contrived to win favour.
+FLATULENCE	H	The state of having gas, often malodorous, trapped (and when released, frequently with noise) in the digestive system of a human and some other animals; wind; and when released, a flatus, a fart.
+FOLLOWING	E	Coming next, either in sequence or in time.
+FORGOTTEN	E	Of which knowledge has been lost; which is no longer remembered.
+FORTIES	H	The fifth decade of a century: the 1840s, 1940s, 2040s, etc.
+FRAGMENTED	H	broken into fragments
+FRIENDS	E	A person, typically someone other than a family member, spouse or lover, whose company one enjoys and towards whom one feels affection.
+FRIENDSHIP	E	The condition of being friends.
+FROMAGE	E	.
+FUCKING	E	An act of having sex, especially one lacking passion or a feeling of sincere love.
+FUGITIVES	M	A person who flees from law enforcement, typically to avoid being arrested, prosecuted, or imprisoned.
+GALLANTRY	H	.
+GARGOYLES	H	A carved grotesque figure on a spout which conveys water away from the gutters.
+GARIBALDI	M	a biscuit consisting of currants squashed between layers of flaky pastry.
+GARNETT	H	To pull apart textile fiber waste material, such as old rags, in preparation for carding.
+GARTERS	H	A band worn around the leg to hold up a sock or stocking.
+GELATIN	H	A protein derived through partial hydrolysis of the collagen extracted from animal skin, bones, cartilage, ligaments, etc.
+GENERATORS	M	One who, or that which, generates, begets, causes, or produces.
+GENTLEMEN	E	Any well-bred, well-mannered, or charming man.
+GERIATRIC	H	Relating to the elderly.
+GETTING	E	The act of obtaining or acquiring; acquisition.
+GIRLFRIEND	E	A female partner in an unmarried romantic relationship.
+GIRLISH	H	Like (that of) a girl; feminine.
+GLADIATOR	M	A person (professional or slave) who entertained the public by engaging in mortal combat with another, or with a wild animal.
+GOVERNMENT	E	The body with the power to make and/or enforce laws to control a country, land area, people or organization.
+GRANDMAMA	H	.
+GRANDSONS	H	A son of one's child.
+GRASSLANDS	H	An area dominated by grass or grasslike vegetation.
+GREENWOOD	H	A forest in full leaf, as in summer.
+GUIDEBOOK	H	A book that provides guidance, but especially one designed for travellers which provides local tourist information about a particular country or area.
+GUIDELINES	M	A non-specific rule or principle that provides direction to action or behaviour.
+GUNNERS	H	An artillery soldier, especially one who holds private rank.
+HANDYMAN	M	A person who does small tasks and odd jobs, especially building repairs and the like.
+HAPPENING	E	Busy, lively; vibrant, dynamic; fashionable.
+HARDMAN	H	A man who is particularly tough or muscular
+HAZELNUT	H	The fruit of the hazel, especially of species , which is grown commercially.
+HEREDITARY	M	Passed on as an inheritance, by last will or intestate.
+HIMSELF	E	Him;
+HOLDINGS	M	Something that one owns, especially stocks and bonds.
+HOMEOWNERS	H	Someone who owns a house.
+HONORABLY	H	.
+HOOFBEATS	H	The sound of a hoof striking the ground.
+HOSPITAL	E	A large medical facility, usually in a building with multiple floors, where seriously ill or injured patients are given extensive medical or surgical treatment.
+HUNDREDTH	H	The ordinal form of the number one hundred.
+HURTFUL	M	Tending to impair or damage; injurious; occasioning loss or injury.
+HUSBAND	E	A man in a marriage or marital relationship, especially in relation to his spouse.
+HYDRATE	H	A solid compound containing or linked to water molecules.
+HYPNOTIST	H	A person who uses hypnotism to induce hypnosis in someone, either for entertainment or therapy.
+HYSTERICS	H	Hysterical; relating to hysteria.
+IMPLOSION	H	The inrush of air in forming a suction stop.
+IMPORTANT	E	Having relevant and crucial value; having import.
+IMPOSSIBLE	E	Not possible; not able to be done or happen.
+IMPOSSIBLY	H	Not possibly; in an impossible manner.
+IMPRESSES	H	To affect (someone) strongly and often favourably; to inspire admiration from (someone).
+IMPRINTED	H	Stamped or impressed.
+INABILITY	M	of the ability to do something; incapability.
+INADEQUATE	M	Not adequate; lacking in quality or quantity required; insufficient for a purpose.
+INCENTIVES	H	Something that motivates, rouses, or encourages.
+INCREDIBLE	E	Too implausible to be credible; beyond belief.
+INDISTINCT	E	not clearly defined or not having a sharp outline; faint or dim
+INERTIA	H	The property of a body that resists any change to its uniform motion; equivalent to its mass.
+INFERTILE	H	Not fertile.
+INFLUENCES	M	The power to affect, control or manipulate something or someone; the ability to change the development of fluctuating things such as conduct, thoughts or decisions.
+INFORMALLY	H	In an irregular or informal manner; without the usual forms.
+INNOVATIVE	M	Characterized by the creation of new ideas or inventions.
+INSPECTOR	E	A person employed to inspect something.
+INTERESTED	E	Having or showing (attention or curiosity).
+INTERSTATE	M	Of, or relating to two or more states.
+INVOLVED	E	Complicated.
+ITINERARY	M	A written schedule of activities for a vacation or road trip.
+JUNKYARD	M	A place where rubbish is discarded.
+KEYNOTE	H	The main theme of a speech, a written work, or a conference.
+KIDDIES	M	A child.
+KINDLING	H	Small pieces of wood and twigs used to start a fire.
+KLONDIKE	H	To export fresh fish (usually herring or mackerel) rather than pickled ones.
+KNOCKOUTS	H	The act of making one unconscious, or at least unable to come back on one's feet within a certain period of time; a TKO.
+LADYLIKE	H	Of or related to the appearance or behaviour of a well-mannered woman.
+LANDMARK	M	An object that marks the boundary of a piece of land (usually a stone, or a tree).
+LAUGHING	E	: the action of the verb to laugh.
+LAUGHTER	E	The sound of laughing, produced by air so expelled; any similar sound.
+LEAFLET	H	One of the components of a compound leaf.
+LEGWORK	H	Work, especially research or preparation, that involves significant walking, travel, or similar effort.
+LIBERTIES	M	The condition of being free.
+LIEUTENANT	E	The lowest junior commissioned officer rank(s) in many military forces, often Army and Marines.
+LIFELESS	M	inanimate; having no life
+LISTENING	E	Of something or someone that listens.
+LISTINGS	H	As listed or shown on a listing.
+LOATHED	H	Averse, disinclined; reluctant, unwilling.
+LOCALIZED	H	Limited to a particular area; in a local vicinity only.
+LOOKING	E	as the last part of compound adjectives: relating to or having the appearance of.
+LOVABLE	M	Inspiring or deserving love or affection; adorable or cute.
+LOVEABLE	H	Inspiring or deserving love or affection; adorable or cute.
+LUDICROUS	M	Idiotic or unthinkable, often to the point of being funny; amusing by being plainly incongruous or absurd.
+MACKEREL	M	Typically in the British isles.
+MARCONI	H	To send (a message) via radio.
+MARRIAGE	E	The state of being married.
+MARRIED	E	In a state of marriage; having a wife or a husband.
+MAVERICKS	H	Of cattle, unbranded.
+MERCILESS	M	Showing no mercy; cruel and pitiless.
+MICROWAVES	H	An electromagnetic wave with wavelength between that of infrared light and radio waves.
+MINCEMEAT	H	A mixture of fruit, spices and suet used as a filling for mince pies.
+MINDLESS	M	Showing a lack of forethought or sense.
+MINUTES	E	The official notes kept during a meeting.
+MISDEEDS	H	That which was done that should not have been, ranging from any sin or moral offense to various degrees of crime.
+MOBSTERS	H	A member of a mob or Mafia.
+MONSOON	M	Any of a number of winds associated with regions where most rain falls during a particular season.
+MORNING	E	The early part of the day, especially from midnight to noon.
+MOTHERLY	H	Befitting a mother; warm, caring, nurturing, protective, loving.
+MOTORBIKES	H	A motorcycle.
+MUTILATED	M	Having undergone .
+NARCISSISM	H	love of oneself.
+NARROWLY	H	In a narrow manner; without flexibility or latitude.
+NATIONWIDE	M	Extending throughout an entire nation.
+NECESSARY	E	Required, essential, whether logically inescapable or needed in order to achieve a desired result or avoid some penalty.
+NEGOTIATOR	M	One who negotiates.
+NEUTRALIZE	M	To make (something) even, inactive or ineffective.
+NEWLYWEDS	M	A recently married couple.
+NOSTALGIA	M	A longing for home or familiar surroundings; homesickness.
+NOTHING	E	Not any thing; no thing.
+NUTRIENTS	M	A source of nourishment, such as food, that can be metabolized by an organism to give energy and build tissue.
+OBLIGATORY	H	Imposing obligation, legally, morally, or otherwise; binding; mandatory.
+OBSESSIONS	H	The quality of being obsessed; an unshakeable feeling that one topic or activity must be pursued above other interests.
+OBVIOUSLY	E	In an obvious or clearly apparent manner.
+OFFHAND	H	Without planning or thinking ahead.
+OMNIPOTENT	H	Having unlimited power, force or authority.
+ONCOMING	H	Approach, onset
+OPERATION	E	The method by which a device performs its function.
+OPTIMUM	H	The best or most favorable condition, or the greatest amount or degree possible under specific sets of comparable circumstances.
+ORGANIZERS	H	A person who arranges the details of a public event.
+ORTHODOX	M	Conforming to the accepted, established, or traditional doctrines of a given faith, religion, or ideology.
+OTHERWISE	E	Differently, in another way.
+OURSELVES	E	;
+OUTPATIENT	H	A patient who receives treatment at a hospital or clinic but is not admitted overnight; a receiver of ambulatory care.
+OUTRAGED	M	.
+OUTSIDE	E	The part of something that faces out; the outer surface.
+OVERWEIGHT	M	Having a higher weight, especially body fat, than what is generally considered healthy for a given body type and height.
+PAGEANTS	H	An elaborate public display, especially a parade in historical or traditional costume.
+PAINFULLY	M	In a painful manner; as if in pain or causing pain.
+PANDEMIC	H	Of a disease: epidemic over a wide geographical area and affecting a large proportion of the population; also, of or pertaining to a disease of this nature.
+PARAKEET	H	Any of various species of small parrot primarily of tropical regions.
+PARENTS	E	A person who raises a child (which they have made, adopted, fostered, taken as their own, etc.).
+PARTICULAR	E	Pertaining only to a part of something; partial.
+PASTORAL	H	Of or pertaining to shepherds or herders of other livestock.
+PEACEMAKER	H	A person who restores peace, especially by settling disputes; one who engages in peacemaking.
+PEDIATRICS	H	The branch of medicine that deals with the treatment of children and adolescents.
+PEDOPHILE	M	An adult or older adolescent who is sexually attracted to prepubescent children.
+PENICILLIN	M	Any of a group of narrow-spectrum antibiotics obtained from molds or synthesized, that have a beta-lactam structure and are active against gram-positive bacteria and used in the treatment of various infections and diseases.
+PENTAGRAM	H	The shape of a five-pointed star constructed of five intersecting lines meeting at the vertices, such that a central pentagon and five surrounding isosceles triangles are formed; often with magical connotations; a 5/2 (or 5/3) star polygon.
+PERFECT	E	Fitting its definition precisely.
+PERFECTLY	E	With perfection.
+PERHAPS	E	.
+PERMISSION	E	authorisation; consent (especially formal consent from someone in authority)
+PERSONA	M	A social role.
+PERSONAL	E	Pertaining to persons (human beings as opposed to things or animals).
+PERSONALLY	E	In a personal manner.
+PERVERSE	M	Turned aside while against something, splitting off from a thing.
+PHILISTINE	H	A person who is ignorant or uneducated; specifically, a person who lacks appreciation of or is antagonistic towards art or culture, and who has pedestrian tastes.
+PHOTONS	H	The quantum of light and other electromagnetic energy, regarded as a discrete particle having zero rest mass, no electric charge, and an indefinitely long lifetime. It is a gauge boson.
+PLAINTIFFS	H	A party bringing a suit in civil law against a defendant; accuser.
+PLAYING	E	An occasion on which something, such as a song or show, is played.
+PLEASURE	E	A state of being pleased or contented; gratification.
+PLEDGING	H	The making of a pledge.
+PLUCKED	M	Having had the feathers, hair, etc. removed by plucking.
+PLUTONIUM	M	The transuranic chemical element with atomic number 94 and symbol Pu: a silvery-gray fissile radioactive actinide metal that tarnishes when exposed to air.
+POISONS	M	A substance that is harmful or lethal to a living organism when ingested.
+POLLUTING	H	Causing pollution; having a tendency to pollute.
+POSITION	E	A place or location.
+POSSIBLE	E	Capable of being done or achieved; feasible.
+PRAISES	M	Commendation; favourable representation in words.
+PREPPING	M	The action or process of preparing something, or preparing for something.
+PRESIDENT	E	The head of state of a republic, sometimes also the head of government as well, particularly the head of the executive branch of the federal government of the United States of America.
+PRESSES	M	An instance of applying pressure; an instance of pressing.
+PREVIOUSLY	E	First; beforehand, in advance.
+PROBABLY	E	In all likelihood.
+PROBLEM	E	A difficulty that has to be resolved or dealt with.
+PROBLEMS	E	A difficulty that has to be resolved or dealt with.
+PRODIGIOUS	H	Extraordinarily amazing.
+PROFANITY	H	The quality of being profane: the quality of offensive irreverence, of treating sacred things with contempt.
+PROFESSOR	E	The most senior rank for an academic at a university or similar institution.
+PROFICIENT	H	Good at something; skilled; fluent; practiced, especially in relation to a task or skill.
+PROMISE	E	An oath or affirmation; a vow.
+PROMISED	E	Predicted; expected; anticipated.
+PROPHETIC	H	Having the ability to prophesize; prescient.
+PROTECTION	E	The process of keeping (something or someone) safe.
+PROVERBS	H	A commonly used sentence expressing popular wisdom.
+PURPOSELY	M	On purpose; intentionally.
+PYJAMAS	M	Clothes for wearing to bed and sleeping in.
+QUAGMIRE	M	A swampy, soggy area of ground.
+QUEENIE	M	An effeminate man; a male homosexual (especially as a term of address).
+QUESTION	E	A worded or expressed sentence, phrase, or only a word on its own, which asks for information, a reply, or a response; an interrogative.
+QUESTIONS	E	A worded or expressed sentence, phrase, or only a word on its own, which asks for information, a reply, or a response; an interrogative.
+RAGTIME	H	A musical form having a rhythm characterized by strong syncopation in the melody with a regularly accented accompaniment.
+RAINCOAT	M	A waterproof coat to be worn in the rain; any coat or jacket with this purpose.
+REDSKINS	H	A Native American.
+REDUCING	M	That causes reduction.
+REELECTION	H	Act of electing to office one previously elected to and serving in office.
+REINFORCED	M	Having been or containing reinforcement.
+RELAXATION	M	The act of relaxing or the state of being relaxed; the opposite of stress or tension; the aim of recreation and leisure activities.
+REMARKED	H	conspicuous; marked
+REMEMBER	E	To recall from one's memory; to have an image in one's memory.
+REPEATS	M	To do or say again (and again).
+REPRESSED	M	Subjected to repression.
+REPUTATION	E	What somebody or something is known for.
+REQUIEM	H	A Mass (especially Catholic) to honor and remember a dead person.
+RESOUNDING	H	Having a deep, rich sound; mellow and resonant.
+RETREATING	M	The act of moving back from something; a retreat.
+RIDICULOUS	E	Deserving of ridicule; foolish, absurd.
+RIGHTFULLY	M	In accordance with what is right or just.
+RUNNING	E	Moving or advancing at a run.
+SADISTIC	M	Delighting in or feeling pleasure from the pain or humiliation of others.
+SALUTES	H	An utterance or gesture expressing greeting or honor towards someone, a formal, non-verbal gesture made with the arms or hands in any of various specific positions.
+SATURATION	H	The act of saturating or the process of being saturated.
+SCHOOLGIRL	M	A girl attending school.
+SCREAMING	E	Loud, sharp, and piercing to the ear.
+SCRIPTURE	M	A sacred writing or holy book.
+SEATING	M	The act of one that seats.
+SECURITY	E	The condition of not being threatened, especially physically, psychologically, emotionally, or financially.
+SEETHING	H	Filled with unexpressed anger; in a state of being livid.
+SENSIBLY	H	In a sensible manner; in a way that shows good sense.
+SERIOUS	E	Without humor or expression of happiness; grave in manner or disposition.
+SERIOUSLY	E	In a serious or literal manner.
+SHAMANS	H	A traditional faith healer.
+SHRINKING	M	and .
+SINGULAR	M	Being only one of a larger population; single, individual.
+SINKHOLE	H	A hole formed in soluble rock by the action of water, serving to conduct surface water to an underground passage.
+SITUATION	E	The combination of circumstances at a given moment; a state of affairs.
+SKINHEADS	H	Someone with a shaved head.
+SKITTISH	H	Easily scared or startled; timid.
+SLEEPING	E	Asleep.
+SLIPPER	M	A low soft shoe that can be slipped on and off easily.
+SMOOTHIE	M	A smooth-talking person.
+SNOWMOBILE	H	A vehicle with skis at the front and a caterpillar track at the rear, used for travelling over snow, sometimes as sport.
+SOMEBODY	E	Some unspecified person.
+SOMEONE	E	One or some person of unspecified or indefinite identity.
+SOMETHING	E	An uncertain or unspecified thing; one thing.
+SOMETIMES	E	On some occasions, over some periods, or in certain circumstances, but not always.
+SOMEWHERE	E	In an uncertain or unspecified location.
+SPANDEX	H	A synthetic fibre known for its exceptional elasticity.
+SPEAKING	E	Expressive; eloquent.
+SPECIAL	E	Distinguished by a unique, particular, or unusual quality.
+SPECIALS	M	Distinguished by a unique, particular, or unusual quality.
+SPHINCTER	H	A ringlike band of muscle that surrounds a bodily opening (such as the anus or the openings of the stomach), constricting and relaxing as required for normal physiological functioning.
+SPOKESMAN	M	One who speaks as the voice of another person or a group of people.
+STANDING	E	Erect, not cut down.
+STARTING	E	The act of something that starts.
+STIMULATE	M	To encourage into action.
+STOCKPILE	H	A supply (especially a large one) of something kept for future use, specifically in case the cost of the item increases or if there a shortage.
+STRAIGHT	E	Not crooked, curly, or bent; having a constant direction throughout its length.
+SUBSTATION	H	Any subordinate station.
+SUCCESSFUL	E	Resulting in success; assuring or promoting success; accomplishing what was proposed; having the desired effect.
+SULFURIC	H	Of, or relating to sulfur, especially in its higher oxidation state
+SUPPOSED	E	Alleged; assumed.
+SURPRISE	E	Something unexpected.
+SURPRISED	E	Caused to feel surprise, amazement or wonder, or showing an emotion due to an unexpected event.
+SUSTAINING	H	The process by which something is sustained or upheld.
+SWEETHEART	E	A person who is always very kind.
+SWINGERS	H	One who swings.
+SYMPATHIZE	M	To have, show or express sympathy; to be affected by feelings similar to those of another, in consequence of knowing the person to be thus affected; to feel for.
+TABLEAU	E	A striking and vivid representation or scene; a picture.
+TABULAR	E	Having a flat (planar) horizontal surface at top.
+TALKING	E	The action of the verb talk.
+TAMPERING	M	The act of one who tampers.
+TECHNOLOGY	E	The combined application of science and art in practical ways in industry, as for example in designing new machines.
+TELEVISION	E	An electronic communication medium that allows the transmission of real-time visual images, and often sound.
+TELLING	E	Having force, or having a marked effect; weighty, effective.
+TELLTALE	H	One who divulges private information with the intent to hurt others.
+TENDONS	H	A tough band of flexible but inelastic fibrous collagen tissue that connects a muscle with its bony attachment and transmits the force which the muscle exerts.
+TERMINUS	H	The end or final point of something.
+TERRIBLE	E	Causing terror, alarm or fear; dreadful
+THEMSELVES	E	The group of people, animals or objects previously mentioned, as the object of a verb or following a preposition .
+THERAPIES	H	An attempted remediation of a health problem following a diagnosis.
+THEREBY	M	By it; by that; by that means, or as a consequence of that.
+THINKING	E	The action or process of using one's mind to consider or reason about something.
+THOUGHT	E	A representation created in the mind without the use of one's faculties of vision, sound, smell, touch, or taste; an instance of thinking.
+THOUSAND	E	A numerical value equal to 1,000; ten times a hundred
+THROUGH	E	From one side or end of (something) to the other.
+TOGETHER	E	At the same time, in the same place; in close association or proximity.
+TOMORROW	E	On the day after the present day.
+TONIGHT	E	During the night following the current day; during the evening of today.
+TORNADOES	H	A violent wind in the form of a mobile, rapidly rotating, funnel cloud that has contacted the ground.
+TRAGICALLY	M	In a tragic manner.
+TRANSISTOR	H	A solid-state semiconductor device, with three terminals, which can be used for amplification, switching, voltage stabilization, signal modulation, and many other functions.
+TRAWLER	H	A fishing boat that uses a trawl net or dragnet to catch fish.
+TROLLOP	H	A strumpet; a whore.
+TROUBLE	E	A distressing or dangerous situation.
+TURNOUT	M	The act of coming forth.
+TURNPIKE	H	A frame consisting of two bars crossing each other at right angles and turning on a post or pin, to hinder the passage of animals, but admitting a person to pass between the arms.
+ULTIMATUM	M	A final statement of terms or conditions made by one party to another, especially one that expresses a threat of reprisal or war if the terms are not met before some specified date and time.
+UNCHECKED	H	, not held back.
+UNDERLYING	M	underneath.
+UNDERSTAND	E	To know the meaning of; to parse or have parsed correctly; to comprehend.
+UNDERSTOOD	E	Having been comprehended.
+UNHEARD	M	Not heard.
+UNIVERSITY	E	An institution of higher education that provides facilities for teaching, research, and the conferral of academic degrees across undergraduate, graduate, and often professional levels.
+UNKNOWN	M	Not known; unidentified; not well known.
+UNPROVOKED	H	Happening without provocation.
+VACUUMING	H	Material sucked up by a vacuum cleaner.
+VANDALISM	M	damage to or destruction of any property, such as graffiti or defacement.
+VANDALIZED	H	Damaged by vandalism.
+VICARAGE	H	The residence of a vicar.
+VIDEOTAPED	H	Having been recorded on videotape.
+WAITING	E	Watching, observation; keeping watch, guarding.
+WATCHING	E	The act of one who watches.
+WEATHERED	H	Worn by weather, as of rocks, stone, etc.
+WEAVERS	H	A person who weaves; especially, one who weaves cloth for a living.
+WELCOME	E	Whose arrival is a cause of joy; received with gladness; admitted willingly to the house, entertainment, or company.
+WESTWARD	H	Lying toward the west.
+WHATEVER	E	A thing or person whose actual name is unknown or forgotten.
+WHINNYING	M	A gentle neighing.
+WHISPERING	E	That whispers.
+WHOMEVER	M	Whatever person or persons (as object of verb or preposition).
+WINNINGS	M	The spoils of a win; something, usually money, that has been won, usually by gambling.
+WITHOUT	E	Outside, externally.
+WITNESSING	M	The act of bearing witness.
+WONDERFUL	E	Tending to excite wonder; surprising, extraordinary.
+WONDERING	E	The mental activity by which one wonders; a query, puzzlement, etc.
+WORKING	E	Operation; action.
+XYLOPHAGE	M	Any living organism that feeds on wood.
+YAWNING	M	The action of the verb yawn.
+YESTERDAY	E	The day immediately before today; one day ago.
+YOURSELF	E	Your own self (singular).
+YOURSELVES	E	You (plural),
