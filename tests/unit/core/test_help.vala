@@ -86,38 +86,48 @@ void test_help_length_seven_boundaries() {
 }
 
 void test_help_length_eight_boundaries() {
+    // Words updated 2026-12-30 (fr.txt regenerated from MPL 2.0 Dicollecte):
+    // ABACOSTS → ABATTOIR (same green {0} vs AALENIEN), BEDEASTE → BENEVOLE
+    // (same green {3} vs AALENIEN).
     assert_help_vector("AALENIEN",
-        {"ABACOSTS", "BAASISME", "BELAIENT", "BEASSENT", "BEATIFIA"}, 3);
+        {"ABATTOIR", "BAASISME", "BELAIENT", "BEASSENT", "BEATIFIA"}, 3);
     assert_help_vector("AALENIEN",
-        {"ABACOSTS", "BAASISME", "BELAIENT", "BEDEASTE", "BEASSENT"}, -1);
+        {"ABATTOIR", "BAASISME", "BELAIENT", "BENEVOLE", "BEASSENT"}, -1);
 }
 
 void test_help_length_nine_boundaries() {
+    // BELARUSSE → BELASSIEZ (same green {2} vs AALENIENS).
     assert_help_vector("AALENIENS",
-        {"ABAISSAIT", "BABILLAGE", "BELARUSSE", "BEDEPHILE", "BEATIFIAI"}, 4);
+        {"ABAISSAIT", "BABILLAGE", "BELASSIEZ", "BEDEPHILE", "BEATIFIAI"}, 4);
     assert_help_vector("AALENIENS",
-        {"ABAISSAIT", "BABILLAGE", "BELARUSSE", "BEDEPHILE", "BEARNAISE"}, -1);
+        {"ABAISSAIT", "BABILLAGE", "BELASSIEZ", "BEDEPHILE", "BEARNAISE"}, -1);
 }
 
 void test_help_length_ten_boundaries() {
+    // BELARUSSES → BELFORTAIN (same green {2} vs AALENIENNE).
     assert_help_vector("AALENIENNE",
-        {"ABAISSAMES", "BABILLAGES", "BELARUSSES", "BEDEPHILES", "BEATIFIAIS"}, 4);
+        {"ABAISSAMES", "BABILLAGES", "BELFORTAIN", "BEDEPHILES", "BEATIFIAIS"}, 4);
     assert_help_vector("AALENIENNE",
-        {"ABAISSAMES", "BABILLAGES", "BELARUSSES", "BEDEPHILES", "BEARNAISES"}, -1);
+        {"ABAISSAMES", "BABILLAGES", "BELFORTAIN", "BEDEPHILES", "BEARNAISES"}, -1);
 }
 
 void test_help_counts_distinct_positions_not_green_cells() {
     var round = help_round("ABRICOT");
-    play_accepted(round, {"BABOLAT", "BACHAIT", "BACHANT", "BACHENT"});
+    // BABOLAT → BABELAT (same green {6} vs ABRICOT).
+    play_accepted(round, {"BABELAT", "BACHAIT", "BACHANT", "BACHENT"});
     assert_cmpint(round.correctly_placed_count(), GLib.CompareOperator.EQ, 1);
-    round.submit_guess("BABALLE");
+    // BABALLE → BABELLE (no green vs ABRICOT).
+    round.submit_guess("BABELLE");
     // Four cumulative green cells exist, but only position 6 is distinct.
     assert_cmpint(round.help_position, GLib.CompareOperator.EQ, 0);
 }
 
 void test_help_duplicate_letter_is_position_based() {
-    var round = help_round("ABACOST");
-    play_accepted(round, {"ACCABLA", "EBENIER", "BABACHE", "BABALLE", "BABICHE"});
+    // Target updated 2026-12-30: ABACOST → ABATTIS (same duplicate A at
+    // positions 0 and 2; fr.txt regenerated from MPL 2.0 Dicollecte).
+    // BABALLE → BABELLE and BABICHE → BABIOLE (no green vs ABATTIS).
+    var round = help_round("ABATTIS");
+    play_accepted(round, {"ACCABLA", "EBENIER", "BABACHE", "BABELLE", "BABIOLE"});
     assert_cmpint(round.help_position, GLib.CompareOperator.EQ, 2);
     assert_cmpstr(round.target.letters.substring(2, 1), GLib.CompareOperator.EQ, "A");
     // A is already green at position 0; position 2 remains eligible.
@@ -251,7 +261,8 @@ void test_help_timeout_too_many_greens_blocked() {
     // Distinct greens {0,1,2,6} = 4 -> 2*4 >= 7 blocks the trigger (strict
     // half threshold) even though the fifth consumed attempt is a timeout.
     var round = help_round("ABRICOT");
-    play_accepted(round, {"ABACOST", "BARAKAS", "BALLAST", "TABLEAU"});
+    // ABACOST → ABATTIT (same greens {0,1,6} vs ABRICOT).
+    play_accepted(round, {"ABATTIT", "BARAKAS", "BALLAST", "TABLEAU"});
     assert_cmpint(round.correctly_placed_count(), GLib.CompareOperator.EQ, 4);
     assert_true(round.expire_current_attempt());
     assert_cmpint(round.attempts_used, GLib.CompareOperator.EQ, 5);

@@ -122,7 +122,7 @@ void test_expire_guard_after_win() {
 void test_expire_guard_after_loss_by_guesses() {
     var round = make_deterministic_round("ABRICOT");
     play_accepted(round, {"BALLAST", "TABLEAU", "FROMAGE", "SOUHAIT",
-                          "REPONSE", "GAGNANT", "PERDANT", "BABOLAT"});
+                          "REPONSE", "GAGNANT", "PERDANT", "BABELAT"});
     assert(round.status == RoundStatus.LOST);
     assert_cmpint(round.attempts_used, GLib.CompareOperator.EQ, Round.MAX_ATTEMPTS);
     assert_false(round.expire_current_attempt());
@@ -195,11 +195,12 @@ void test_help_not_revealed_on_timeout_when_disabled() {
 }
 
 void test_help_not_revealed_on_timeout_when_too_many_greens() {
-    // Distinct green positions after these four guesses: {0,1,6} (ABACOST)
+    // Distinct green positions after these four guesses: {0,1,6} (ABATTIT,
+    // replacing ABACOST on 2026-12-30 — same greens vs ABRICOT)
     // + {2} (BARAKAS) = 4, so 2*4 >= 7 blocks the trigger (spec-003 strict
     // half threshold) even though the fifth consumed attempt is a timeout.
     var round = make_deterministic_round("ABRICOT", true);
-    play_accepted(round, {"ABACOST", "BARAKAS", "BALLAST", "TABLEAU"});
+    play_accepted(round, {"ABATTIT", "BARAKAS", "BALLAST", "TABLEAU"});
     assert_cmpint(round.correctly_placed_count(), GLib.CompareOperator.EQ, 4);
     assert_true(round.expire_current_attempt());
     assert_cmpint(round.attempts_used, GLib.CompareOperator.EQ, 5);
@@ -304,7 +305,7 @@ void test_accepted_guess_marks_completed_and_activates_next() {
     // Loss on the 8th guess: all rows COMPLETED, no ACTIVE row.
     var loss_round = make_deterministic_round("ABRICOT");
     play_accepted(loss_round, {"BALLAST", "TABLEAU", "FROMAGE", "SOUHAIT",
-                               "REPONSE", "GAGNANT", "PERDANT", "BABOLAT"});
+                               "REPONSE", "GAGNANT", "PERDANT", "BABELAT"});
     assert(loss_round.status == RoundStatus.LOST);
     var loss_expected = new AttemptState[Round.MAX_ATTEMPTS];
     for (int row = 0; row < Round.MAX_ATTEMPTS; row++) {

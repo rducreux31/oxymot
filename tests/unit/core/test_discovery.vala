@@ -143,13 +143,16 @@ void test_rejected_guesses_leave_set_unchanged() {
 }
 
 // --- 6. Duplicate letters discover only the exact green position ---
-// Target ABACOST (A-B-A-C-O-S-T): letter A appears at positions 0 and 2.
+// Target ABATTIS (A-B-A-T-T-I-S): letter A appears at positions 0 and 2.
+// (Word updated 2026-12-30: ABACOST left the dictionary when fr.txt was
+// regenerated from the MPL 2.0 Dicollecte source; ABATTIS keeps the same
+// duplicate-A structure at positions 0 and 2.)
 // Guess ACCABLA (A-C-C-A-B-L-A):
 //   Pass 1: position 0 A==A → green. Position 2: guess has C, target has A → not green.
-//   evaluations: [CORRECT, WRONG, ABSENT, WRONG, WRONG, ABSENT, ABSENT]
+//   evaluations: [CORRECT, ABSENT, ABSENT, WRONG, WRONG, ABSENT, ABSENT]
 //   Only position 0 is discovered; position 2 (also A in target) is NOT.
 void test_duplicate_letters_exact_green_only() {
-    var round = disc_round("ABACOST");
+    var round = disc_round("ABATTIS");
     play_accepted(round, {"ACCABLA"});
     bool[] expected = {true, false, false, false, false, false, false};
     assert_discovered_set(round, expected, "duplicate A: only exact green position 0");
