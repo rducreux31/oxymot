@@ -3,7 +3,7 @@
 # the app works fully offline inside the strict sandbox (research R-10).
 name: oxymot
 base: core24
-version: '1.6.0'
+version: '1.7.0'
 summary: Multilingual Oxymot word game
 description: |
   A single-player, offline Oxymot word-guessing game. French and English
